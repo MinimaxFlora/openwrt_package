@@ -23,25 +23,88 @@ test('every theme token the app reads is defined by the theme', () => {
 	assert.deepEqual([ ...new Set(uses.map(u => u.name)) ].filter(n => !defined.has(n)), []);
 });
 
-test('one type scale: every font size comes from it, but iOS\'s 16px for fields', () => {
+test('one type scale: every font size comes from it, but the 16 px floor of fields on touch screens', () => {
 	for (const n of [ 'micro', 'sm', 'base', 'md', 'lg', 'xl', '2xl' ]) {
 		assert.ok(defined.has('--v-fs-' + n), '--v-fs-' + n);
-		assert.match(appCss, new RegExp('--vt-fs-' + n + ': var\\(--v-fs-' + n + ', \\d+(\\.\\d+)?px\\);'));
+		assert.match(appCss, new RegExp('--vt-fs-' + n + ': var\\(--v-fs-' + n + ', (\\d*\\.)?\\d+rem\\);'));
 	}
-	const pxSizes = css => [ ...css.matchAll(/(?<![\w-])font(?:-size)?\s*:([^;{}]*)/g) ]
-		.map(m => m[1].trim())
-		.filter(v => /(^|\s)\d+(\.\d+)?px/.test(v.split('/')[0]))
-		.filter(v => !/^16px( !important)?$/.test(v));
-	assert.deepEqual(pxSizes(appCss), []);
-	assert.deepEqual(pxSizes(themeCss), []);
+	/* a field: 16 px at least (iOS zooms into anything smaller), and with the scale above that; nothing else names px */
+	const FLOOR = /max\(16px, var\(--(vt-)?fs-lg\)\)/;
+	const sizes = css => [ ...css.matchAll(/(?<![\w-])font(?:-size)?\s*:([^;{}]*)/g) ].map(m => m[1].trim().split('/')[0]);
+	const px = css => sizes(css).filter(v => /(^|[\s(])\d+(\.\d+)?px/.test(v.replace(FLOOR, '')));
+	const floors = css => sizes(css).filter(v => FLOOR.test(v)).length;
+	const addons = fs.readdirSync(root).filter(d => /^luci-app-vantage-/.test(d)).map(d => path.join(root, d, 'htdocs/luci-static/resources/vantage'))
+		.filter(d => fs.existsSync(d)).flatMap(d => fs.readdirSync(d).filter(f => f.endsWith('.css')).map(f => fs.readFileSync(path.join(d, f), 'utf8')));
+	assert.ok(addons.length >= 1, 'found the add-ons\' styles');
+	for (const css of [ appCss, themeCss ].concat(addons)) assert.deepEqual(px(css), []);
+	/* the fields of pages (on touch), the palette's; the dashboard's filter and rename; the pairing fields */
+	assert.deepEqual([ floors(themeCss), floors(appCss), addons.map(floors).reduce((a, b) => a + b, 0) ], [ 2, 1, 1 ]);
+});
+
+test('the theme\'s type scale is in rem: today\'s sizes at the browser\'s default of 16 px, larger or smaller with that setting (#208)', () => {
+	const px = { micro: 10.5, sm: 12, base: 13, md: 14, lg: 16, xl: 20, '2xl': 24 };
+	for (const [ n, size ] of Object.entries(px)) {
+		const m = new RegExp('^\\t--fs-' + n + ': ([^;]+);', 'm').exec(themeCss);
+		assert.ok(m, '--fs-' + n);
+		/* rem, never em: text under a parent of font-size 0 (the Wireless overview's separators) would be zero with it (#209) */
+		assert.match(m[1], /^(\d*\.)?\d+rem$/, '--fs-' + n + ' in rem');
+		assert.equal(parseFloat(m[1]) * 16, size, '--fs-' + n + ' at 16 px');
+		/* and that is what the dashboard is handed, not a size of its own */
+		assert.match(themeCss, new RegExp('^\\t--v-fs-' + n + ': var\\(--fs-' + n + '\\);', 'm'));
+		/* the dashboard under another theme has the same sizes, in rem as all its lengths are */
+		assert.match(appCss, new RegExp('--vt-fs-' + n + ': var\\(--v-fs-' + n + ', ' + String(size / 16).replace(/^0\./, '.').replace('.', '\\.') + 'rem\\);'));
+	}
+	/* one rule sets the root's size, which rem is of: the browser's own times the Text size, held down in a narrow
+	   window and never under the browser's; !important, so no app's stylesheet resizes the theme */
+	const roots = [ ...themeCss.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/(?:^|\})\s*((?:html|:root)[^{}]*)\{([^}]*(?<![\w-])font(?:-size)?\s*:[^}]*)\}/g) ];
+	assert.deepEqual(roots.map(m => m[1].trim()), [ 'html' ]);
+	assert.match(roots[0][2], /font-size: clamp\(100%, calc\(100vw \/ var\(--vt-text-room\)\), calc\(100% \* var\(--vt-text\)\)\) !important;/);
+	assert.match(roots[0][2], /--vt-text: 1;/);
+	for (const [ v, k ] of [ [ '125', '1.25' ], [ '150', '1.5' ], [ '200', '2' ] ]) assert.ok(themeCss.includes(`html[data-vt-text="${v}"] { --vt-text: ${k}; }`), v);
+});
+
+/* The Text size (Appearance) is the root's font size: a length in px would stay behind when everything else grows.
+   What may stay in px: a hairline (it should not thicken), a stroke of an icon, the 16 px floor of a field's text on
+   touch screens (iOS zooms into less, whatever the rem), the "as round as it gets" radius, the off-screen parking
+   place, and the window's width in a media condition, which text.js scales (a rem there is the browser's own size). */
+test('every length of the stylesheets is in rem, so the Text size scales it; px only where it must not', () => {
+	const dirs = [ path.join(root, 'luci-theme-vantage/htdocs/luci-static/vantage') ]
+		.concat(fs.readdirSync(root).filter(d => /^luci-app-vantage/.test(d)).map(d => path.join(root, d, 'htdocs/luci-static/resources/vantage')));
+	const sheets = dirs.filter(d => fs.existsSync(d)).flatMap(d => fs.readdirSync(d).filter(f => f.endsWith('.css')).map(f => [ f, fs.readFileSync(path.join(d, f), 'utf8') ]));
+	assert.deepEqual(sheets.map(s => s[0]).sort(), [ 'app.css', 'aps.css', 'icons.css', 'vantage.css' ]);
+	const left = (css) => {
+		const out = [];
+		/* comments, media conditions and attribute selectors (LuCI's inline "height:300px") are no lengths of ours */
+		const body = css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/@media[^{]*\{/g, '@media {').replace(/\[[^\]]*\]/g, '[]');
+		for (const m of body.matchAll(/(?<![\w.#-])(-?\d*\.?\d+)px/g)) {
+			const v = Math.abs(+m[1]), before = body.slice(0, m.index);
+			const decl = before.slice(Math.max(before.lastIndexOf(';'), before.lastIndexOf('{')) + 1), prop = decl.split(':')[0].trim();
+			/* hairlines, strokes, the field floor iOS zooms below (16) and the finger's touch target (44), pills, parked off-screen */
+			if (v <= 1 || /^stroke/.test(prop) || ((v === 16 || v === 44) && /max\(\s*$/.test(before)) || (v === 999 && /radius/.test(prop)) || v === 10000) continue;
+			out.push(prop + ': ' + m[0]);
+		}
+		return out;
+	};
+	assert.deepEqual(left('a { width: 14px; margin: -2px 1px; border-radius: 999px; left: 999px; height: 44px; min-height: max(44px, 2.25rem) } @media (max-width: 720px) { b[style*="height:300px"] { font-size: max(16px, 1rem); stroke-width: 2px } }'),
+		[ 'width: 14px', 'margin: -2px', 'left: 999px', 'height: 44px' ], 'the check sees a px length, and passes the kinds named above');
+	for (const [ name, css ] of sheets) {
+		assert.deepEqual(left(css), [], name);
+		/* a window's width is in px: what a rem is there, the Text size does not change */
+		for (const m of css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/@media([^{]*)\{/g)) assert.doesNotMatch(m[1], /\d(rem|em)\b/, name + ': @media' + m[1]);
+	}
+	/* a rem length is the px it was drawn in, exactly (14px is .875rem): no rounded decimals that land between pixels at the default size */
+	for (const [ name, css ] of sheets)
+		for (const m of css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/(?<![\w.#-])(-?\d*\.?\d+)rem\b/g))
+			assert.ok(Number.isInteger(+(m[1] * 16 * 100).toFixed(6)), `${name}: ${m[0]} is ${m[1] * 16} px`);
 });
 
 test('controls share one height: the app takes the theme\'s, on touch too', () => {
 	assert.ok(defined.has('--v-ctl-h'));
 	assert.match(themeCss, /--v-ctl-h: var\(--ctl-h\);/);
-	assert.match(themeCss, /@media \(pointer: coarse\) \{\s*:root \{ --ctl-h: 44px; \}/);
-	assert.match(appCss, /--vt-ctl: var\(--v-ctl-h, 36px\);/);
-	assert.match(appCss, /@media \(pointer: coarse\) \{\s*\.vt-app \{ --vt-ctl: var\(--v-ctl-h, 44px\); \}/);
+	/* 44 px is the finger's, at every Text size; above it a control is as high as anywhere else */
+	assert.match(themeCss, /@media \(pointer: coarse\) \{\s*:root \{ --ctl-h: max\(44px, 2\.25rem\); \}/);
+	assert.match(appCss, /--vt-ctl: var\(--v-ctl-h, 2\.25rem\);/);
+	assert.match(appCss, /@media \(pointer: coarse\) \{\s*\.vt-app \{ --vt-ctl: var\(--v-ctl-h, max\(44px, 2\.25rem\)\); \}/);
 	/* no control in the app keeps a fixed height of its own: rules whose
 	   selector ends at the control (states allowed, descendants not) */
 	const rules = [ ...appCss.matchAll(/([^{}]+)\{([^{}]*)\}/g) ].map(m => ({ sel: m[1].split(','), body: m[2] }));
@@ -85,10 +148,10 @@ test('one recipe per component: primary fill, field focus, segmented switch, fir
 	assert.match(appBody('.vt-app .vt-btn.vt-btn-primary'), /background:\s*var\(--vt-accent-fill\);[^]*color:\s*var\(--vt-accent-fill-ink\)/);
 	for (const sel of [ '.vt-app .vt-select:focus', '.vt-app .vt-filter:focus-within', '.vt-app .vt-rename .vt-rename-input:focus' ])
 		assert.match(appBody(sel), /border-color:\s*var\(--vt-focus\);\s*box-shadow:\s*var\(--vt-focus-ring\)/, sel);
-	assert.match(appCss, /--vt-focus-ring: 0 0 0 1px var\(--vt-focus\), 0 0 0 4px var\(--vt-accent-soft\);/);
+	assert.match(appCss, /--vt-focus-ring: 0 0 0 1px var\(--vt-focus\), 0 0 0 \.25rem var\(--vt-accent-soft\);/);
 	/* the Wi-Fi/Wired switch is the theme's tabs: track, a control-high segment, the accent selection */
 	assert.match(appBody('.vt-app .vt-kinds'), /background:\s*var\(--vt-seg-bg\)/);
-	assert.match(appBody('.vt-app .vt-kind'), /min-height:\s*var\(--vt-ctl\)[^]*border:\s*3px solid transparent/);
+	assert.match(appBody('.vt-app .vt-kind'), /min-height:\s*var\(--vt-ctl\)[^]*border:\s*\.1875rem solid transparent/);
 	assert.match(appBody('.vt-app .vt-kind.vt-kind-on, .vt-app .vt-kind.vt-kind-on:hover'), /var\(--vt-seg-on\)[^]*var\(--vt-accent-text\)[^]*var\(--vt-seg-on-ring\)/);
 	/* the selected tabs in the theme use the same ring token */
 	assert.ok(/\.vt-tab\[aria-current\] \{[^}]*box-shadow: var\(--seg-on-ring\)/.test(themeCss));
