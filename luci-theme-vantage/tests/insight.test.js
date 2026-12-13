@@ -488,3 +488,27 @@ test('presence: an access point\'s station that is no longer listed is no "left"
 	p = insight.presence(p.state, [ Object.assign({ mac: 'a' }, { ap: { id: AP } }) ], 5000, 300000, [ AP ]);
 	assert.deepEqual([ p.gone, Object.keys(p.isNew) ], [ [], [] ]);
 });
+
+test('experience: no measured link data cannot earn an excellent score', () => {
+	for (const client of [ {}, { signal: null, tx: { rate: 0 }, legacyOnRadio: true, txPackets: 0, txFailed: 0 } ]) {
+		const e = insight.experience(client);
+		assert.equal(e.score, null);
+		assert.equal(e.grade, 'Not enough data');
+	}
+	assert.equal(insight.experience({ signal: -82 }).score, 30);
+	assert.ok(insight.experience({ txPackets: 400, txFailed: 100 }).score < 100);
+});
+
+test('health: incomplete Wi-Fi read keeps measured Signal when active radios report clients, and avoids "No clients" when none are seen', () => {
+	const measured = Object.assign(baseModel(), { wifiMissing: true, clients: [ { mac: 'a', name: 'A', signal: -53 } ] });
+	const s1 = byId(insight.health(measured, {}), 'signal');
+	assert.deepEqual([ s1.level, s1.value, s1.reason ], [ 'ok', '−53 dBm', 'The only measured client' ]);
+
+	const weak = Object.assign(baseModel(), { wifiMissing: true, clients: [ { mac: 'a', name: 'A', signal: -80 } ] });
+	const s2 = byId(insight.health(weak, {}), 'signal');
+	assert.deepEqual([ s2.level, s2.value ], [ 'warn', '1 weak' ]);
+
+	const empty = Object.assign(baseModel(), { wifiMissing: true, clients: [] });
+	const s3 = byId(insight.health(empty, {}), 'signal');
+	assert.deepEqual([ s3.level, s3.value, s3.reason ], [ 'info', '—', 'Client list incomplete' ]);
+});

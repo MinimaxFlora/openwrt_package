@@ -457,7 +457,9 @@ test('Low-power router: Wi-Fi state, temperatures, wired hosts, iwinfo and clien
 		power = 'normal';
 		t += 1e3;
 		const off = await self.fetch();
-		assert.deepEqual(slowCount(), [ 3, 3, 3, 3, 3 ], 'off: every poll');
+		/* get_clients on its own rule: the same stations, asked a second ago */
+		assert.deepEqual(slowCount(), [ 3, 3, 3, 3, 2 ], 'off: every poll, but get_clients (its stations did not change)');
+		assert.deepEqual(off.hapd, first.hapd, 'client capabilities: the last answer');
 		assert.equal(count['iwinfo info'], 2, 'iwinfo info on its own 30 s');
 		assert.deepEqual(off.survey.wl0, [ { mhz: 2437, noise: -110 } ], 'the survey every poll');
 		assert.equal(count['iwinfo survey'], undefined, 'never rpcd\'s iwinfo survey, which crashes rpcd on drivers other than nl80211\'s (#124)');
@@ -466,6 +468,77 @@ test('Low-power router: Wi-Fi state, temperatures, wired hosts, iwinfo and clien
 		global.L = saved.L; Date.now = saved.now;
 		if (saved.document === undefined) delete global.document; else global.document = saved.document;
 		for (const k of Object.keys(REPLIES)) if (/^(luci\.vantage (wireless|thermal|wired|survey)|iwinfo (info|survey)|hostapd\.|system info)/.test(k)) delete REPLIES[k];
+	}
+});
+
+/* hostapd's get_clients gives what a station said when it joined (its
+   capabilities, WPS name, MFP, WMM): asked again only when an interface's
+   stations change, by the last poll's lists, or after HAPD_MS */
+test('client capabilities: get_clients again only when an interface\'s stations change, or after 30 s', async () => {
+	const count = {}, stations = { wl0: [], 'wl0.10': [], wl1: [] };
+	let wl1Fails = false;
+	const reply = (key, v) => { REPLIES[key] = (...a) => { count[key] = (count[key] || 0) + 1; return typeof v === 'function' ? v(...a) : Promise.resolve(v); }; };
+	const sta = mac => ({ mac, signal: -50, rx: { bytes: 1, rate: 866700 }, tx: { bytes: 1, rate: 866700 } });
+	let ifaces = [ { ifname: 'wl0', section: 'wl0', config: { mode: 'ap' }, vlans: [ 'wl0.10' ] } ];
+	reply('luci.vantage wireless', () => Promise.resolve({ radio0: { up: true, config: { band: '5g' }, interfaces: ifaces },
+		radio1: { up: true, config: { band: '2g' }, interfaces: [ { ifname: 'wl1', section: 'wl1', config: { mode: 'ap' } } ] } }));
+	reply('iwinfo assoclist', dev => Promise.resolve((stations[dev] || []).map(sta)));
+	reply('hostapd.wl0 get_clients', { clients: {} });
+	reply('hostapd.wl1 get_clients', () => wl1Fails ? Promise.reject(new Error('timeout')) : Promise.resolve({ clients: {} }));
+	reply('hostapd.wl0 get_status', { bssid: '00:00:5e:00:53:aa' });
+	reply('hostapd.wl1 get_status', { bssid: '00:00:5e:00:53:ab' });
+	reply('system info', { uptime: 1 });
+	const self = Object.create(view);
+	const saved = { L: global.L, document: global.document, now: Date.now };
+	let t = 1e12;
+	Date.now = () => t;
+	global.document = { hidden: false, documentElement: { getAttribute: () => null } };
+	global.L = { resolveDefault: (p, d) => Promise.resolve(p).then(v => v == null ? d : v, () => d) };
+	const asked = () => [ count['hostapd.wl0 get_clients'] || 0, count['hostapd.wl1 get_clients'] || 0 ];
+	const poll = async () => { t += 5e3; return self.fetch(); };
+	try {
+		const first = await self.fetch();
+		assert.deepEqual(asked(), [ 1, 1 ], 'the first poll asks each interface');
+		const same = await poll();
+		assert.deepEqual(asked(), [ 1, 1 ], 'the same stations: not again');
+		assert.deepEqual(same.hapd, first.hapd, 'their last answers');
+		/* a station joins wl0's VLAN, whose capabilities come from wl0's answer (#164):
+		   the poll that lists it, then wl0 at the next */
+		stations['wl0.10'] = [ '00:00:5E:00:53:01' ];
+		await poll();
+		assert.deepEqual(asked(), [ 1, 1 ]);
+		await poll();
+		assert.deepEqual(asked(), [ 2, 1 ], 'wl0 again, for its VLAN\'s new station');
+		await poll();
+		assert.deepEqual(asked(), [ 2, 1 ], 'and kept again');
+		/* after 30 s: both again */
+		t += 20e3;
+		await poll();
+		assert.deepEqual(asked(), [ 3, 2 ]);
+		/* a failed answer is not kept: asked again at the next poll */
+		wl1Fails = true;
+		await poll();
+		await poll();
+		assert.deepEqual(asked(), [ 3, 2 ], 'not due yet');
+		stations.wl1 = [ '00:00:5E:00:53:02' ];
+		await poll();
+		await poll();
+		assert.deepEqual(asked(), [ 3, 3 ], 'wl1\'s stations moved: asked, and it failed');
+		wl1Fails = false;
+		const back = await poll();
+		assert.deepEqual(asked(), [ 3, 4 ], 'asked again at once');
+		assert.deepEqual(back.hapd.wl1, { clients: {} });
+		/* an interface that goes away is forgotten */
+		await poll();
+		assert.deepEqual(Object.keys(self.hapdAsk).sort(), [ 'wl0', 'wl1' ]);
+		ifaces = [];
+		await poll();
+		assert.deepEqual(Object.keys(self.hapdAsk), [ 'wl1' ]);
+	}
+	finally {
+		global.L = saved.L; Date.now = saved.now;
+		if (saved.document === undefined) delete global.document; else global.document = saved.document;
+		for (const k of Object.keys(REPLIES)) if (/^(luci\.vantage wireless|iwinfo assoclist|hostapd\.|system info)/.test(k)) delete REPLIES[k];
 	}
 });
 
@@ -645,6 +718,79 @@ test('a page opened on a device that does not answer keeps the saved history and
 		assert.deepEqual(self.m.clients.map(x => [ x.mac, x.isNew ]), [ [ STA, false ], [ '00:00:5e:00:53:02', true ] ]);
 	} finally {
 		global.L = saved.L; global.window = saved.window; Date.now = saved.now;
+		for (const k of Object.keys(calls)) delete REPLIES[k];
+	}
+});
+
+/* the history is read only by the next page load: it is written at the first answered poll, then at most every
+   STORE_SAVE_MS, and when the page is hidden or left; never over what was saved with nothing new */
+test('the saved history: written at the first answer, then every 30 s at most, and when the page is hidden or left', async () => {
+	const saved = { L: global.L, window: global.window, document: global.document, now: Date.now };
+	let t = 1.8e12, up = true, writes = 0;
+	Date.now = () => t;
+	const STA = '00:00:5e:00:53:01';
+	const box = { v: null };
+	global.L = { env: {}, require: () => new Promise(() => {}), resolveDefault: (p, d) => Promise.resolve(p).catch(() => d) };
+	global.window = { sessionStorage: { getItem: () => box.v, setItem(k, v) { writes++; box.v = v; } }, localStorage: { getItem: () => null, setItem() {} } };
+	let bytes = 1;
+	const answers = {
+		'luci.vantage wireless': () => Promise.resolve({ radio0: { up: true, config: { band: '5g' }, interfaces: [ { ifname: 'wl0', section: 'wl0', config: { mode: 'ap', ssid: 'S' } } ] } }),
+		'system info': () => Promise.resolve({ uptime: 20, localtime: t / 1000 }),
+		'iwinfo info': () => Promise.resolve({ channel: 36, bssid: '00:00:5E:00:53:A0' }),
+		'iwinfo assoclist': () => Promise.resolve([ { mac: '00:00:5E:00:53:01', signal: -50, rx: { bytes: bytes, rate: 866700 }, tx: { bytes: bytes, rate: 866700 } } ]),
+		'hostapd.wl0 get_clients': () => Promise.resolve({ clients: {} }),
+		'hostapd.wl0 get_status': () => Promise.resolve({ bssid: '00:00:5e:00:53:a0', ssid: 'S', channel: 36, freq: 5180 })
+	};
+	const calls = { '*': () => up ? Promise.resolve(null) : Promise.reject(new Error('XHR request failed')) };
+	for (const k of Object.keys(answers)) calls[k] = (...a) => up ? answers[k](...a) : Promise.reject(new Error('XHR request failed'));
+	Object.assign(REPLIES, calls);
+	try {
+		const self = Object.create(view);
+		self.initState({ board: {}, canWrite: false, canRdns: false, mdns: null });
+		const last = () => { const c = JSON.parse(box.v).clients[STA]; return c[c.length - 1][0]; };
+		/* ten answered polls, 5 s apart: the first writes, and the one 30 s after it */
+		for (let i = 0; i < 10; i++) {
+			if (i) t += 5000;
+			bytes += 125000;
+			self.ingest(await self.fetch());
+			if (i === 0) assert.equal(writes, 1, 'the first answer is written at once');
+		}
+		assert.equal(writes, 2, 'ten polls, two writes');
+		const shown = last();
+		assert.ok(self.st.clientHist[STA][self.st.clientHist[STA].length - 1][0] > shown, 'what came since is not saved yet');
+		/* hidden or left: what came since */
+		self.saveStore(true);
+		assert.equal(writes, 3);
+		assert.equal(last(), self.st.clientHist[STA][self.st.clientHist[STA].length - 1][0], 'the latest sample');
+		self.saveStore(true);
+		assert.equal(writes, 3, 'nothing new: nothing written');
+		/* a lost poll adds nothing to save */
+		up = false; t += 5000;
+		self.ingest(await self.fetch());
+		self.saveStore(true);
+		assert.equal(writes, 3, 'a lost poll writes nothing');
+		/* the page saves when it is hidden and when it is left, through the events themselves */
+		const on = { window: {}, document: {} };
+		global.window.addEventListener = (type, f) => { on.window[type] = f; };
+		global.document = { hidden: false, addEventListener(type, f) { on.document[type] = f; } };
+		self.watchStore();
+		up = true; t += 5000; bytes += 125000;
+		self.ingest(await self.fetch());
+		assert.equal(writes, 3, 'within 30 s of the last write: not yet');
+		on.document.visibilitychange();
+		assert.equal(writes, 3, 'shown: nothing');
+		global.document.hidden = true;
+		on.document.visibilitychange();
+		assert.equal(writes, 4, 'hidden: written');
+		global.document.hidden = false;
+		t += 5000; bytes += 125000;
+		self.ingest(await self.fetch());
+		on.window.pagehide();
+		assert.equal(writes, 5, 'left: written');
+		assert.equal(last(), self.st.clientHist[STA][self.st.clientHist[STA].length - 1][0]);
+	} finally {
+		global.L = saved.L; global.window = saved.window; Date.now = saved.now;
+		if (saved.document === undefined) delete global.document; else global.document = saved.document;
 		for (const k of Object.keys(calls)) delete REPLIES[k];
 	}
 });
@@ -1272,7 +1418,7 @@ test('other lines: a deep link opens a line the device has, the main one by its 
 	assert.deepEqual(at('#uplink=wanb', lines.slice(0, 1)), [ [ 'uplink', '' ] ], 'a line that is gone');
 	/* the main line has an id no interface can have */
 	const self = Object.create(view);
-	self.ui = {};
+	self.ui = { drawer: { kind: 'radio', id: 'radio1' } };
 	self.el = { drawer: { hidden: false } };
 	self.paintDrawer = () => {};
 	self.paintClients = () => {};
@@ -3303,7 +3449,7 @@ test('paired access points: their stations in no warning, picture or head count,
 	self.board = {};
 	global.document.documentElement = { setAttribute() {} };
 	self.paintHead();
-	assert.match(self.el.subline.textContent, /2 clients$/, 'this device\'s two, not the access point\'s');
+	assert.match(self.el.subline.textContent, /2 local Wi-Fi clients$/, 'this device\'s two, not the access point\'s');
 }));
 
 /* #167: a mesh's other nodes are listed with the Wi-Fi clients, said to be peers, and are not counted as clients */
@@ -3323,7 +3469,7 @@ test('a mesh peer: a tag on its row, out of the device\'s client count, and its 
 	self.board = {};
 	global.document.documentElement = { setAttribute() {} };
 	self.paintHead();
-	assert.match(self.el.subline.textContent, /1 client$/, 'the access point interface\'s one');
+	assert.match(self.el.subline.textContent, /1 local Wi-Fi client$/, 'the access point interface\'s one');
 	/* the path as updateHero writes it: the mesh's node counts peers, and says so on hover */
 	assert.deepEqual(hero(m).el.path.find('vt-node-ssid').map(n => [ n.find('vt-tn').map(x => x.textContent).join(''), n.getAttribute('title').split('\n')[0] ]),
 		[ [ '2 peers', 'Show the peers of bh' ], [ '1 client', 'Show the clients of Home' ] ]);
@@ -3619,7 +3765,7 @@ test('paired access points: the collector\'s call is a request of its own, and a
 	const alone = [ ...src.matchAll(/rpc\.declare\(\{ object: '([^']+)', method: '([^']+)'[^\n]*\bnobatch: true[^\n]*\}\)/g) ].map(m => m[1] + ' ' + m[2]);
 	/* and the switch chip's counters (#156), which start ethtool on the router; and LuCI's UPnP status (#185), whose
 	   plugin runs nft inside rpcd */
-	assert.deepEqual(alone, [ 'vantage.collector report', 'luci.vantage.traffic hosts', 'luci.vantage.ports counters', 'luci.upnp get_status' ]);
+	assert.deepEqual(alone, [ 'vantage.collector report', 'luci.vantage.traffic hosts', 'luci.vantage.ports counters', 'luci.wireguard getWgInstances', 'luci.upnp get_status' ]);
 
 	/* it does not answer: the device's own calls are made and answered as always */
 	const first = c.poll();
@@ -4051,7 +4197,7 @@ test('WireGuard: asked with the slow poll, without arguments; the answer and whe
 	assert.equal(c.asked, 4);
 	/* its declaration: LuCI's own object and method, no parameters, a failed call rejected */
 	const src = fs.readFileSync(path.join(RES, 'view/vantage/overview.js'), 'utf8');
-	assert.ok(src.includes("var callWireguard = rpc.declare({ object: 'luci.wireguard', method: 'getWgInstances', expect: { '': {} }, reject: true });"));
+	assert.ok(src.includes("var callWireguard = rpc.declare({ object: 'luci.wireguard', method: 'getWgInstances', expect: { '': {} }, reject: true, nobatch: true });"));
 }));
 
 test('WireGuard: where the first answer says the call is not there, it is never asked again on this page', () => wgPolls(async c => {
@@ -5627,7 +5773,7 @@ test('offline: counted nowhere else: not as a client, in no health check, in no 
 	self.board = {};
 	global.document.documentElement = { setAttribute() {} };
 	self.paintHead();
-	assert.match(self.el.subline.textContent, /1 client$/);
+	assert.match(self.el.subline.textContent, /1 local Wi-Fi client$/);
 }));
 
 test('offline: its details show what is known, in the drawer\'s style, and rename or remove the name with the control a connected client has', () => withFakeDom(() => {
@@ -6699,4 +6845,292 @@ test('chart time axis: built once per span, fitted on layout/unfold/font load, a
 	} finally {
 		global.window.requestAnimationFrame = savedRaf;
 	}
+}));
+
+test('presence: nonzero ubus frames and malformed results do not become empty successful samples', { skip: NO_RPC }, async () => {
+	const saved = { L: global.L, document: global.document, now: Date.now };
+	let now = 1.8e12, low = true;
+	Date.now = () => now;
+	global.document = { hidden: false, documentElement: { getAttribute: k => k === 'data-vt-power' && low ? 'low' : null } };
+	global.L = { env: {}, url: (...p) => '/' + p.join('/'), isObject: v => v != null && typeof v === 'object' && !Array.isArray(v),
+		bind: (fn, self, ...args) => fn.bind(self, ...args), raise: (type, fmt, ...args) => { throw new Error(fmt.format(...args)); },
+		resolveDefault: (p, d) => Promise.resolve(p).catch(() => d) };
+	try {
+		const fixture = offRaw(), model = load('vantage.model');
+		const answers = {
+			'system info': { uptime: 42 }, 'network.interface dump': { interface: fixture.ifaces }, 'network.device status': fixture.devs,
+			'luci.vantage wireless': fixture.wifi, 'luci.vantage thermal': { zones: [] }, 'luci.vantage wired': { hosts: fixture.fdb },
+			'hostapd.phy0-ap0 get_clients': { clients: {} }, 'iwinfo assoclist': { results: fixture.assoc['phy0-ap0'] }, 'luci-rpc getHostHints': fixture.hints
+		};
+		for (const [ key, failure, partial ] of [
+			[ 'luci.vantage wireless', [ 7 ], true ], [ 'luci.vantage wired', [ 7 ], true ], [ 'luci.vantage thermal', [ 7 ], false ],
+			[ 'luci-rpc getHostHints', [ 7 ], false ], [ 'iwinfo assoclist', [ 7 ], true ], [ 'iwinfo assoclist', [ 0, {} ], true ],
+			[ 'hostapd.phy0-ap0 get_clients', [ 7 ], false ], [ 'hostapd.phy0-ap0 get_clients', [ 0, {} ], false ]
+		]) {
+			low = !key.startsWith('hostapd');
+			let tries = 0;
+			const frames = Object.fromEntries(Object.entries(answers).map(([ k, value ]) =>
+				[ k, () => ({ result: k === key && ++tries === 1 ? failure : [ 0, value ] }) ]));
+			const self = Object.create(loadView(null, luciRpc(frames)));
+			self.aliases = OFF_NAMES;
+			self.st = { named: {} };
+			const first = await self.fetch(), m = model.build({ ...first, aliases: OFF_NAMES });
+			self.markWired(m, first);
+			self.markOffline(m, first, now);
+			assert.equal(first.lost, false, key);
+			assert.equal(m.wired, false, key);
+			assert.equal(m.clientsPartial, partial, key);
+			if (partial) assert.deepEqual(m.offline, [], key);
+			now += 5000;
+			const next = await self.fetch();
+			assert.equal(tries, 2, key + ' retried on next eligible poll');
+			assert.equal(next.clientsPartial, false);
+			assert.equal(next.assoc['phy0-ap0'].length, 2);
+		}
+	} finally {
+		global.L = saved.L;
+		Date.now = saved.now;
+		if (saved.document === undefined) delete global.document; else global.document = saved.document;
+	}
+});
+
+test('wireguard: skip hidden polls, bound a delayed request and consume its late reply', async () => wgPolls(async c => {
+	await c.poll(0);
+	c.self.lay = { list: [ { id: 'wg', hide: true } ] };
+	for (let i = 0; i < 12; i++) await c.poll(5000);
+	assert.equal(c.asked, 1);
+	c.self.lay.list[0].hide = false;
+	let finish;
+	c.answer = () => new Promise(resolve => { finish = resolve; });
+	const original = global.setTimeout;
+	let deadline;
+	try {
+		global.setTimeout = (fn, ms, ...args) => {
+			if (ms === 2000) { deadline = fn; return 0; }
+			return original(fn, ms, ...args);
+		};
+		const pending = c.self.askWireguard();
+		await new Promise(r => setImmediate(r));
+		deadline();
+		assert.equal(await pending, null);
+		assert.equal(await c.poll(5000), null);
+		assert.equal(c.asked, 2, 'one in flight');
+		finish({ wg0: { peers: [] } });
+		await new Promise(r => setImmediate(r));
+		assert.deepEqual((await c.poll(5000)).reply, { wg0: { peers: [] } });
+		/* hiding clears slow backoff too, so unhiding reads on the next poll */
+		c.self.wgWait = { from: c.t, until: c.t + 60000 };
+		c.self.lay.list[0].hide = true;
+		assert.equal(await c.poll(5000), null);
+		c.self.lay.list[0].hide = false;
+		c.answer = () => Promise.resolve({ wg0: { peers: [] } });
+		assert.deepEqual((await c.poll(5000)).reply, { wg0: { peers: [] } });
+		assert.equal(c.asked, 3, 'unhidden tile does not wait out cleared backoff');
+	} finally { global.setTimeout = original; }
+}));
+
+test('network drill-down uses exact local, paired and aggregate identities', () => {
+	const self = Object.create(view);
+	const a = { ssid: 'Home', ssidId: 'w0' }, b = { ssid: 'Home', ssidId: 'w1' };
+	const via = (id, node) => ({ ssid: 'Home', ap: { id, node } });
+	const data = [ a, b, { ssid: 'Home-5G', ssidId: 'w2' }, via('hall', 'w0'), via('hall', 'w1'), via('den', 'w0') ];
+	self.ui = { filter: '', chip: 'ssid' };
+	self.showClients = chip => assert.equal(chip, 'ssid');
+	const shown = () => data.filter(c => self.matches(c));
+	self.filterSsid('Home', '2g', 'w0');
+	assert.deepEqual(shown(), [ a ]);
+	self.filterSsid('Home', '2g', 'w0', 'hall');
+	assert.deepEqual(shown(), [ data[3] ]);
+	self.filterSsid('Home');
+	assert.deepEqual(shown(), [ a, b, ...data.slice(3) ]);
+	self.ui = { filter: 'home', chip: 'all' };
+	assert.equal(shown().length, data.length, 'typed search remains broad');
+});
+
+test('presence: a clipped bridge keeps positive sightings and suppresses offline claims until coverage returns', async () => {
+	const savedL = global.L, fixture = offRaw(), model = load('vantage.model');
+	const self = Object.create(view);
+	self.st = { named: {} };
+	self.aliases = OFF_NAMES;
+	global.L = { resolveDefault: (p, fallback) => Promise.resolve(p).catch(() => fallback) };
+	let wired = { hosts: fixture.fdb, truncated: true };
+	const answers = {
+		'system info': () => ({ uptime: 1 }), 'network.interface dump': () => fixture.ifaces,
+		'network.device status': () => fixture.devs, 'luci.vantage wireless': () => ({}), 'luci.vantage wired': () => wired
+	};
+	for (const [ key, fn ] of Object.entries(answers)) REPLIES[key] = () => Promise.resolve(fn());
+	const poll = async () => {
+		const raw = await self.fetch(), m = model.build({ ...raw, aliases: OFF_NAMES });
+		self.markOffline(m, raw, raw.at);
+		return m;
+	};
+	try {
+		const partial = await poll();
+		assert.ok(partial.wiredHosts.some(c => c.name === 'NAS'));
+		assert.deepEqual(partial.offline, []);
+		wired = { hosts: [], unavailable: true };
+		assert.deepEqual((await poll()).offline, []);
+		wired = { hosts: [] };
+		assert.ok((await poll()).offline.some(c => c.name === 'NAS' && c.lastSeen));
+	} finally {
+		global.L = savedL;
+		for (const key of Object.keys(answers)) delete REPLIES[key];
+	}
+});
+
+test('presence: partial reads preserve the last baseline without growing unbounded client history', () => {
+	const self = Object.create(view), before = { firstSeen: { original: 10 } };
+	self.st = { presence: before, hist: { net: {} }, clientHist: { original: [] }, bestStd: { original: 'HE' } };
+	self.saveStore = () => {};
+	for (let i = 0; i < 100; i++) {
+		const mac = 'test-' + i;
+		self.st.clientHist[mac] = [];
+		self.st.bestStd[mac] = 'HE';
+		self.keepSeen({ uplinks: [] }, { firstSeen: { [mac]: 20 + i } }, 20 + i, true);
+	}
+	assert.equal(self.st.presence, before);
+	assert.deepEqual(Object.keys(self.st.clientHist), [ 'original', 'test-99' ]);
+	assert.deepEqual(Object.keys(self.st.bestStd), [ 'original', 'test-99' ]);
+	self.keepSeen({ uplinks: [] }, { firstSeen: {} }, 130, false);
+	assert.deepEqual(Object.keys(self.st.clientHist), []);
+});
+
+test('clients: unmeasured experience has no number and sorts last either way', () => withClientsDom(() => {
+	const m = offModel(), self = clientsPage(m);
+	m.clients[0].exp = load('vantage.insight').experience({});
+	for (const dir of [ 1, -1 ]) {
+		self.ui.sorts.wifi = { key: 'exp', dir };
+		self.paint1();
+		const last = self.el.tbody.children.at(-1);
+		assert.equal(last.getAttribute('data-mac'), m.clients[0].mac);
+		assert.equal(last.find('vt-score')[0].hidden, true);
+		assert.match(last.textContent, /Not enough data/);
+	}
+}));
+
+test('clients: selecting an offline AP keeps an empty filter even with other wired hosts', () => withClientsDom(() => {
+	const m = offModel(), self = clientsPage(m, { kind: 'wired', chip: 'ap:' + AP_ID });
+	m.accessPoints = [ { name: 'hall', id: AP_ID, state: 'offline', nodes: [] } ];
+	self.paint1();
+	assert.equal(rowsOf(self).length, 0);
+	assert.match(self.el.clientsEmpty.textContent, /No current report/);
+	assert.equal(self.ui.chip, 'ap:' + AP_ID);
+	self.el.clientsEmpty.children.at(-1).on.click();
+	assert.equal(rowsOf(self).length, m.wiredHosts.length, 'all hosts only after the explicit click');
+}));
+
+test('clients: empty scoped online AP offers Show all clients, and partial empty states stay per tab', () => withClientsDom(() => {
+	const m = offModel();
+	m.wired = true;
+	m.clients = [];
+	m.accessPoints = [ { name: 'hall', id: AP_ID, state: 'ok', nodes: [ { id: 'w0', ssid: 'Guest', band: '5g' } ] } ];
+	const self = clientsPage(m, { kind: 'wifi', chip: 'ssid', scope: { ssid: 'Guest', band: '5g', node: 'w0', ap: AP_ID } });
+	self.paint1();
+	assert.equal(rowsOf(self).length, 0);
+	assert.match(self.el.clientsEmpty.textContent, /Show all clients/);
+	self.el.clientsEmpty.children.at(-1).on.click();
+	assert.equal(self.ui.kind, 'wired', 'clicking Show all clients leaves empty Wi-Fi scope for wired hosts');
+	assert.equal(rowsOf(self).length, m.wiredHosts.length);
+
+	/* truncated wired dump does not label an empty Wi-Fi tab incomplete */
+	const m2 = offModel();
+	m2.clients = [];
+	m2.wiredHosts = [];
+	m2.wifiMissing = false;
+	m2.wiredPartial = true;
+	m2.clientsPartial = true;
+	const s2 = clientsPage(m2, { kind: 'wifi', chip: 'all' });
+	s2.paint1();
+	assert.match(s2.el.clientsEmpty.textContent, /No clients connected/);
+	m2.wired = true;
+	s2.ui.kind = 'wired';
+	s2.paint1();
+	assert.match(s2.el.clientsEmpty.textContent, /Client list incomplete/);
+}));
+
+test('presence: disabled, down, monitor, and removed dynamic-VLAN interfaces do not mark the client list incomplete', async () => {
+	const saved = { L: global.L, document: global.document, now: Date.now };
+	let now = 1.8e12;
+	Date.now = () => now;
+	global.document = { hidden: false, documentElement: { getAttribute: () => null } };
+	global.L = { resolveDefault: (p, d) => Promise.resolve(p).then(v => v == null ? d : v, () => d) };
+	const fail = () => Promise.reject(new Error('ubus code 4'));
+	let devs = {
+		'br-lan': { devtype: 'bridge', 'bridge-members': [ 'phy0-ap0' ] },
+		'phy0-ap0': { devtype: 'wlan', up: true },
+		'phy1-ap0': { devtype: 'wlan', up: false }
+	};
+	let wifi = {
+		radio0: { up: true, disabled: false, config: { band: '5g' }, interfaces: [
+			{ ifname: 'phy0-ap0', config: { mode: 'ap', ssid: 'Home' }, vlans: [ 'phy0-ap0.20' ] },
+			{ ifname: 'phy0-mon0', config: { mode: 'monitor' } },
+			{ ifname: 'phy0-off', config: { mode: 'ap', disabled: '1' } }
+		] },
+		radio1: { up: false, disabled: true, config: { band: '2g', disabled: '1' }, interfaces: [ { ifname: 'phy1-ap0', config: { mode: 'ap', ssid: 'Off' } } ] },
+		radio2: { up: false, disabled: false, pending: true, config: { band: '6g' }, interfaces: [ { ifname: 'phy2-ap0', config: { mode: 'ap', ssid: 'DFS' } } ] },
+		/* config-fallback vendor radios: disabled or absent/down interfaces are not failed reads */
+		wifi0: { disabled: true, source: 'config', config: { band: '2g', disabled: '1' }, interfaces: [ { ifname: 'ath0', config: { mode: 'ap' } } ] },
+		wifi1: { disabled: false, source: 'config', config: { band: '5g' }, interfaces: [ { ifname: 'ath1', config: { mode: 'ap' } } ] }
+	};
+	let assocErr = { 'phy0-mon0': true, 'phy0-off': true, 'phy1-ap0': true, 'phy2-ap0': true, 'phy0-ap0.20': true, ath0: true, ath1: true };
+	const answers = {
+		'system info': () => Promise.resolve({ uptime: 100 }),
+		'network.interface dump': () => Promise.resolve([]),
+		'network.device status': () => Promise.resolve(devs),
+		'luci.vantage wireless': () => Promise.resolve(wifi),
+		'luci.vantage wired': () => Promise.resolve({ hosts: [] }),
+		'iwinfo assoclist': dev => assocErr[dev] ? fail() : Promise.resolve([ { mac: '00:00:5E:00:53:01', signal: -52 } ])
+	};
+	Object.assign(REPLIES, answers);
+	try {
+		const self = Object.create(view);
+		const r1 = await self.fetch();
+		assert.deepEqual([ r1.wifiMissing, r1.clientsPartial ], [ false, false ], 'disabled/down/monitor/removed-VLAN failures stay complete');
+
+		/* when a dynamic VLAN interface IS still present in network.device status, failing assoclist marks incomplete */
+		devs['phy0-ap0.20'] = { devtype: 'wlan', up: true };
+		now += 5000;
+		const r2 = await self.fetch();
+		assert.deepEqual([ r2.wifiMissing, r2.clientsPartial ], [ true, true ], 'live VLAN interface failure marks incomplete');
+		delete devs['phy0-ap0.20'];
+
+		/* when a config-only vendor interface IS up in network.device status, failing assoclist marks incomplete */
+		devs.ath1 = { devtype: 'wlan', up: true };
+		now += 5000;
+		const r3 = await self.fetch();
+		assert.deepEqual([ r3.wifiMissing, r3.clientsPartial ], [ true, true ], 'live config-only interface failure marks incomplete');
+		delete devs.ath1;
+
+		/* failing an active netifd radio still marks incomplete */
+		assocErr['phy0-ap0'] = true;
+		now += 5000;
+		const r4 = await self.fetch();
+		assert.deepEqual([ r4.wifiMissing, r4.clientsPartial ], [ true, true ], 'active radio failure marks incomplete');
+	} finally {
+		global.L = saved.L; Date.now = saved.now;
+		if (saved.document === undefined) delete global.document; else global.document = saved.document;
+		for (const k of Object.keys(answers)) delete REPLIES[k];
+	}
+});
+
+test('radios: spectrum bar renders when placed and omits the empty track when unknown (#259)', () => withClientsDom(() => {
+	const self = Object.create(dview);
+	self.el = { radioCount: E('span'), radioSum: E('div'), radioList: E('div') };
+	self.m = {
+		radios: [
+			{ id: 'radio1', band: '5g', gen: 'Wi-Fi 7', up: true, disabled: false, channel: 64, width: 160, clients: 2, txpower: 23,
+				spectrum: { from: 0.0268, to: 0.2416, lo: 5170, hi: 5330, centre: 5250, bandLo: 5150, bandHi: 5895 } },
+			{ id: 'radio3', band: '6g', gen: 'Wi-Fi 7', up: false, disabled: true, channel: null, width: null, clients: 0, txpower: null,
+				spectrum: null }
+		],
+		clients: []
+	};
+	self.st = { radioRates: {}, radioInsights: {}, hist: { net: {} } };
+	self.paintRadios();
+	const cards = self.el.radioList.children;
+	assert.equal(cards.length, 2);
+	assert.equal(cards[0].find('vt-spectrum').length, 1);
+	assert.equal(cards[0].find('vt-spectrum-blk').length, 1);
+	assert.match(cards[0].find('vt-spectrum')[0].attrs.title, /5170–5330 MHz/);
+	assert.equal(cards[1].find('vt-spectrum').length, 0, 'unknown spectrum renders no empty bar track');
 }));

@@ -863,6 +863,68 @@ test('build: the survey\'s noise floor wins, on the channel hostapd reports', ()
 	assert.equal(m.radios[1].noiseRaw, -121, 'and is shown as one');
 });
 
+test('build: 802.11be MLO link where iwinfo reports NOHT and an out-of-band frequency keeps configured htmode and in-band frequency (#250)', () => {
+	const mlo = {
+		wifi: {
+			radio1: { up: true, config: { band: '5g', channel: '60', htmode: 'EHT160' },
+				interfaces: [ { section: 's1', ifname: 'phy5g-ap0', config: { ssid: 'MLO', mode: 'ap' } } ] }
+		},
+		iwinfo: { 'phy5g-ap0': { channel: 60, frequency: 6250, htmode: 'NOHT' } },
+		survey: { 'phy5g-ap0': [ { mhz: 5300, noise: -93 }, { mhz: 6250, noise: -70 } ] }
+	};
+	const r1 = model.build(mlo).radios[0];
+	assert.deepEqual([ r1.band, r1.htmode, r1.std, r1.gen, r1.width, r1.freq, r1.noise ],
+		[ '5g', 'EHT160', 'EHT', 'Wi-Fi 7', 160, 5300, -93 ], 'configured EHT160 wins over NOHT; frequency falls back to channel 60 on 5 GHz');
+	assert.deepEqual([ r1.spectrum.centre, r1.spectrum.lo, r1.spectrum.hi ], [ 5250, 5170, 5330 ], '5 GHz bonded 160 MHz block resolves from primary channel when center_chan1 is absent (#259)');
+	const iw = mlo.iwinfo['phy5g-ap0'];
+	iw.center_chan1 = 50;
+	const sp = model.build(mlo).radios[0].spectrum;
+	assert.deepEqual([ sp.centre, sp.lo, sp.hi ], [ 5250, 5170, 5330 ]);
+	iw.center_chan1 = 60;
+	const fb = model.build(mlo).radios[0].spectrum;
+	assert.deepEqual([ fb.centre, fb.lo, fb.hi ], [ 5250, 5170, 5330 ], 'primary echoed as center_chan1 falls back to the real bonded block');
+	delete iw.center_chan1;
+	iw.channel = 0;
+	mlo.wifi.radio1.config.channel = 'auto';
+	assert.equal(model.build(mlo).radios[0].freq, null, 'never fall back to the rejected frequency');
+	assert.equal(model.build(mlo).radios[0].spectrum, null, 'unknown channel produces no spectrum');
+	iw.channel = 60;
+
+	/* 6 GHz 320 MHz MLO link without center_chan1 resolves 320-1 block and respects explicit 320-2 center_chan1 (#259) */
+	const mlo6 = {
+		wifi: {
+			radio2: { up: true, config: { band: '6g', channel: '37', htmode: 'EHT320' },
+				interfaces: [ { section: 's2', ifname: 'phy6g-ap0', config: { ssid: 'MLO', mode: 'ap' } } ] }
+		},
+		iwinfo: { 'phy6g-ap0': { channel: 37, frequency: 6135, htmode: 'NOHT' } }
+	};
+	const r6 = model.build(mlo6).radios[0];
+	assert.deepEqual([ r6.spectrum.centre, r6.spectrum.lo, r6.spectrum.hi ], [ 6105, 5945, 6265 ]);
+	mlo6.iwinfo['phy6g-ap0'].center_chan1 = 63;
+	const r6b = model.build(mlo6).radios[0];
+	assert.deepEqual([ r6b.spectrum.centre, r6b.spectrum.lo, r6b.spectrum.hi ], [ 6265, 6105, 6425 ]);
+
+	/* hostapd get_status provides the real in-band frequency when available */
+	mlo.hapdStatus = { 'phy5g-ap0': { freq: 5300, channel: 60 } };
+	assert.equal(model.build(mlo).radios[0].freq, 5300);
+
+	/* a real runtime htmode (such as DFS narrowing HE160 -> HE80) still wins over config */
+	const dfs = model.build({
+		wifi: { radio1: { up: true, config: { band: '5g', channel: '36', htmode: 'HE160' },
+			interfaces: [ { section: 's1', ifname: 'phy5g-ap0', config: { ssid: 'Home', mode: 'ap' } } ] } },
+		iwinfo: { 'phy5g-ap0': { channel: 36, frequency: 5180, htmode: 'HE80' } }
+	}).radios[0];
+	assert.deepEqual([ dfs.htmode, dfs.width, dfs.gen ], [ 'HE80', 80, 'Wi-Fi 6' ]);
+
+	/* a genuinely legacy radio without an HT/VHT/HE/EHT config still reads as NOHT 20 MHz */
+	const leg = model.build({
+		wifi: { radio0: { up: true, config: { band: '2g', channel: '6' },
+			interfaces: [ { section: 's0', ifname: 'phy2g-ap0', config: { ssid: 'Old', mode: 'ap' } } ] } },
+		iwinfo: { 'phy2g-ap0': { channel: 6, frequency: 2437, htmode: 'NOHT' } }
+	}).radios[0];
+	assert.deepEqual([ leg.htmode, leg.width, leg.std, leg.freq ], [ 'NOHT', 20, null, 2437 ]);
+});
+
 test('build: user alias wins over every other source', () => {
 	const r = raw();
 	r.aliases = { '00:00:5e:00:53:01': { sid: 'cfg01', name: 'Hall printer', icon: 'printer' } };

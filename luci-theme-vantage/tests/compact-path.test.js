@@ -427,3 +427,21 @@ test('the full path: a radio and the Wired node show their rate both ways, ↓ a
 	const bare = hero(routerModel(null), 'full');
 	assert.deepEqual([ bare.hero.radios.filter(b => b.badge)[0].sub.textContent, bare.hero.radios.filter(b => b.wired)[0].sub.textContent ], [ '—', '—' ]);
 }));
+
+test('radio width: when width is unknown, the path card, Radios summary and search show the channel alone instead of 20 MHz (#250)', () => withPage({}, () => {
+	const m = routerModel(null);
+	m.radios[0].channel = 60;
+	m.radios[0].width = null;
+	const self = hero(m, 'full', RATES);
+	const radio = self.hero.radios.filter(b => b.badge)[0];
+	assert.equal(radio.title.textContent, 'Ch 60');
+	self.el.radioCount = new FNode('span');
+	self.el.radioSum = new FNode('div');
+	self.el.radioList = new FNode('div');
+	self.el.clients = { getClientRects: () => [ 1 ] };
+	self.st = Object.assign({ hist: { net: {} }, radioInsights: {} }, self.st);
+	self.paintRadios();
+	assert.equal(self.el.radioSum.find('vt-rsum-main')[0].textContent, 'Ch 60');
+	const hit = self.searchEntries('radio0').filter(h => h.kind === 'radio')[0];
+	assert.equal(hit.detail, 'Ch 60');
+}));
