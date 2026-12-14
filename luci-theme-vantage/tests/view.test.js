@@ -1243,14 +1243,142 @@ test('live pill: under the Vantage theme only when not live; under another theme
 	}
 });
 
+/* a dot animating out of sight is still ticked on the page's thread (the browser stops drawing it, not
+   calculating it): the dots stand still while the network path is scrolled out of view */
+test('flow dots: they stand still while the path is out of view, and the motion switch still rules', () => {
+	const saved = { IntersectionObserver: global.IntersectionObserver };
+	const anim = () => ({ state: 'running', play() { this.state = 'running'; }, pause() { this.state = 'paused'; } });
+	const watchers = [];
+	global.IntersectionObserver = class { constructor(cb) { this.cb = cb; watchers.push(this); } observe(el) { this.el = el; } disconnect() {} };
+	try {
+		const self = Object.create(view);
+		const state = () => self.wireMap.a.anims.map(a => a.state);
+		self.motionOn = true;
+		self.el = { path: { id: 'path' }, root: { classList: { toggle() {} } } };
+		self.wireMap = { a: { anims: [ anim(), anim() ], steps: [], speed: 1 } };
+		self.clock = { raf: 0, timer: 0, last: 0 };
+		self.watchPath();
+		assert.equal(watchers.length, 1);
+		assert.equal(watchers[0].el, self.el.path, 'it watches the path');
+		watchers[0].cb([ { isIntersecting: false } ]);
+		assert.deepEqual(state(), [ 'paused', 'paused' ], 'scrolled away');
+		watchers[0].cb([ { isIntersecting: true } ]);
+		assert.deepEqual(state(), [ 'running', 'running' ], 'seen again: from where they stood');
+		/* the motion switch (paused page, another window's focus, Low-power router) still rules, in view or not */
+		watchers[0].cb([ { isIntersecting: false } ]);
+		self.setMotion(false);
+		self.setMotion(true);
+		assert.deepEqual(state(), [ 'paused', 'paused' ], 'motion on, still out of view: they stay put');
+		watchers[0].cb([ { isIntersecting: true } ]);
+		self.setMotion(false);
+		assert.deepEqual(state(), [ 'paused', 'paused' ], 'in view, motion off');
+		watchers[0].cb([ { isIntersecting: true } ]);
+		assert.deepEqual(state(), [ 'paused', 'paused' ], 'coming into view does not start what the motion switch stopped');
+		/* the last of several entries for the path is its state */
+		self.setMotion(true);
+		watchers[0].cb([ { isIntersecting: true }, { isIntersecting: false } ]);
+		assert.deepEqual(state(), [ 'paused', 'paused' ]);
+		/* a browser without the observer: the dots as they were */
+		global.IntersectionObserver = undefined;
+		const old = Object.create(view);
+		old.el = { path: {} };
+		old.watchPath();
+		assert.equal(old.pathIo, undefined);
+	} finally {
+		if (saved.IntersectionObserver === undefined) delete global.IntersectionObserver; else global.IntersectionObserver = saved.IntersectionObserver;
+	}
+});
+
+test('flow dots: dots built while the path is out of view start paused', () => {
+	const saved = { E: global.E };
+	const made = [];
+	const anim = () => { const a = { state: 'running', playbackRate: 1, currentTime: 0, cancel() {}, pause() { this.state = 'paused'; }, play() { this.state = 'running'; } }; made.push(a); return a; };
+	global.E = (tag, attrs) => ({ tag, attrs, animate: anim });
+	try {
+		const self = Object.create(view);
+		self.motionOn = true;
+		self.kickMotion = () => {};
+		const wire = () => ({ d: 'M0', len: 160, samples: [ [ 0, 0, 0 ], [ 80, 0, 0 ], [ 160, 0, 0 ] ], dots: [], anims: [], steps: [],
+			fw: { appendChild() {}, animate() {} } });
+		self.pathSeen = false;
+		self.buildDots(wire(), 1);
+		assert.ok(made.length > 1, 'dots made');
+		assert.ok(made.every(a => a.state === 'paused'), 'out of view: paused');
+		made.length = 0;
+		self.pathSeen = true;
+		self.buildDots(wire(), 1);
+		assert.ok(made.length > 1 && made.every(a => a.state === 'running'), 'in view: running');
+		made.length = 0;
+		self.pathSeen = undefined;
+		self.buildDots(wire(), 1);
+		assert.ok(made.every(a => a.state === 'running'), 'before the observer has said: in view');
+	} finally {
+		if (saved.E === undefined) delete global.E; else global.E = saved.E;
+	}
+});
+
+/* a dot is a native animation like the pulses, stepped in the browser: about every 50 ms of wall time at its
+   wire's speed, so it neither draws sixty frames a second nor wants a script to move it */
+test('flow dots: native animations, a step every 50 ms of wall time at any speed, also after the wire changes speed', () => {
+	const wires = load('vantage.wires');
+	const saved = { E: global.E };
+	const made = [];
+	global.E = () => {
+		const a = { playbackRate: 1, currentTime: 0, effect: { easing: null, updateTiming(t) { this.easing = t.easing; } }, cancel() {}, pause() {}, play() {} };
+		return { animate: (kf, o) => { a.effect.easing = o.easing; a.opts = o; made.push(a); return a; } };
+	};
+	/* a dot's wall time between two steps, ms: its trip at the speed it plays, over its steps */
+	const stepMs = (a, len) => wires.trip(len) / a.playbackRate / +/^steps\((\d+), jump-end\)$/.exec(a.effect.easing)[1];
+	try {
+		const self = Object.create(view);
+		self.motionOn = true;
+		self.kickMotion = () => {};
+		const g = { d: 'M0', dotsFor: null, len: 160, samples: [ [ 0, 0, 0 ], [ 80, 0, 0 ], [ 160, 0, 0 ] ], dots: [], anims: [], steps: [], fw: { appendChild() {}, animate() {}, getAttribute() { return null; }, setAttribute() {} } };
+		self.syncFlow(g, true, 1);
+		assert.ok(made.length > 1);
+		for (const a of made) {
+			assert.equal(a.opts.iterations, Infinity);
+			assert.ok(Math.abs(stepMs(a, 160) - 50) < 2, 'speed 1: about 50 ms a step, got ' + stepMs(a, 160));
+		}
+		/* busy: the same dots go faster, with the steps of their new speed */
+		self.syncFlow(g, true, 3);
+		assert.equal(made.length, g.anims.length, 'not rebuilt');
+		for (const a of made) assert.ok(Math.abs(stepMs(a, 160) - 50) < 2, 'speed 3: about 50 ms a step, got ' + stepMs(a, 160));
+		self.syncFlow(g, true, 2);
+		for (const a of made) assert.ok(Math.abs(stepMs(a, 160) - 50) < 2, 'speed 2: about 50 ms a step, got ' + stepMs(a, 160));
+	} finally {
+		if (saved.E === undefined) delete global.E; else global.E = saved.E;
+	}
+});
+
+test('motion clock: nothing to move, no frames asked; the backdrop alone keeps it running', () => {
+	const frames = [], timers = [];
+	const saved = global.window;
+	global.window = { requestAnimationFrame: fn => frames.push(fn), setTimeout: fn => timers.push(fn), dispatchEvent() {} };
+	try {
+		const self = Object.create(view);
+		self.motionOn = true;
+		self.clock = { raf: 0, timer: 0, last: 0 };
+		self.wireMap = {};
+		self.backdrop = { drawing: false, wants() { return this.drawing; }, period() { return 50; }, frame() { return false; }, pause() {} };
+		self.kickMotion();
+		assert.equal(frames.length, 0, 'pulses and dots are the browser\'s: no clock for them');
+		self.backdrop.drawing = true;
+		self.kickMotion();
+		assert.equal(frames.length, 1, 'a drawing backdrop starts it');
+		frames.pop()(100);
+		assert.equal(timers.length, 1, 'and it goes on');
+	} finally { global.window = saved; }
+});
+
 test('paused from LuCI\'s indicator: the pill says so (once, under the Vantage theme) and nothing moves', () => {
 	const saved = { L: global.L, document: global.document, window: global.window };
 	const root = { attrs: {}, setAttribute(k, v) { this.attrs[k] = v; } };
-	/* the flow dots are compositor animations, paused and played with the
-	   motion; the pulses (the ring, the beat) stand paused and the clock
-	   (tickMotion) moves them while it runs, and stops when nothing may move */
+	/* the flow dots are native animations, paused and played with the motion;
+	   the pulses (the ring, the beat) are CSS, stilled by .vt-still; the clock
+	   (tickMotion) moves the backdrop while it draws, and stops when nothing
+	   may move */
 	const anim = () => ({ state: 'running', play() { this.state = 'running'; }, pause() { this.state = 'paused'; } });
-	const pulse = () => ({ currentTime: 0, playState: 'paused' });
 	const frames = [], timers = [];
 	global.window = { requestAnimationFrame: fn => frames.push(fn), setTimeout: fn => timers.push(fn), dispatchEvent() {} };
 	const make = media => {
@@ -1262,8 +1390,8 @@ test('paused from LuCI\'s indicator: the pill says so (once, under the Vantage t
 		self.el = { live: { className: '', hidden: false, setAttribute() {} }, liveText: { textContent: '' },
 			root: { classList: { toggle: (c, on) => on ? cls.add(c) : cls.delete(c) } } };
 		self.wireMap = { a: { anims: [ anim(), anim() ], steps: [], speed: 1 } };
-		self.clock = { anims: [ { a: pulse(), dur: 5000, at: 0 } ], raf: 0, timer: 0, last: 0 };
-		self.backdrop = { paused: false, pause(on) { this.paused = on; }, wants() { return false; }, period() { return 50; }, frame() { return false; } };
+		self.clock = { raf: 0, timer: 0, last: 0 };
+		self.backdrop = { paused: false, frames: 0, pause(on) { this.paused = on; }, wants() { return !this.paused; }, period() { return 50; }, frame() { this.frames++; return false; } };
 		self.cls = cls;
 		return self;
 	};
@@ -1279,7 +1407,7 @@ test('paused from LuCI\'s indicator: the pill says so (once, under the Vantage t
 		assert.deepEqual(self.wireMap.a.anims.map(a => a.state), [ 'paused', 'paused' ], 'the flow dots stop where they are');
 		assert.equal(frames.length, 0, 'the clock does not start');
 		self.tickMotion(100);
-		assert.deepEqual([ frames.length, timers.length, self.clock.anims[0].a.currentTime ], [ 0, 0, 0 ], 'a tick moves nothing and asks for no frame');
+		assert.deepEqual([ frames.length, timers.length, self.backdrop.frames ], [ 0, 0, 0 ], 'a tick moves nothing and asks for no frame');
 		assert.equal(self.backdrop.paused, true, 'the backdrop keeps its last frame');
 		POLL.on = true;
 		self.paintLive();
@@ -1291,7 +1419,7 @@ test('paused from LuCI\'s indicator: the pill says so (once, under the Vantage t
 		frames.pop() && assert.fail('a tick asks for its next frame through a timer, not at once');
 		assert.equal(timers.length, 1, 'the next frame waits for the clock');
 		self.tickMotion(150);
-		assert.equal(self.clock.anims[0].a.currentTime, 50, 'the pulse goes on from there, 50 ms a tick');
+		assert.equal(self.backdrop.frames, 2, 'the backdrop goes on from there, a frame a tick');
 		assert.equal(self.backdrop.paused, false);
 		POLL.on = false;
 		self = make('/luci-static/bootstrap');
@@ -2595,21 +2723,6 @@ test('device details: the firmware\'s build date with its age, where system boar
 	/* the page asks nobody about it */
 	const src = fs.readFileSync(path.join(RES, 'view/vantage/overview.js'), 'utf8');
 	assert.doesNotMatch(src.slice(src.indexOf('builtRow: function'), src.indexOf('handleKey: function')), /fetch|XMLHttpRequest|rpc\.|call[A-Z]\w*\(/);
-});
-
-test('motion clock: a cancelled pulse is dropped, not stepped', () => {
-	const live = { playState: 'paused', currentTime: 0 }, gone = { playState: 'idle', currentTime: null };
-	const self = Object.create(view);
-	self.clock = { anims: [ { a: live, dur: 1000, at: 0 }, { a: gone, dur: 1000, at: 0 } ] };
-	self.wireMap = {};
-	const saved = global.window;
-	global.window = { dispatchEvent() {} };
-	try {
-		self.stepMotion(50, 1000);
-		assert.equal(live.currentTime, 50);
-		assert.equal(gone.currentTime, null, 'not written: it stays cancelled');
-		assert.deepEqual(self.clock.anims.map(x => x.a), [ live ]);
-	} finally { global.window = saved; }
 });
 
 /* #132: by live traffic the rows changed places at every poll */
@@ -7134,3 +7247,208 @@ test('radios: spectrum bar renders when placed and omits the empty track when un
 	assert.match(cards[0].find('vt-spectrum')[0].attrs.title, /5170–5330 MHz/);
 	assert.equal(cards[1].find('vt-spectrum').length, 0, 'unknown spectrum renders no empty bar track');
 }));
+
+test('presence: empty ubus tables serialized as [] normalize to {} on wired-only devices, host hints and idle SSIDs (#265)', async () => {
+	const saved = { L: global.L, document: global.document, now: Date.now };
+	let now = 1.8e12, hintsCalls = 0, hapdCalls = 0;
+	Date.now = () => now;
+	global.document = { hidden: false, documentElement: { getAttribute: () => null } };
+	global.L = { resolveDefault: (p, d) => Promise.resolve(p).then(v => v == null ? d : v, () => d) };
+	const model = load('vantage.model');
+	let wifiAns = () => Promise.resolve([]);
+	const answers = {
+		'system info': () => Promise.resolve({ uptime: 120 }),
+		'network.interface dump': () => Promise.resolve([
+			{ interface: 'lan', up: true, l3_device: 'br-lan', device: 'br-lan', 'ipv4-address': [ { address: '192.0.2.1', mask: 24 } ], route: [] }
+		]),
+		'network.device status': () => Promise.resolve({ 'br-lan': { devtype: 'bridge', 'bridge-members': [ 'eth0' ] }, eth0: { devtype: 'ethernet', carrier: true } }),
+		'luci.vantage wireless': () => wifiAns(),
+		'luci.vantage thermal': () => Promise.resolve([]),
+		'luci.vantage wired': () => Promise.resolve({ hosts: [ { mac: '00:00:5e:00:53:33', port: 'eth0', bridge: 'br-lan', seen: 2 } ] }),
+		'luci-rpc getHostHints': () => { hintsCalls++; return Promise.resolve([]); },
+		'iwinfo assoclist': () => Promise.resolve([]),
+		'hostapd.phy0-ap0 get_clients': () => { hapdCalls++; return Promise.resolve({ freq: 5180, clients: [] }); },
+		'hostapd.phy0-ap0 get_status': () => Promise.resolve({ bssid: '00:00:5e:00:53:aa' })
+	};
+	Object.assign(REPLIES, answers);
+	try {
+		const self = Object.create(view);
+		self.st = {};
+		const raw = await self.fetch();
+		const m = model.build(raw);
+		self.markWired(m, raw);
+		assert.deepEqual([ raw.wifiMissing, raw.clientsPartial, m.wired, m.radios.length ], [ false, false, true, 0 ],
+			'wired-only [] reply stays complete and switches to wired-only layout');
+		assert.deepEqual(self.slowCache.wifi, {}, 'slowCache stores normalized empty object');
+		assert.deepEqual(self.hintsCache, {});
+		assert.equal(hintsCalls, 1);
+
+		/* next poll within hints window does not re-ask empty [] hints */
+		now += 5000;
+		await self.fetch();
+		assert.equal(hintsCalls, 1, 'empty [] hints reply was cached');
+
+		/* idle SSID returning { clients: [] } caches cleanly for 30 s */
+		wifiAns = () => Promise.resolve({ radio0: { up: true, config: { band: '5g' }, interfaces: [ { ifname: 'phy0-ap0', config: { mode: 'ap', ssid: 'Idle' } } ] } });
+		now += 5000;
+		const rIdle1 = await self.fetch();
+		assert.deepEqual(rIdle1.hapd['phy0-ap0'], { freq: 5180, clients: {} });
+		assert.equal(hapdCalls, 1);
+		now += 5000;
+		await self.fetch();
+		assert.equal(hapdCalls, 1, 'empty [] hostapd clients cached without repolling');
+
+		/* non-empty array reply is still rejected as a failed wireless read */
+		wifiAns = () => Promise.resolve([ 7 ]);
+		now += 5000;
+		const rBad = await self.fetch();
+		assert.deepEqual([ rBad.wifi, rBad.wifiMissing, rBad.clientsPartial ], [ null, true, true ]);
+	} finally {
+		global.L = saved.L; Date.now = saved.now;
+		if (saved.document === undefined) delete global.document; else global.document = saved.document;
+		for (const k of Object.keys(answers)) delete REPLIES[k];
+	}
+});
+
+test('presence: payload-free ubus [0] replies (resolved to 0 or undefined) normalize to {} for wireless and hints while rejecting errors (#271)', async () => {
+	const saved = { L: global.L, document: global.document, now: Date.now };
+	let now = 1.8e12, hintsCalls = 0;
+	Date.now = () => now;
+	global.document = { hidden: false, documentElement: { getAttribute: () => null } };
+	/* Match real LuCI L.resolveDefault: only rejections turn into the fallback. */
+	global.L = { resolveDefault: (p, d) => Promise.resolve(p).catch(() => d) };
+	const model = load('vantage.model');
+	let wifiAns = () => Promise.resolve(0);
+	let hintsAns = () => { hintsCalls++; return Promise.resolve(0); };
+	const answers = {
+		'system info': () => Promise.resolve({ uptime: 120 }),
+		'network.interface dump': () => Promise.resolve([
+			{ interface: 'wan', up: true, proto: 'dhcp', l3_device: 'eth1', device: 'eth1', 'ipv4-address': [ { address: '203.0.113.10', mask: 24 } ], route: [ { target: '0.0.0.0', mask: 0, nexthop: '203.0.113.1', metric: 0 } ] },
+			{ interface: 'lan', up: true, l3_device: 'br-lan', device: 'br-lan', 'ipv4-address': [ { address: '192.0.2.1', mask: 24 } ], route: [] },
+			{ interface: 'wg0', up: true, proto: 'wireguard', l3_device: 'wg0', device: 'wg0', 'ipv4-address': [ { address: '198.51.100.40', mask: 24 } ], route: [ { target: '198.51.100.0', mask: 24, nexthop: '0.0.0.0', metric: 0 } ] }
+		]),
+		'network.device status': () => Promise.resolve({
+			eth1: { devtype: 'ethernet', up: true, carrier: true },
+			'br-lan': { devtype: 'bridge', 'bridge-members': [ 'eth0' ] },
+			eth0: { devtype: 'ethernet', carrier: true },
+			wg0: { devtype: 'wireguard', up: true, carrier: true }
+		}),
+		'luci.vantage wireless': () => wifiAns(),
+		'luci.vantage thermal': () => Promise.resolve([]),
+		'luci.vantage wired': () => Promise.resolve({ hosts: [ { mac: '00:00:5e:00:53:33', port: 'eth0', bridge: 'br-lan', seen: 2 } ] }),
+		'luci-rpc getHostHints': () => hintsAns(),
+		'iwinfo assoclist': () => Promise.resolve([]),
+		'hostapd.phy0-ap0 get_clients': () => Promise.resolve({ freq: 5180, clients: 0 }),
+		'hostapd.phy0-ap0 get_status': () => Promise.resolve({ bssid: '00:00:5e:00:53:aa' })
+	};
+	Object.assign(REPLIES, answers);
+	try {
+		for (const okEmpty of [ 0, undefined ]) {
+			hintsCalls = 0;
+			wifiAns = () => Promise.resolve(okEmpty);
+			hintsAns = () => { hintsCalls++; return Promise.resolve(okEmpty); };
+			const self = Object.create(view);
+			self.st = {};
+			const raw = await self.fetch();
+			const m = model.build(raw);
+			self.markWired(m, raw);
+			self.m = m;
+			assert.deepEqual([ raw.wifi, raw.wifiMissing, raw.clientsPartial, m.wired ], [ {}, false, false, true ],
+				'wired-only reply ' + String(okEmpty) + ' stays complete and selects wired layout');
+			assert.deepEqual(self.pathNets().map(n => n.name), [ 'lan', 'wg0' ], 'wired-only path lists lan and wg0');
+			assert.deepEqual(self.hintsCache, {});
+			assert.equal(hintsCalls, 1);
+			now += 5000;
+			await self.fetch();
+			assert.equal(hintsCalls, 1, 'empty hints reply ' + String(okEmpty) + ' is cached');
+		}
+
+		/* malformed payloads and rejections must still fail wireless reads */
+		for (const bad of [ null, 1, 'oops', [ 7 ], { radio0: 'bad' } ]) {
+			wifiAns = () => Promise.resolve(bad);
+			const self = Object.create(view);
+			self.st = {};
+			const raw = await self.fetch();
+			assert.deepEqual([ raw.wifi, raw.wifiMissing, raw.clientsPartial ], [ null, true, true ],
+				'malformed wireless reply ' + JSON.stringify(bad) + ' fails');
+		}
+		wifiAns = () => Promise.reject(new Error('ubus code 7'));
+		const selfErr = Object.create(view);
+		selfErr.st = {};
+		const rawErr = await selfErr.fetch();
+		assert.deepEqual([ rawErr.wifi, rawErr.wifiMissing, rawErr.clientsPartial ], [ null, true, true ], 'rejected wireless call fails');
+
+		/* nested hostapd.clients field: numeric 0 is still rejected (only top-level RPC [0] is 0) */
+		wifiAns = () => Promise.resolve({ radio0: { up: true, config: { band: '5g' }, interfaces: [ { ifname: 'phy0-ap0', config: { mode: 'ap', ssid: 'Idle' } } ] } });
+		const selfHapd = Object.create(view);
+		selfHapd.st = {};
+		const rHapd = await selfHapd.fetch();
+		assert.equal(rHapd.hapd['phy0-ap0'], null, 'hostapd get_clients with clients: 0 is rejected');
+	} finally {
+		global.L = saved.L; Date.now = saved.now;
+		if (saved.document === undefined) delete global.document; else global.document = saved.document;
+		for (const k of Object.keys(answers)) delete REPLIES[k];
+	}
+});
+
+test('presence: real LuCI rpc.js frame { result: [0] } normalizes to {} for wireless and hints, while nonzero frames still fail (#271)', { skip: NO_RPC }, async () => {
+	const saved = { L: global.L, document: global.document, now: Date.now };
+	let now = 1.8e12;
+	Date.now = () => now;
+	global.document = { hidden: false, documentElement: { getAttribute: () => null } };
+	global.L = {
+		env: {}, url: (...p) => '/' + p.join('/'),
+		isObject: v => v != null && typeof v === 'object' && !Array.isArray(v),
+		bind: (fn, self, ...args) => fn.bind(self, ...args),
+		raise: (type, fmt, ...args) => { throw new Error(fmt.format(...args)); },
+		resolveDefault: (p, d) => Promise.resolve(p).catch(() => d)
+	};
+	try {
+		const model = load('vantage.model');
+		let hintsCalls = 0;
+		const baseFrames = {
+			'system info': () => ({ result: [ 0, { uptime: 42 } ] }),
+			'network.interface dump': () => ({ result: [ 0, { interface: [
+				{ interface: 'wan', up: true, proto: 'dhcp', l3_device: 'eth1', device: 'eth1', 'ipv4-address': [ { address: '203.0.113.10', mask: 24 } ], route: [ { target: '0.0.0.0', mask: 0, nexthop: '203.0.113.1', metric: 0 } ] },
+				{ interface: 'lan', up: true, l3_device: 'br-lan', device: 'br-lan', 'ipv4-address': [ { address: '192.0.2.1', mask: 24 } ], route: [] },
+				{ interface: 'wg0', up: true, proto: 'wireguard', l3_device: 'wg0', device: 'wg0', 'ipv4-address': [ { address: '198.51.100.40', mask: 24 } ], route: [ { target: '198.51.100.0', mask: 24, nexthop: '0.0.0.0', metric: 0 } ] }
+			] } ] }),
+			'network.device status': () => ({ result: [ 0, {
+				eth1: { devtype: 'ethernet', up: true, carrier: true },
+				'br-lan': { devtype: 'bridge', 'bridge-members': [ 'eth0' ] },
+				eth0: { devtype: 'ethernet', carrier: true },
+				wg0: { devtype: 'wireguard', up: true, carrier: true }
+			} ] }),
+			'luci.vantage wireless': () => ({ result: [ 0 ] }),
+			'luci.vantage thermal': () => ({ result: [ 0, { zones: [] } ] }),
+			'luci.vantage wired': () => ({ result: [ 0, { hosts: [ { mac: '00:00:5e:00:53:33', port: 'eth0', bridge: 'br-lan', seen: 2 } ] } ] }),
+			'luci-rpc getHostHints': () => { hintsCalls++; return { result: [ 0 ] }; }
+		};
+		const self = Object.create(loadView(null, luciRpc(baseFrames)));
+		self.st = {};
+		const raw = await self.fetch();
+		const m = model.build(raw);
+		self.markWired(m, raw);
+		self.m = m;
+		assert.deepEqual([ raw.wifi, raw.wifiMissing, raw.clientsPartial, m.wired ], [ {}, false, false, true ],
+			'real rpc.js { result: [0] } switches cleanly to wired-only layout');
+		assert.deepEqual(self.pathNets().map(n => n.name), [ 'lan', 'wg0' ]);
+		assert.deepEqual(self.hintsCache, {});
+		assert.equal(hintsCalls, 1);
+		now += 5000;
+		await self.fetch();
+		assert.equal(hintsCalls, 1, 'real rpc.js { result: [0] } hints cached');
+
+		/* Non-zero ubus error frames and malformed payloads still fail through real rpc.js */
+		for (const badFrame of [ [ 4 ], [ 6 ], [ 7 ], [ 0, 1 ], [ 0, [ 7 ] ], [ 0, null ], [ 0, 'bad' ] ]) {
+			const badSelf = Object.create(loadView(null, luciRpc({ ...baseFrames, 'luci.vantage wireless': () => ({ result: badFrame }) })));
+			badSelf.st = {};
+			const r = await badSelf.fetch();
+			assert.deepEqual([ r.wifi, r.wifiMissing, r.clientsPartial ], [ null, true, true ],
+				'real rpc.js frame ' + JSON.stringify(badFrame) + ' fails');
+		}
+	} finally {
+		global.L = saved.L; Date.now = saved.now;
+		if (saved.document === undefined) delete global.document; else global.document = saved.document;
+	}
+});
