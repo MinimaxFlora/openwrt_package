@@ -1,0 +1,183 @@
+name: Build Packages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: ${{ matrix.tag }}-${{ matrix.arch }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        arch:
+          - aarch64_cortex-a53
+          - aarch64_generic
+          - x86_64
+        tag:
+          - openwrt-24.10
+          - openwrt-25.12
+
+    steps:
+      - name: Free disk space
+        uses: sbwml/actions@free-disk
+
+      - name: Clone feeds
+        run: |
+          git clone --depth=1 https://github.com/MinimaxFlora/openwrt_package openwrt_package
+          # luci-app-mosdns depends on v2ray-geoip / v2ray-geosite, which live in
+          # openwrt_helloworld's v2ray-geodata package. Sparse-clone only that
+          # directory: a full clone would shadow this feed's own mosdns.
+          git clone --depth=1 --filter=blob:none --sparse \
+            https://github.com/MinimaxFlora/openwrt_helloworld helloworld
+          git -C helloworld sparse-checkout set v2ray-geodata
+
+      - name: Build Packages
+        uses: sbwml/openwrt-gh-action-sdk@helloworld
+        env:
+          ARCH: ${{ matrix.arch }}-${{ matrix.tag }}
+          FEEDNAME: packages_ci
+          PACKAGES: >-
+            airconnect autocore-arm autocore-x86 bandix-plus geo2txt
+            luci-app-adguardhome luci-app-airconnect luci-app-argon-config
+            luci-app-aurora-config luci-app-bandix-plus luci-app-diskman
+            luci-app-mentohust luci-app-mosdns luci-app-openlist2
+            luci-app-quickfile luci-app-ramfree luci-app-socat
+            luci-app-vantage luci-app-vantage-aps luci-app-vantage-tailscale
+            luci-app-vantage-traffic luci-mod-fluentdashboard
+            luci-theme-argon luci-theme-aurora luci-theme-carbon
+            luci-theme-design luci-theme-fluent luci-theme-fluent-lite
+            luci-theme-shadcn luci-theme-vantage
+            mentohust mosdns openlist2 quickfile
+          NO_REFRESH_CHECK: true
+          IGNORE_ERRORS: true
+
+      - name: Check build output
+        run: |
+          set -euo pipefail
+          src="bin/packages/${{ matrix.arch }}/packages_ci"
+          if [ ! -d "$src" ]; then
+            echo "::error::build produced no output directory: $src"
+            exit 1
+          fi
+          count=$(find "$src" -maxdepth 1 -type f \( -name '*.ipk' -o -name '*.apk' \) | wc -l)
+          echo "built packages: $count"
+          ls -lh "$src" | sed -n '1,80p'
+          if [ "$count" -eq 0 ]; then
+            echo "::error::no .ipk/.apk files were produced"
+            exit 1
+          fi
+
+          missing=0
+          for pkg in mosdns openlist2 quickfile luci-app-mosdns luci-app-openlist2 luci-theme-argon; do
+            built=$(ls -1 "$src" | grep -E "^${pkg}[_-]" || true)
+            if [ -z "$built" ]; then
+              echo "::error::$pkg was not built"
+              missing=1
+            fi
+          done
+          [ "$missing" -eq 0 ] || exit 1
+
+      - name: Upload packages
+        uses: actions/upload-artifact@v7
+        with:
+          name: pkg__${{ matrix.tag }}__${{ matrix.arch }}
+          path: bin/packages/${{ matrix.arch }}/packages_ci
+          if-no-files-found: error
+          compression-level: 0
+
+  publish:
+    name: sign and publish to opkg branch
+    needs: build
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout signing tools
+        uses: actions/checkout@v7
+
+      - name: Download packages
+        uses: actions/download-artifact@v8
+        with:
+          path: artifacts
+          pattern: pkg__*
+
+      - name: Sign indexes and publish
+        env:
+          OPKG_PRIVATE_KEY: ${{ secrets.OPKG_PRIVATE_KEY }}
+          APK_PRIVATE_KEY: ${{ secrets.APK_PRIVATE_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+
+          tools="$GITHUB_WORKSPACE/.github/tools"
+          chmod +x "$tools"/*
+          site="$GITHUB_WORKSPACE/site"
+          mkdir -p "$site"
+
+          if [ -z "${OPKG_PRIVATE_KEY:-}" ] || [ -z "${APK_PRIVATE_KEY:-}" ]; then
+            echo "::error::OPKG_PRIVATE_KEY / APK_PRIVATE_KEY secrets are missing"
+            exit 1
+          fi
+          printf '%s\n' "$OPKG_PRIVATE_KEY" > "$RUNNER_TEMP/opkg.sec"
+          printf '%s\n' "$APK_PRIVATE_KEY"  > "$RUNNER_TEMP/apk.pem"
+          chmod 600 "$RUNNER_TEMP/opkg.sec" "$RUNNER_TEMP/apk.pem"
+
+          for d in artifacts/pkg__*; do
+            name=${d##*/}
+            tag=${name#pkg__}; tag=${tag%%__*}
+            arch=${name##*__}
+            out="$site/$tag/$arch"
+            echo "::group::$tag/$arch"
+            mkdir -p "$out"
+            cp -a "$d"/. "$out"/
+
+            if [ "$tag" = "openwrt-24.10" ]; then
+              ( cd "$out"
+                MKHASH="$tools/mkhash" "$tools/ipkg-make-index.sh" . > Packages 2>/dev/null
+                gzip -9nc Packages > Packages.gz
+                "$tools/usign" -S -m Packages -s "$RUNNER_TEMP/opkg.sec" -x Packages.sig
+                echo "signed $(ls *.ipk | wc -l) ipk -> $(stat -c%s Packages.gz) B index"
+              )
+            else
+              ( cd "$out"
+                for f in *.apk; do
+                  "$tools/apk" adbsign --allow-untrusted --sign-key "$RUNNER_TEMP/apk.pem" "$f"
+                done
+                "$tools/apk" mkndx --allow-untrusted --sign-key "$RUNNER_TEMP/apk.pem" \
+                  -d "OpenWrt Package $tag $arch" -o packages.adb *.apk
+                {
+                  printf '{\n  "version": 2,\n  "architecture": "%s",\n  "packages": {\n' "$arch"
+                  "$tools/apk" adbdump packages.adb | awk '
+                    /^  - name: / { name = $3; next }
+                    name != "" && /^    version: / {
+                      printf "%s    \"%s\": \"%s\"", (n++ ? ",\n" : ""), name, $2
+                      name = ""
+                    }
+                    END { printf "\n" }
+                  '
+                  printf '  }\n}\n'
+                } > index.json
+                echo "signed $(ls *.apk | wc -l) apk -> $(stat -c%s packages.adb) B index"
+              )
+            fi
+            echo "::endgroup::"
+          done
+
+          cp "$GITHUB_WORKSPACE/.github/keys/key-build.pub" "$site/"
+          cp "$GITHUB_WORKSPACE/.github/keys/key-build.pem" "$site/"
+          cp "$GITHUB_WORKSPACE/.github/pages/favicon.ico" "$site/"
+          printf 'package.tatalvpai.vip\n' > "$site/CNAME"
+          : > "$site/.nojekyll"
+
+          python3 "$GITHUB_WORKSPACE/.github/pages/make_index.py" "$site"
+
+          cd "$site"
+          git init -q -b opkg
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "feed: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          git push -q --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" opkg
+          echo "published $(git ls-files | wc -l) files, $(du -sh . | cut -f1) total"
