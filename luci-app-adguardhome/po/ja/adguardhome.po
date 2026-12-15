@@ -1,0 +1,399 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: luci-app-adguardhome\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:546
+msgid "AdGuard Home"
+msgstr "AdGuard ホーム"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:640
+msgid "AdGuardHome Bin path if no bin will auto download"
+msgstr "ビンが自動ダウンロードされない場合の AdGuardHome ビンのパス"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:657
+msgid "AdGuardHome config path"
+msgstr "AdGuardHome 構成パス"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:671
+msgid "AdGuardHome runtime log file; 'syslog' writes to system log; empty disables logging"
+msgstr "AdGuardHome ランタイム ログ ファイル。 「syslog」はシステム ログに書き込みます。空の場合はログ記録が無効になります"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:664
+msgid "AdGuardHome work dir include rules,audit log and database"
+msgstr "AdGuardHome の作業ディレクトリにはルール、監査ログ、データベースが含まれます"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:476
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:766
+msgid "Apply GFW list now"
+msgstr "今すぐ GFW リストを適用します"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:684
+msgid "Auto (built-in mirrors)"
+msgstr "オート（ミラー内蔵）"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:740
+msgid "Auto update gfwlist and restart AdGuardHome"
+msgstr "gfwlist を自動更新し、AdGuardHome を再起動します"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:741
+msgid "Auto update ipset list and restart AdGuardHome"
+msgstr "IPset リストを自動更新し、AdGuardHome を再起動します"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:739
+msgid "Auto update ipv6 hosts and restart AdGuardHome"
+msgstr "IPv6 ホストを自動更新し、AdGuardHome を再起動します"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:711
+msgid "Backup workdir files when shutdown"
+msgstr "シャットダウン時に workdir ファイルをバックアップする"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:717
+msgid "Backup workdir path"
+msgstr "バックアップ作業ディレクトリのパス"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:610
+msgid "Beta Version"
+msgstr "ベータ版"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:639
+msgid "Bin Path"
+msgstr "ビンのパス"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:647
+msgid "bin use less space,but may have compatibility issues"
+msgstr "bin は使用するスペースが少なくなりますが、互換性の問題が発生する可能性があります"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:602
+msgid "Browser management port"
+msgstr "ブラウザ管理ポート"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:628
+msgid "Change management password"
+msgstr "管理パスワードの変更"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:193
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:216
+msgid "Check..."
+msgstr "チェックしてください..."
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:550
+msgid "Collecting data..."
+msgstr "データを収集中..."
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:651
+msgid "compress best(can be slow for big files)"
+msgstr "最適な圧縮 (大きなファイルの場合は遅くなる可能性があります)"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:650
+msgid "compress better"
+msgstr "より良く圧縮する"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:649
+msgid "compress faster"
+msgstr "より速く圧縮する"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:702
+msgid "config file"
+msgstr "設定ファイル"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:657
+msgid "Config Path"
+msgstr "構成パス"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/manual.js:120
+msgid "Configuration check failed"
+msgstr "構成チェックに失敗しました"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:701
+msgid "core bin"
+msgstr "コアビン"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:594
+msgid "Core Config"
+msgstr "コア構成"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:40
+msgid "core error"
+msgstr "コアエラー"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:608
+msgid "Core Version"
+msgstr "コアバージョン"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:737
+msgid "Crontab task"
+msgstr "Crontab タスク"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:617
+msgid "Current core version:"
+msgstr "現在のコアバージョン:"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:744
+msgid "Currently active:"
+msgstr "現在アクティブ:"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/log.js:120
+msgid "dellog"
+msgstr "デログ"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:682
+msgid "Download acceleration"
+msgstr "ダウンロードの高速化"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/log.js:130
+msgid "download log"
+msgstr "ダウンロードログ"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:598
+msgid "Enable"
+msgstr "有効にする"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:629
+msgid "Enter the new password, click \"Load culculate model\" then \"Culculate\", finally save/apply"
+msgstr "新しいパスワードを入力し、「計算モデルのロード」をクリックしてから「計算」をクリックし、最後に保存/適用します"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:707
+msgid "filters"
+msgstr "フィルター"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:116
+msgid "Force update"
+msgstr "強制更新"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:547
+msgid "Free and open source, powerful network-wide ads & trackers blocking DNS server."
+msgstr "無料でオープンソースの強力なネットワーク全体の広告とトラッカーが DNS サーバーをブロックします。"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:752
+msgid "GFW list mode"
+msgstr "GFWリストモード"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:759
+msgid "Gfwlist upstream dns server"
+msgstr "Gfwlist アップストリーム DNS サーバー"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:748
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:755
+msgid "IPSET split"
+msgstr "IPSET分割"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:700
+msgid "Keep files when system upgrade"
+msgstr "システムアップグレード時にファイルを保持する"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:609
+msgid "Latest Version"
+msgstr "最新バージョン"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:252
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:261
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:264
+msgid "Load culculate model"
+msgstr "計算モデルのロード"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:257
+msgid "loading..."
+msgstr "読み込み中..."
+
+#: htdocs/luci-static/resources/view/AdGuardHome/log.js:117
+msgid "localtime"
+msgstr "現地時間"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:703
+msgid "log file"
+msgstr "ログファイル"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:593
+msgid "Main Config"
+msgstr "メイン構成"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:27
+msgid "no config"
+msgstr "設定がありません"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:33
+msgid "no core"
+msgstr "コアがありません"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:621
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:648
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:750
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:753
+msgid "none"
+msgstr "なし"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:560
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:572
+msgid "Not redirect"
+msgstr "リダイレクトしない"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:571
+msgid "NOT RUNNING"
+msgstr "稼働していません"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:760
+msgid "Only used in Upstream DNS split mode"
+msgstr "アップストリーム DNS 分割モードでのみ使用されます"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:564
+msgid "Open Web Interface"
+msgstr "オープンなウェブインターフェイス"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:595
+msgid "Other Config"
+msgstr "その他の設定"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:307
+msgid "Path is a directory:"
+msgstr "パスはディレクトリです:"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:326
+msgid "Path is a file:"
+msgstr "パスはファイルです:"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/log.js:212
+msgid "Please add log path in config to enable log"
+msgstr "ログを有効にするには、設定にログ パスを追加してください"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:738
+msgid "Please change time and args in crontab"
+msgstr "crontabの時刻と引数を変更してください"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:706
+msgid "querylog.json"
+msgstr "クエリログ.json"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:623
+msgid "Redirect 53 port to AdGuardHome"
+msgstr "53 ポートを AdGuardHome にリダイレクトします"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:620
+msgid "Redirect mode"
+msgstr "リダイレクトモード"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:560
+msgid "Redirected"
+msgstr "リダイレクトされました"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/manual.js:184
+msgid "Reload Config"
+msgstr "設定をリロードする"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:134
+#: htdocs/luci-static/resources/view/AdGuardHome/log.js:98
+msgid "reverse"
+msgstr "逆に"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:746
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:748
+msgid "rules"
+msgstr "ルール"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:622
+msgid "Run as dnsmasq upstream server"
+msgstr "dnsmasq アップストリーム サーバーとして実行"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:558
+msgid "RUNNING"
+msgstr "ランニング中"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:767
+msgid "Runs in background using the saved mode; list refresh needs network access"
+msgstr "保存モードを使用してバックグラウンドで実行します。リストの更新にはネットワーク アクセスが必要です"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:670
+msgid "Runtime log file"
+msgstr "実行時ログファイル"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:490
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:704
+msgid "sessions.db"
+msgstr "セッション.db"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:634
+msgid "Start up only when the network is normal"
+msgstr "ネットワークが正常な場合のみ起動する"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:705
+msgid "stats.db"
+msgstr "統計.db"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:768
+msgid "Sync"
+msgstr "同期"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:775
+msgid "Syncing..."
+msgstr "同期中..."
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:652
+msgid "try all available compression methods & filters [slow]"
+msgstr "利用可能な圧縮方法とフィルターをすべて試してください [遅い]"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:653
+msgid "try even more compression variants [very slow]"
+msgstr "さらに多くの圧縮バリアントを試してください [非常に遅い]"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:110
+msgid "Update core version"
+msgstr "コアバージョンを更新する"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:159
+msgid "Update failed"
+msgstr "アップデートに失敗しました"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:159
+msgid "Updated"
+msgstr "更新されました"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:613
+msgid "Upgrade Core"
+msgstr "コアのアップグレード"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:746
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:754
+msgid "Upstream DNS split"
+msgstr "アップストリームDNS分割"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:624
+msgid "Use port 53 replace dnsmasq"
+msgstr "dnsmasq を置き換えるポート 53 を使用する"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/manual.js:190
+msgid "Use template"
+msgstr "テンプレートを使用する"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:646
+msgid "use upx to compress bin after download"
+msgstr "ダウンロード後に upx を使用して bin を圧縮します"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/manual.js:219
+msgid "WARNING!!! no bin found apply config will not be test"
+msgstr "警告!!!ビンが見つかりません。設定の適用はテストされません"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:711
+msgid "Will be restore when workdir/data is empty"
+msgstr "workdir/dataが空の場合に復元されます"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:663
+msgid "Work dir"
+msgstr "作業ディレクトリ"
+
+#: root/usr/share/luci/menu.d/luci-app-adguardhome.json:47
+msgid "Manual Config"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:214
+msgid "Culculate"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:440
+msgid "Auto detects and uses the fastest mirror; a manual choice always uses that mirror"
+msgstr ""

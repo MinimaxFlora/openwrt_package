@@ -1,0 +1,399 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: luci-app-adguardhome\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:546
+msgid "AdGuard Home"
+msgstr "Accueil AdGuard"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:640
+msgid "AdGuardHome Bin path if no bin will auto download"
+msgstr "Chemin AdGuardHome Bin si aucun bac n'est téléchargé automatiquement"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:657
+msgid "AdGuardHome config path"
+msgstr "Chemin de configuration AdGuardHome"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:671
+msgid "AdGuardHome runtime log file; 'syslog' writes to system log; empty disables logging"
+msgstr "Fichier journal d'exécution AdGuardHome ; « syslog » écrit dans le journal système ; vide désactive la journalisation"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:664
+msgid "AdGuardHome work dir include rules,audit log and database"
+msgstr "Le répertoire de travail AdGuardHome comprend des règles, un journal d'audit et une base de données"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:476
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:766
+msgid "Apply GFW list now"
+msgstr "Appliquer la liste GFW maintenant"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:684
+msgid "Auto (built-in mirrors)"
+msgstr "Auto (rétroviseurs intégrés)"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:740
+msgid "Auto update gfwlist and restart AdGuardHome"
+msgstr "Mettre à jour automatiquement gfwlist et redémarrer AdGuardHome"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:741
+msgid "Auto update ipset list and restart AdGuardHome"
+msgstr "Mettre à jour automatiquement la liste d'ipset et redémarrer AdGuardHome"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:739
+msgid "Auto update ipv6 hosts and restart AdGuardHome"
+msgstr "Mettre à jour automatiquement les hôtes ipv6 et redémarrer AdGuardHome"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:711
+msgid "Backup workdir files when shutdown"
+msgstr "Sauvegarder les fichiers du répertoire de travail à l'arrêt"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:717
+msgid "Backup workdir path"
+msgstr "Chemin du répertoire de travail de sauvegarde"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:610
+msgid "Beta Version"
+msgstr "Version bêta"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:639
+msgid "Bin Path"
+msgstr "Chemin du bac"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:647
+msgid "bin use less space,but may have compatibility issues"
+msgstr "bin utilise moins d'espace, mais peut avoir des problèmes de compatibilité"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:602
+msgid "Browser management port"
+msgstr "Port de gestion du navigateur"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:628
+msgid "Change management password"
+msgstr "Changer le mot de passe de gestion"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:193
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:216
+msgid "Check..."
+msgstr "Vérifiez..."
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:550
+msgid "Collecting data..."
+msgstr "Collecte de données..."
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:651
+msgid "compress best(can be slow for big files)"
+msgstr "mieux compresser (peut être lent pour les gros fichiers)"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:650
+msgid "compress better"
+msgstr "mieux compresser"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:649
+msgid "compress faster"
+msgstr "compresser plus rapidement"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:702
+msgid "config file"
+msgstr "fichier de configuration"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:657
+msgid "Config Path"
+msgstr "Chemin de configuration"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/manual.js:120
+msgid "Configuration check failed"
+msgstr "Échec de la vérification de la configuration"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:701
+msgid "core bin"
+msgstr "bac à noyaux"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:594
+msgid "Core Config"
+msgstr "Configuration de base"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:40
+msgid "core error"
+msgstr "erreur principale"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:608
+msgid "Core Version"
+msgstr "Version de base"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:737
+msgid "Crontab task"
+msgstr "Tâche Crontab"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:617
+msgid "Current core version:"
+msgstr "Version de base actuelle :"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:744
+msgid "Currently active:"
+msgstr "Actuellement actif :"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/log.js:120
+msgid "dellog"
+msgstr "Dellog"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:682
+msgid "Download acceleration"
+msgstr "Accélération du téléchargement"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/log.js:130
+msgid "download log"
+msgstr "télécharger le journal"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:598
+msgid "Enable"
+msgstr "Activer"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:629
+msgid "Enter the new password, click \"Load culculate model\" then \"Culculate\", finally save/apply"
+msgstr "Entrez le nouveau mot de passe, cliquez sur \"Charger le modèle culculate\" puis sur \"Culculate\", enfin enregistrez/appliquez"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:707
+msgid "filters"
+msgstr "filtres"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:116
+msgid "Force update"
+msgstr "Forcer la mise à jour"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:547
+msgid "Free and open source, powerful network-wide ads & trackers blocking DNS server."
+msgstr "Publicités et trackers gratuits et open source puissants à l’échelle du réseau bloquant le serveur DNS."
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:752
+msgid "GFW list mode"
+msgstr "Mode liste GFW"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:759
+msgid "Gfwlist upstream dns server"
+msgstr "Serveur DNS en amont Gfwlist"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:748
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:755
+msgid "IPSET split"
+msgstr "Division IPSET"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:700
+msgid "Keep files when system upgrade"
+msgstr "Conserver les fichiers lors de la mise à niveau du système"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:609
+msgid "Latest Version"
+msgstr "Dernière version"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:252
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:261
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:264
+msgid "Load culculate model"
+msgstr "Charger le modèle de calcul"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:257
+msgid "loading..."
+msgstr "chargement..."
+
+#: htdocs/luci-static/resources/view/AdGuardHome/log.js:117
+msgid "localtime"
+msgstr "heure locale"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:703
+msgid "log file"
+msgstr "fichier journal"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:593
+msgid "Main Config"
+msgstr "Configuration principale"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:27
+msgid "no config"
+msgstr "pas de configuration"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:33
+msgid "no core"
+msgstr "pas de noyau"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:621
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:648
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:750
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:753
+msgid "none"
+msgstr "aucun"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:560
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:572
+msgid "Not redirect"
+msgstr "Ne pas rediriger"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:571
+msgid "NOT RUNNING"
+msgstr "NE FONCTIONNE PAS"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:760
+msgid "Only used in Upstream DNS split mode"
+msgstr "Utilisé uniquement en mode partagé DNS amont"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:564
+msgid "Open Web Interface"
+msgstr "Interface Web ouverte"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:595
+msgid "Other Config"
+msgstr "Autre configuration"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:307
+msgid "Path is a directory:"
+msgstr "Le chemin est un répertoire :"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:326
+msgid "Path is a file:"
+msgstr "Le chemin est un fichier :"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/log.js:212
+msgid "Please add log path in config to enable log"
+msgstr "Veuillez ajouter le chemin du journal dans la configuration pour activer le journal"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:738
+msgid "Please change time and args in crontab"
+msgstr "Veuillez modifier l'heure et les arguments dans la crontab"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:706
+msgid "querylog.json"
+msgstr "journal de requêtes.json"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:623
+msgid "Redirect 53 port to AdGuardHome"
+msgstr "Rediriger le port 53 vers AdGuardHome"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:620
+msgid "Redirect mode"
+msgstr "Mode de redirection"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:560
+msgid "Redirected"
+msgstr "Redirigé"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/manual.js:184
+msgid "Reload Config"
+msgstr "Recharger la configuration"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:134
+#: htdocs/luci-static/resources/view/AdGuardHome/log.js:98
+msgid "reverse"
+msgstr "inverser"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:746
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:748
+msgid "rules"
+msgstr "règles"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:622
+msgid "Run as dnsmasq upstream server"
+msgstr "Exécuter en tant que serveur dnsmasq en amont"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:558
+msgid "RUNNING"
+msgstr "COURIR"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:767
+msgid "Runs in background using the saved mode; list refresh needs network access"
+msgstr "Fonctionne en arrière-plan en utilisant le mode enregistré ; L'actualisation de la liste nécessite un accès au réseau"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:670
+msgid "Runtime log file"
+msgstr "Fichier journal d'exécution"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:490
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:704
+msgid "sessions.db"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:634
+msgid "Start up only when the network is normal"
+msgstr "Démarrez uniquement lorsque le réseau est normal"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:705
+msgid "stats.db"
+msgstr "statistiques.db"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:768
+msgid "Sync"
+msgstr "Synchroniser"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:775
+msgid "Syncing..."
+msgstr "Synchronisation..."
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:652
+msgid "try all available compression methods & filters [slow]"
+msgstr "essayez toutes les méthodes de compression et filtres disponibles [lent]"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:653
+msgid "try even more compression variants [very slow]"
+msgstr "essayez encore plus de variantes de compression [très lent]"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:110
+msgid "Update core version"
+msgstr "Mettre à jour la version principale"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:159
+msgid "Update failed"
+msgstr "La mise à jour a échoué"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:159
+msgid "Updated"
+msgstr "Mis à jour"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:613
+msgid "Upgrade Core"
+msgstr "Mettre à niveau le noyau"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:746
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:754
+msgid "Upstream DNS split"
+msgstr "Division DNS en amont"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:624
+msgid "Use port 53 replace dnsmasq"
+msgstr "Utilisez le port 53 pour remplacer DNSmasq"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/manual.js:190
+msgid "Use template"
+msgstr "Utiliser un modèle"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:646
+msgid "use upx to compress bin after download"
+msgstr "utilisez upx pour compresser bin après le téléchargement"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/manual.js:219
+msgid "WARNING!!! no bin found apply config will not be test"
+msgstr "ATTENTION !!! aucun bac trouvé appliquer la configuration ne sera pas testé"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:711
+msgid "Will be restore when workdir/data is empty"
+msgstr "Sera restauré lorsque le répertoire de travail/les données seront vides"
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:663
+msgid "Work dir"
+msgstr "Répertoire de travail"
+
+#: root/usr/share/luci/menu.d/luci-app-adguardhome.json:47
+msgid "Manual Config"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:214
+msgid "Culculate"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/AdGuardHome/base.js:440
+msgid "Auto detects and uses the fastest mirror; a manual choice always uses that mirror"
+msgstr ""

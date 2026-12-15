@@ -1,0 +1,53 @@
+#!/bin/sh
+chmod +x /etc/init.d/AdGuardHome
+uci -q batch <<-EOF >/dev/null 2>&1
+	delete ucitrack.@AdGuardHome[-1]
+	add ucitrack AdGuardHome
+	set ucitrack.@AdGuardHome[-1].init=AdGuardHome
+	commit ucitrack
+	delete AdGuardHome.AdGuardHome.ucitracktest
+EOF
+
+# ---------------------------------------------------------------------------
+# 升级迁移：/etc/config/AdGuardHome 是 conffile，从旧版（纯 Lua 版）升级时
+# apk/opkg 会保留旧文件（并在旁边生成 .apk-new），新版依赖的选项不会自动出现。
+# 缺少 update_url 会让「更新内核」拼出空链接直接失败，这里只补缺失项，不覆盖已有值。
+# ---------------------------------------------------------------------------
+uci -q get AdGuardHome.AdGuardHome.core_version >/dev/null 2>&1 || \
+	uci set AdGuardHome.AdGuardHome.core_version='latest'
+uci -q get AdGuardHome.AdGuardHome.waitonboot >/dev/null 2>&1 || \
+	uci set AdGuardHome.AdGuardHome.waitonboot='1'
+uci -q get AdGuardHome.AdGuardHome.update_url >/dev/null 2>&1 || \
+	uci set AdGuardHome.AdGuardHome.update_url='https://github.com/AdguardTeam/AdGuardHome/releases/download/${Cloud_Version}/AdGuardHome_linux_${Arch}.tar.gz'
+
+# GFW 列表模式：老配置没有 gfwmode，按 AdGuardHome.yaml 里已有的内容推断，
+# 避免升级后被当成 none 而把用户已有的规则清空。
+if ! uci -q get AdGuardHome.AdGuardHome.gfwmode >/dev/null 2>&1; then
+	gfwmode=none
+	if [ -f /etc/AdGuardHome.yaml ]; then
+		if grep -q 'programaddstart' /etc/AdGuardHome.yaml 2>/dev/null; then
+			gfwmode=upstream
+		elif grep -qE 'ipset_file:[[:space:]]*"?/etc/AdGuardHome/ipset\.txt' /etc/AdGuardHome.yaml 2>/dev/null; then
+			gfwmode=ipset
+		fi
+	fi
+	uci set AdGuardHome.AdGuardHome.gfwmode="$gfwmode"
+fi
+
+# 下载加速站：老配置没有 mirror，按 update_mirror 反推一个等价选项
+if ! uci -q get AdGuardHome.AdGuardHome.mirror >/dev/null 2>&1; then
+	um=$(uci -q get AdGuardHome.AdGuardHome.update_mirror 2>/dev/null)
+	case "$um" in
+	"")			mirror=auto ;;
+	"https://gh-proxy.com/")	mirror=gh-proxy ;;
+	"https://ghfast.top/")		mirror=ghfast ;;
+	"https://gh-proxy.net/")	mirror=gh-proxy.net ;;
+	*)			mirror=custom ;;
+	esac
+	uci set AdGuardHome.AdGuardHome.mirror="$mirror"
+fi
+
+uci -q commit AdGuardHome
+
+rm -f /tmp/luci-indexcache
+exit 0
