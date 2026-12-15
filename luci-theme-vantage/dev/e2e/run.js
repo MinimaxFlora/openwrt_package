@@ -153,6 +153,9 @@ async function launchCdpChromium(bin) {
 				async setViewport(w, h) {
 					await setViewport(w, h, !!opts.hasTouch);
 				},
+				async forcedColors(on) {
+					await cdp.send('Emulation.setEmulatedMedia', { features: [ { name: 'forced-colors', value: on ? 'active' : 'none' } ] });
+				},
 				async evaluate(fn, arg) {
 					const expr = arg === undefined
 						? `(${fn.toString()})()`
@@ -200,6 +203,7 @@ async function launchPlaywrightBrowser(pw, name) {
 				pageErrors,
 				async goto(url) { await page.goto(url, { waitUntil: 'load' }); },
 				async setViewport(w, h) { await page.setViewportSize({ width: Math.round(w), height: Math.round(h) }); },
+				async forcedColors(on) { await page.emulateMedia({ forcedColors: on ? 'active' : 'none' }); },
 				async evaluate(fn, arg) { return arg === undefined ? page.evaluate(fn) : page.evaluate(fn, arg); },
 				async close() { await ctx.close(); }
 			};
@@ -269,6 +273,75 @@ async function runSuite(driver, baseUrl) {
 		results.push({ name, ms: Date.now() - t0 });
 		console.log(`  ✔ [${driver.name}] ${name} (${Date.now() - t0}ms)`);
 	}
+
+	await run('clients: a row focused from the keyboard draws a ring of its own', async () => {
+		const page = await driver.newPage({ viewport: { width: 1440, height: 900 } });
+		try {
+			await page.goto(baseUrl + '/?scenario=router');
+			await waitReady(page);
+			const ring = await page.evaluate(() => {
+				const tr = document.querySelector('#vt-clients tbody tr.vt-row');
+				tr.focus();
+				const cs = getComputedStyle(tr);
+				return { focused: document.activeElement === tr, visible: tr.matches(':focus-visible'), style: cs.outlineStyle, width: parseFloat(cs.outlineWidth) };
+			});
+			assert.deepEqual(ring, { focused: true, visible: true, style: 'solid', width: 2 });
+			assert.deepEqual(page.pageErrors, []);
+		} finally { await page.close(); }
+	});
+
+	/* forced colours drop box-shadow and keep one border colour: a field whose focus is a border and a ring
+	   needs an outline (Chromium emulates it; the other engines' emulation is not relied on) */
+	if (/^chromium/.test(driver.name)) await run('forced colours: a focused filter, form field and LuCI dropdown keep an outline', async () => {
+		const page = await driver.newPage({ viewport: { width: 1440, height: 900 } });
+		try {
+			await page.goto(baseUrl + '/?scenario=router');
+			await waitReady(page);
+			await page.forcedColors(true);
+			const outline = await page.evaluate(() => {
+				const probe = el => { el.focus(); const cs = getComputedStyle(el); return { focused: document.activeElement === el, style: cs.outlineStyle, width: parseFloat(cs.outlineWidth) }; };
+				const filter = document.querySelector('.vt-filter'), input = document.querySelector('.vt-filter-input');
+				const field = document.body.appendChild(Object.assign(document.createElement('input'), { type: 'text' }));
+				const drop = document.body.appendChild(Object.assign(document.createElement('div'), { className: 'cbi-dropdown', tabIndex: 0 }));
+				const r = { matches: matchMedia('(forced-colors: active)').matches };
+				input.focus();
+				const f = getComputedStyle(filter);
+				r.filter = { focused: document.activeElement === input, style: f.outlineStyle, width: parseFloat(f.outlineWidth) };
+				r.field = probe(field);
+				r.dropdown = probe(drop);
+				field.remove(); drop.remove();
+				return r;
+			});
+			const ring = { focused: true, style: 'solid', width: 2 };
+			assert.deepEqual(outline, { matches: true, filter: ring, field: ring, dropdown: ring });
+			assert.deepEqual(page.pageErrors, []);
+		} finally { await page.close(); }
+	});
+
+	/* the SSID cards of the path at a laptop's 1280 px are 30em wide: with the address column they left a client
+	   name about 11 characters ("doc-speaker" came out "doc-s..."). Roomier cards keep the address. */
+	await run('network path: at 1280 px a client name is not cut by the address column, at 1600 px the address stays', async () => {
+		const count = async width => {
+			const page = await driver.newPage({ viewport: { width, height: 900 } });
+			try {
+				await page.goto(baseUrl + '/?scenario=router');
+				await waitReady(page);
+				const r = await page.evaluate(async () => {
+					await window.__vantageTriggerPoll();
+					await window.__vantageTriggerPoll();
+					await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+					const names = Array.from(document.querySelectorAll('.vt-path-mesh .vt-branch-ssids .vt-leaf-name'));
+					const ip = document.querySelector('.vt-path-mesh .vt-branch-ssids .vt-leaf-ip');
+					return { names: names.length, cut: names.filter(e => e.scrollWidth > e.clientWidth + 1).length, ip: !!ip && getComputedStyle(ip).display !== 'none' };
+				});
+				assert.deepEqual(page.pageErrors, []);
+				return r;
+			} finally { await page.close(); }
+		};
+		const laptop = await count(1280), wide = await count(1600);
+		assert.ok(laptop.names >= 8, 'client rows are drawn');
+		assert.deepEqual([ laptop.cut, wide.cut, wide.ip ], [ 0, 0, true ], JSON.stringify({ laptop, wide }));
+	});
 
 	await run('desktop 1440x900: zero errors, keyed Clients DOM & selection survive live polls, axis untouched, talkers focus kept', async () => {
 		const page = await driver.newPage({ viewport: { width: 1440, height: 900 } });
@@ -386,6 +459,28 @@ async function runSuite(driver, baseUrl) {
 		} finally { await page.close(); }
 	});
 
+	/* a detail card's value is as wide as a rate reads ("866 Mbit/s", bold, in half of a phone's drawer): at a
+	   large Text size it used to spill out of its card (white-space: nowrap), now it breaks */
+	await run('client drawer on a 320 px phone at Text size 150: a long value stays inside its card', async () => {
+		const page = await driver.newPage({ viewport: { width: 320, height: 800 } });
+		try {
+			await page.goto(baseUrl + '/?scenario=router&text=150');
+			await waitReady(page);
+			const cards = await page.evaluate(async () => {
+				const v = window.__vantageView, c = v.m.clients.filter(x => !x.ap && x.signal != null)[0];
+				v.openDrawer('client', c.mac);
+				await new Promise(r => setTimeout(r, 500));
+				const values = Array.from(document.querySelectorAll('.vt-drawer .vt-dcard-value'));
+				values.forEach(el => { el.textContent = '866 Mbit/s'; });
+				return values.map(el => ({ spill: el.scrollWidth - el.clientWidth, inside: el.getBoundingClientRect().right <= el.closest('.vt-dcard').getBoundingClientRect().right + 1 }));
+			});
+			assert.ok(cards.length >= 2);
+			assert.deepEqual(cards.map(c => c.inside), cards.map(() => true), 'inside the card');
+			assert.ok(cards.every(c => c.spill <= 1), 'no spill: ' + JSON.stringify(cards));
+			assert.deepEqual(page.pageErrors, []);
+		} finally { await page.close(); }
+	});
+
 	await run('health keeps native roles and a quickly reopened drawer is visible and focused', async () => {
 		const page = await driver.newPage({ viewport: { width: 1440, height: 900 } });
 		try {
@@ -424,6 +519,28 @@ async function runSuite(driver, baseUrl) {
 				return { roles, visible, openClass, onScreen, focused, closed: drawer.hidden && back.hidden && document.activeElement === radio };
 			});
 			assert.deepEqual(result, { roles: 6, visible: true, openClass: true, onScreen: true, focused: true, closed: true });
+			assert.deepEqual(page.pageErrors, []);
+		} finally { await page.close(); }
+	});
+
+	/* with paired access points the path's gateway, link and device columns gave up room to the branches: at a
+	   laptop's 1280 px the address broke in two lines and the link's and the device's labels were cut */
+	await run('network path: at 1280 px the gateway address stays on one line and the link and device labels are not cut', async () => {
+		const page = await driver.newPage({ viewport: { width: 1280, height: 900 } });
+		try {
+			await page.goto(baseUrl + '/?scenario=router');
+			await waitReady(page);
+			const r = await page.evaluate(async () => {
+				await window.__vantageTriggerPoll();
+				await window.__vantageTriggerPoll();
+				await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+				const mesh = document.querySelector('.vt-path-mesh');
+				const gw = mesh && mesh.querySelector('.vt-node-gw .vt-node-title');
+				const cut = sel => Array.from(mesh.querySelectorAll(sel)).filter(e => e.scrollWidth > e.clientWidth + 1).map(e => e.textContent.trim());
+				return { mesh: !!mesh, lines: gw ? Math.round(gw.getBoundingClientRect().height / parseFloat(getComputedStyle(gw).lineHeight)) : 0,
+					link: cut('.vt-link-meta'), kicker: cut('.vt-node-kicker') };
+			});
+			assert.deepEqual(r, { mesh: true, lines: 1, link: [], kicker: [] });
 			assert.deepEqual(page.pageErrors, []);
 		} finally { await page.close(); }
 	});
@@ -601,6 +718,129 @@ async function runSuite(driver, baseUrl) {
 			assert.ok(info.rows >= 5, 'wired hosts listed (' + info.rows + ')');
 			assert.ok(info.nets.includes('lan'), 'wired-only path shows lan network: ' + JSON.stringify(info.nets));
 			assert.ok(info.nets.includes('wg0'), 'wired-only path shows wg0 interface: ' + JSON.stringify(info.nets));
+			assert.deepEqual(page.consoleErrors, []);
+			assert.deepEqual(page.pageErrors, []);
+		} finally { await page.close(); }
+	});
+
+	/* the covered elements and the tiles where they are, with the setting
+	   off, on, and on again after a reload: the same boxes, each covered */
+	async function hideDetails(query, label) {
+		const page = await driver.newPage({ viewport: { width: 1440, height: 900 } });
+		try {
+			await page.goto(baseUrl + '/?' + query);
+			await waitReady(page);
+			await page.evaluate(() => { try { localStorage.removeItem('vantage.private.v1'); } catch (e) {} });
+			const boxes = () => page.evaluate(() => {
+				/* laid-out sizes and places, whatever the page's scroll */
+				const size = el => { const b = el.getBoundingClientRect(); return [ Math.round(b.width * 2) / 2, Math.round(b.height * 2) / 2 ]; };
+				const place = el => [ el.offsetLeft, el.offsetTop, el.offsetWidth, el.offsetHeight ];
+				const sens = Array.from(document.querySelectorAll('.vt-app .vt-sens')).filter(el => el.getClientRects().length && el.textContent.trim());
+				return {
+					on: document.querySelector('.vt-app').classList.contains('vt-private'),
+					pressed: document.querySelector('.vt-private-btn').getAttribute('aria-pressed'),
+					sens: sens.map(size), tiles: Array.from(document.querySelectorAll('.vt-grid > .vt-cell')).map(place),
+					/* covered: no text to see, a block where it was */
+					shown: sens.filter(el => { const s = getComputedStyle(el); return s.color !== 'rgba(0, 0, 0, 0)' || s.backgroundColor === 'rgba(0, 0, 0, 0)'; }).map(el => el.textContent.trim()).slice(0, 5),
+					tips: Array.from(document.querySelectorAll('.vt-app .vt-sens[title], .vt-app [data-vt-tip="sens"][title]')).length
+				};
+			});
+			const off = await boxes();
+			assert.equal(off.on, false, label + ': off by default');
+			assert.ok(off.sens.length >= 20, label + ': names and addresses are marked (' + off.sens.length + ')');
+			assert.ok(off.tips > 0, label + ': tooltips that name things, off');
+			await page.evaluate(() => document.querySelector('.vt-private-btn').click());
+			await waitLayout(page);
+			const on = await boxes();
+			assert.equal(on.on, true, label + ': on');
+			assert.equal(on.pressed, 'true');
+			assert.deepEqual(on.sens, off.sens, label + ': every covered element keeps its size');
+			assert.deepEqual(on.tiles, off.tiles, label + ': no tile moves');
+			assert.deepEqual(on.shown, [], label + ': each one covered');
+			assert.equal(on.tips, 0, label + ': no tooltip names anything');
+			await page.goto(baseUrl + '/?' + query);
+			await waitReady(page);
+			const again = await boxes();
+			assert.equal(again.on, true, label + ': kept across a reload');
+			assert.deepEqual(again.shown, []);
+			await page.evaluate(() => document.querySelector('.vt-private-btn').click());
+			await waitLayout(page);
+			const back = await boxes();
+			assert.equal(back.on, false, label + ': off again');
+			assert.ok(back.tips > 0, label + ': the tooltips are back');
+			assert.deepEqual(page.consoleErrors.filter(e => !/404 \(Not Found\)/.test(e)), []);
+			assert.deepEqual(page.pageErrors, []);
+		} finally {
+			await page.evaluate(() => { try { localStorage.removeItem('vantage.private.v1'); } catch (e) {} }).catch(() => {});
+			await page.close();
+		}
+	}
+
+	await run('hide details: covered names and addresses keep their boxes, no tile moves, tooltips held; kept across a reload', async () => {
+		await hideDetails('scenario=router', 'Vantage');
+	});
+
+	await run('hide details under Bootstrap (?theme=bootstrap): the same', async () => {
+		await hideDetails('scenario=router&theme=bootstrap', 'Bootstrap');
+	});
+
+	await run('Multi-WAN: secondary rates follow their wire and the switch port supplies link speed', async () => {
+		const page = await driver.newPage({ viewport: { width: 1440, height: 900 } });
+		try {
+			await page.goto(baseUrl + '/?scenario=multiwan');
+			await waitReady(page);
+			assert.ok(await page.evaluate(() => !!window.__vantageView.swState.switch0),
+				'the initial load requests the switch before the first live poll');
+			await page.evaluate(async () => {
+				for (let i = 0; i < 3; i++) await window.__vantageTriggerPoll();
+			});
+			await waitLayout(page);
+			const desktop = await page.evaluate(() => {
+				const main = document.querySelector('.vt-path > .vt-link-label');
+				const card = document.querySelector('.vt-lines > .vt-node-line');
+				const label = document.querySelector('.vt-lines > .vt-link-label');
+				const box = card.getBoundingClientRect(), middle = (box.top + box.bottom) / 2;
+				const dn = label.querySelector('.vt-link-down'), up = label.querySelector('.vt-link-up');
+				return {
+					aligned: Math.abs(main.getBoundingClientRect().left - label.getBoundingClientRect().left) < 1,
+					straddles: dn.getBoundingClientRect().bottom <= middle && up.getBoundingClientRect().top >= middle,
+					label: label.querySelector('.vt-link-meta').textContent,
+					download: dn.querySelector('b').textContent,
+					upload: up.querySelector('b').textContent
+				};
+			});
+			assert.ok(desktop.aligned && desktop.straddles, 'the label shares the main column and straddles the secondary wire');
+			assert.equal(desktop.label, 'LAN 2 · 1G FD', 'the otherwise unused switch is read and its port supplies the speed');
+			assert.match(desktop.download, /^\d/);
+			assert.match(desktop.upload, /^\d/);
+
+			await page.setViewport(380, 800);
+			await waitLayout(page);
+			const stacked = await page.evaluate(() => {
+				const card = document.querySelector('.vt-lines > .vt-node-line').getBoundingClientRect();
+				const label = document.querySelector('.vt-lines > .vt-link-label').getBoundingClientRect();
+				const path = document.querySelector('.vt-path').getBoundingClientRect();
+				return label.top >= card.bottom && label.right <= path.right + 1;
+			});
+			assert.ok(stacked, 'on a phone the label stays below its card and inside the path');
+
+			await page.evaluate(() => window.__vantageView.setPathForm('compact'));
+			for (const width of [ 960, 380 ]) {
+				await page.setViewport(width, 800);
+				await waitLayout(page);
+				const compact = await page.evaluate(() => {
+					const path = document.querySelector('.vt-path-compact');
+					const card = path.querySelector('.vt-lines > .vt-node-line').getBoundingClientRect();
+					const label = path.querySelector('.vt-lines > .vt-link-label').getBoundingClientRect();
+					const primary = path.querySelector(':scope > .vt-link-label .vt-link-down').getBoundingClientRect();
+					const secondary = path.querySelector('.vt-lines .vt-link-down').getBoundingClientRect();
+					return {
+						stacked: label.top >= card.bottom && label.right <= path.getBoundingClientRect().right + 1,
+						aligned: Math.abs(primary.left - secondary.left) < 1
+					};
+				});
+				assert.ok(compact.stacked && compact.aligned, 'compact at ' + width + ' px stacks both rates on the same left edge');
+			}
 			assert.deepEqual(page.consoleErrors, []);
 			assert.deepEqual(page.pageErrors, []);
 		} finally { await page.close(); }

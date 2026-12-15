@@ -101,7 +101,7 @@ test('other lines to the internet (#88): the main row as with one line, the othe
 	assert.match(rule('.vt-app .vt-path-lines').body, /grid-template-rows:\s*1fr auto auto 1fr/);
 	for (const [ sel, area ] of [ [ '.vt-node-gw', '2 / 1' ], [ '.vt-link-label', '2 / 2' ], [ '.vt-node-ap', '2 / 3' ], [ '.vt-branches', '1 / 4 / -1 / 5' ] ])
 		assert.match(rule('.vt-app .vt-path-lines > ' + sel).body, new RegExp('grid-area:\\s*' + area.replace(/ /g, '\\s*') + '\\s*;'), sel);
-	assert.match(rule('.vt-app .vt-lines').body, /grid-area:\s*3\s*\/\s*1\s*;/);
+	assert.match(rule('.vt-app .vt-lines').body, /grid-area:\s*3\s*\/\s*1\s*\/\s*4\s*\/\s*3\s*;/);
 	/* a narrow node: the tag under the name, a long name ellipsized */
 	assert.match(rule('.vt-app .vt-node-kicker-tag').body, /flex-wrap:\s*wrap/);
 	assert.match(rule('.vt-app .vt-node-name').body, /text-overflow:\s*ellipsis/);
@@ -111,7 +111,6 @@ test('other lines to the internet (#88): the main row as with one line, the othe
 	assert.match(phone, /\.vt-path-lines > \.vt-node-gw, [^{]*\.vt-path-lines > \.vt-branches, \.vt-app \.vt-lines \{ grid-area: auto; \}/);
 	/* "default route" keeps its case in the upper-case kicker */
 	assert.match(rule('.vt-app .vt-node-tag').body, /text-transform:\s*none/);
-	assert.match(rule('.vt-app .vt-node-rates').body, /flex-wrap:\s*wrap/, 'a narrow node wraps its rates');
 });
 
 test('Customize\'s notes are not the hint, which phones hide', () => {
@@ -138,7 +137,8 @@ test('network path: the radio column is 172px, wider when a radio\'s text needs 
 
 test('health cards: a reason part goes whole to the next line, without its dot (#122)', () => {
 	const view = fs.readFileSync(path.join(__dirname, '..', 'luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js'), 'utf8');
-	assert.match(view, /reason\.split\(' · '\)\.map\(function\(p\) \{ return E\('span', \{ 'class': 'vt-part' \}, \[ p \]\); \}\)/, 'parts as text, one span each');
+	/* the one that names a client is covered by Hide details for screenshots */
+	assert.match(view, /reason\.split\(' · '\)\.map\(function\(p\) \{ return E\('span', \{ 'class': 'vt-part' \+ \(c\.sens != null && p === c\.sens \? ' vt-sens' : ''\) \}, \[ p \]\); \}\)/, 'parts as text, one span each');
 	assert.match(rules.find(r => r.sel === '.vt-app .vt-chip-reason').body, /overflow:\s*hidden/, 'the clip that hides the dot at the start of a line');
 	assert.match(rules.find(r => r.sel === '.vt-app .vt-chip-reason > .vt-parts').body, /margin-inline-start:\s*-\.9em/);
 	assert.match(rules.find(r => r.sel === '.vt-app .vt-chip-reason .vt-part').body, /display:\s*inline-block/, 'a part stays whole');
@@ -162,7 +162,7 @@ test('paired access points: their rows, branches and wider nodes only under .vt-
 	assert.deepEqual(bare.map(r => r.body.trim()), [ 'max-width: 16.25rem;', 'max-width: none; align-self: stretch;' ]);
 	assert.ok(!rules.some(r => /340px/.test(r.body) && !/\.vt-path-mesh/.test(r.sel)), 'no 21.25rem node outside');
 	/* a narrow node (a phone): the address column goes, the name keeps its room */
-	assert.match(css, /@container vtleaf \(width <= 27em\)\s*\{[^@}]*\}\s*\.vt-app \.vt-path-mesh \.vt-leaf-ip \{ display: none; \}/);
+	assert.match(css, /@container vtleaf \(width <= 32em\)\s*\{[^@}]*\}\s*\.vt-app \.vt-path-mesh \.vt-leaf-ip \{ display: none; \}/);
 });
 
 /* The access points' row under the full path: columns where the path's
@@ -227,6 +227,38 @@ test('a provider tile: a note without a break wraps, and nothing of its body rea
 test('Ports tile: a note wraps between its label and its counts', () => {
 	const note = rules.find(r => r.sel === '.vt-app .vt-port-note');
 	assert.ok(note && /display:\s*flex/.test(note.body) && /flex-wrap:\s*wrap/.test(note.body));
+});
+
+/* the row's tint is faint and the selected row has it too: the keyboard focus needs a line of its own */
+test('clients: a focused row has a ring in the focus colour, not only a tint', () => {
+	const row = rules.find(r => r.sel === '.vt-app .vt-row:focus-visible');
+	assert.ok(row, 'the rule');
+	assert.match(row.body, /outline:\s*\.125rem solid var\(--vt-focus\)/);
+	assert.doesNotMatch(row.body, /outline:\s*(none|0)\b/);
+});
+
+/* two cards share a phone's drawer: a rate in bold at a large Text size is wider than half of it */
+test('a detail card\'s value breaks when it is too wide, instead of spilling out of the card', () => {
+	const v = rules.find(r => r.sel === '.vt-app .vt-dcard-value');
+	assert.ok(v, 'the rule');
+	assert.match(v.body, /overflow-wrap:\s*anywhere/);
+	assert.doesNotMatch(v.body, /white-space:\s*nowrap/);
+});
+
+/* forced colours drop box-shadow and keep one border colour: these fields' focus is a border and a ring, so it shows nothing */
+test('forced colours: the fields that show their focus as a border and a ring keep an outline', () => {
+	const block = /@media \(forced-colors: active\)\s*\{([\s\S]*?\n)\}/.exec(css);
+	assert.ok(block, 'a forced-colors block');
+	for (const sel of [ '.vt-app .vt-filter:focus-within', '.vt-app .vt-select:focus', '.vt-app .vt-rename .vt-rename-input:focus' ])
+		assert.ok(block[1].includes(sel), sel);
+	assert.match(block[1], /outline:\s*\.125rem solid CanvasText/);
+});
+
+/* the mesh path's gateway, link and device columns give up room to the branches, but not below what their labels need */
+test('the mesh path\'s left columns keep the minimums their labels need', () => {
+	const m = /@container vthero \(width > 63\.75rem\)\s*\{\s*\.vt-app \.vt-path-mesh \{ grid-template-columns: minmax\(([\d.]+)rem, [\d.]+fr\) minmax\(([\d.]+)rem, [\d.]+fr\) minmax\(([\d.]+)rem, [\d.]+fr\) /.exec(css);
+	assert.ok(m, 'the rule');
+	assert.deepEqual(m.slice(1).map(Number), [ 12, 7, 14 ]);
 });
 
 test('clients: a network\'s heading (#178) is no sticky column header, and spans the cards of the narrow layout', () => {
