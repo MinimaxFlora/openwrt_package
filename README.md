@@ -19,9 +19,9 @@
 
 `openwrt_package` is a curated package feed for OpenWrt and ImmortalWrt collecting the plugins people
 actually install on a router: DNS and file services (`mosdns`, `openlist2`, `quickfile`), their LuCI
-front-ends, disk and network utilities, and a set of modern LuCI themes. It is the companion feed to
-[openwrt_helloworld](https://github.com/MinimaxFlora/openwrt_helloworld) and uses exactly the same
-build, signing and publishing pipeline.
+front-ends, disk and network utilities, and a set of modern LuCI themes. It is fully self-contained:
+every dependency of every package in the catalogue — including the `v2ray-geoip` / `v2ray-geosite` data
+packages `luci-app-mosdns` needs — is built and published by this feed itself.
 
 There is no hand-built binary anywhere in this feed. Every `.ipk` and `.apk` below is produced by the public
 workflow in this repository, compiled inside the official OpenWrt SDK container for the exact libc, kernel and
@@ -30,8 +30,8 @@ package-manager generation it targets, then signed on the runner and published o
 - **The entire catalogue, on every target** — the components below plus the LuCI translation packages
   generated for each panel — across 3 architectures × 2 OpenWrt releases.
 - **Reproducible by construction** — the workflow is the only build system; read it, fork it, re-run it.
-- **Signed indexes** — `usign` for 24.10, `apk` adb signing for 25.12, with the same feed keys as
-  openwrt_helloworld. No `--allow-untrusted` on your router.
+- **Signed indexes** — `usign` for 24.10, `apk` adb signing for 25.12, with this feed's own dedicated
+  keys. No `--allow-untrusted` on your router.
 
 ## Package catalogue
 
@@ -47,6 +47,7 @@ package-manager generation it targets, then signed on the runner and published o
 | `mentohust` | MentoHUST — Ruijie campus network authentication client |
 | `autocore-arm` · `autocore-x86` | AutoCore CPU info / benchmark helpers |
 | `geo2txt` | Converts v2ray geo data files to plain text lists |
+| `v2ray-geoip` · `v2ray-geosite` | GeoIP / Geosite data files (dependency of `luci-app-mosdns`) |
 
 ### LuCI applications
 
@@ -80,7 +81,7 @@ straight from each app's `.po` files by `luci.mk`.
 ### OpenWrt 24.10 — opkg
 
 ```sh
-# 1. trust the feed key (same key as openwrt_helloworld)
+# 1. trust the feed key
 wget -O /tmp/key-build.pub https://package.tatalvpai.vip/key-build.pub
 opkg-key add /tmp/key-build.pub
 
@@ -96,7 +97,7 @@ opkg install luci-app-mosdns luci-theme-argon
 ### OpenWrt 25.12 — apk
 
 ```sh
-# 1. trust the feed key (same key as openwrt_helloworld)
+# 1. trust the feed key
 wget -O /etc/apk/keys/key-build.pem https://package.tatalvpai.vip/key-build.pem
 
 # 2. add the feed for your architecture
@@ -108,11 +109,9 @@ apk update
 apk add luci-app-mosdns luci-theme-argon
 ```
 
-Both feeds are signed with the keys in `.github/keys/` — the same public keys as
-[openwrt_helloworld](https://opkg.tatalvpai.vip/), so a router that already trusts that feed needs no new
-key. `luci-app-mosdns` additionally depends on `v2ray-geoip` / `v2ray-geosite`, which are published by the
-helloworld feed; add that feed too if you install it. A reboot after installing a LuCI package is
-recommended so the new menu entries load.
+Both feeds are signed with this feed's own keys in `.github/keys/`. `luci-app-mosdns` depends on
+`v2ray-geoip` / `v2ray-geosite`, which this feed publishes itself — no other feed is needed. A reboot
+after installing a LuCI package is recommended so the new menu entries load.
 
 ## Build into your own firmware
 
@@ -122,8 +121,8 @@ git clone https://github.com/MinimaxFlora/openwrt_package package/openwrt_packag
 ```
 
 Then `make menuconfig` and pick your packages. `mosdns` and `openlist2` build with the SDK's Go toolchain
-and `quickfile` with its Rust toolchain; `luci-app-mosdns` needs `v2ray-geoip` / `v2ray-geosite` from the
-[openwrt_helloworld](https://github.com/MinimaxFlora/openwrt_helloworld) feed (or the packages feed).
+and `quickfile` with its Rust toolchain; `luci-app-mosdns`'s `v2ray-geoip` / `v2ray-geosite` dependencies
+are provided by the `v2ray-geodata` package in this repository.
 
 ## How the feed is produced
 
@@ -131,11 +130,11 @@ and `quickfile` with its Rust toolchain; `luci-app-mosdns` needs `v2ray-geoip` /
 Actions → Build Packages → Run workflow
 ```
 
-Two jobs, every run — the same pipeline as openwrt_helloworld, minus its eBPF core pre-build:
+Two jobs, every run:
 
 **`build`** — 6 combinations: `x86_64`, `aarch64_generic`, `aarch64_cortex-a53` × `openwrt-24.10`,
-`openwrt-25.12`. Each job clones this feed (plus a sparse checkout of helloworld's `v2ray-geodata` for the
-mosdns geo dependencies) and drives `sbwml/openwrt-gh-action-sdk` with `ARCH=<arch>-<release>`. The job then
+`openwrt-25.12`. Each job clones only this feed and drives `sbwml/openwrt-gh-action-sdk` with
+`ARCH=<arch>-<release>`. The job then
 **asserts** that `mosdns`, `openlist2`, `quickfile`, `luci-app-mosdns`, `luci-app-openlist2` and
 `luci-theme-argon` actually produced a package — a silently skipped core package fails the run instead of
 shipping an incomplete feed.
@@ -169,7 +168,7 @@ opkg
 | `OPKG_PRIVATE_KEY` | usign private key (`key-build.sec`) — signs 24.10 indexes |
 | `APK_PRIVATE_KEY` | EC P-256 private key (PEM) — signs 25.12 packages and index |
 
-These are the same private keys as openwrt_helloworld; the matching public keys live in `.github/keys/`.
+These are this feed's own dedicated private keys; the matching public keys live in `.github/keys/`.
 Pages: source branch `opkg`, directory `/`; custom domain `package.tatalvpai.vip`; DNS is a CNAME to
 `minimaxflora.github.io` **with the Cloudflare proxy disabled (grey cloud)**, otherwise GitHub cannot issue
 the certificate. GitHub Pages has no directory browsing, so `publish` regenerates `index.html` for the root

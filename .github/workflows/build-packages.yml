@@ -28,12 +28,6 @@ jobs:
       - name: Clone feeds
         run: |
           git clone --depth=1 https://github.com/MinimaxFlora/openwrt_package openwrt_package
-          # luci-app-mosdns depends on v2ray-geoip / v2ray-geosite, which live in
-          # openwrt_helloworld's v2ray-geodata package. Sparse-clone only that
-          # directory: a full clone would shadow this feed's own mosdns.
-          git clone --depth=1 --filter=blob:none --sparse \
-            https://github.com/MinimaxFlora/openwrt_helloworld helloworld
-          git -C helloworld sparse-checkout set v2ray-geodata
 
       - name: Build Packages
         uses: sbwml/openwrt-gh-action-sdk@helloworld
@@ -51,7 +45,7 @@ jobs:
             luci-theme-argon luci-theme-aurora luci-theme-carbon
             luci-theme-design luci-theme-fluent luci-theme-fluent-lite
             luci-theme-shadcn luci-theme-vantage
-            mentohust mosdns openlist2 quickfile
+            mentohust mosdns openlist2 quickfile v2ray-geodata
           NO_REFRESH_CHECK: true
           IGNORE_ERRORS: true
 

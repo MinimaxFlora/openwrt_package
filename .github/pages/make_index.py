@@ -131,7 +131,7 @@ README_BLOCK = """			<div class="readme">
 			</div>"""
 
 FOOTER = """	<footer>
-		<a rel="noopener noreferrer" href="https://github.com/MinimaxFlora/openwrt_helloworld" target="_blank">GitHub</a> |
+		<a rel="noopener noreferrer" href="https://github.com/MinimaxFlora/openwrt_package" target="_blank">GitHub</a> |
 		Served by GitHub Pages
 	</footer>"""
 

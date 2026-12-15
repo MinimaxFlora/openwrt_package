@@ -19,8 +19,8 @@
 
 `openwrt_package` 是一个为 OpenWrt / ImmortalWrt 维护的软件源，收录路由器上真正会装的插件：DNS 与文件
 服务（`mosdns`、`openlist2`、`quickfile`）、它们的 LuCI 前端、磁盘与网络工具，以及一套现代 LuCI 主题。
-它是 [openwrt_helloworld](https://github.com/MinimaxFlora/openwrt_helloworld) 的姊妹源，构建、签名与
-发布管线与 helloworld 完全一致。
+它完全自给自足：清单里每个包的依赖——包括 `luci-app-mosdns` 需要的 `v2ray-geoip` / `v2ray-geosite`
+数据包——都由本源自己构建发布。
 
 这个源里没有任何一个二进制是手工打包上传的。每一个 `.ipk` / `.apk` 都由仓库里这份公开的 GitHub Actions
 工作流产出：在官方 OpenWrt SDK 容器里按目标架构、目标发行版编译，在 runner 上签名，再通过 HTTPS 分发。
@@ -28,7 +28,7 @@
 - **每个目标都是整份清单**——下面目录里的组件，加上各插件自带语言的 LuCI 翻译包——覆盖 3 种架构 × 2 个
   OpenWrt 版本。
 - **构建过程全程可见**——工作流就是唯一的构建系统，可以读、可以 fork、可以自己重跑。
-- **索引与包均签名**——24.10 用 `usign`，25.12 用 `apk` adb 签名，密钥与 openwrt_helloworld 相同。
+- **索引与包均签名**——24.10 用 `usign`，25.12 用 `apk` adb 签名，使用本源专属密钥。
   路由器上不需要 `--allow-untrusted`。
 
 ## 软件包清单
@@ -45,6 +45,7 @@
 | `mentohust` | MentoHUST——锐捷校园网认证客户端 |
 | `autocore-arm` · `autocore-x86` | AutoCore CPU 信息 / 跑分工具 |
 | `geo2txt` | 把 v2ray geo 数据文件转成纯文本列表 |
+| `v2ray-geoip` · `v2ray-geosite` | GeoIP / Geosite 数据文件（`luci-app-mosdns` 的依赖） |
 
 ### LuCI 插件
 
@@ -78,7 +79,7 @@
 ### OpenWrt 24.10 — opkg
 
 ```sh
-# 1. 导入源公钥（与 openwrt_helloworld 同一把）
+# 1. 导入源公钥
 wget -O /tmp/key-build.pub https://package.tatalvpai.vip/key-build.pub
 opkg-key add /tmp/key-build.pub
 
@@ -94,7 +95,7 @@ opkg install luci-app-mosdns luci-theme-argon
 ### OpenWrt 25.12 — apk
 
 ```sh
-# 1. 导入源公钥（与 openwrt_helloworld 同一把）
+# 1. 导入源公钥
 wget -O /etc/apk/keys/key-build.pem https://package.tatalvpai.vip/key-build.pem
 
 # 2. 按当前架构添加源
@@ -106,10 +107,8 @@ apk update
 apk add luci-app-mosdns luci-theme-argon
 ```
 
-两套源分别用 `.github/keys/` 里的密钥签名，与 [openwrt_helloworld](https://opkg.tatalvpai.vip/) 是同一对
-公钥，已经信任 helloworld 源的路由器不需要再导入新钥匙。`luci-app-mosdns` 额外依赖 `v2ray-geoip` /
-`v2ray-geosite`，这两个包由 helloworld 源发布，装它时请一并添加 helloworld 源。装完 LuCI 插件建议重启
-一次，让新菜单项加载出来。
+两套源分别用 `.github/keys/` 里本源专属的密钥签名。`luci-app-mosdns` 依赖的 `v2ray-geoip` /
+`v2ray-geosite` 由本源自己发布，不需要添加其他源。装完 LuCI 插件建议重启一次，让新菜单项加载出来。
 
 ## 编译进自己的固件
 
@@ -119,9 +118,8 @@ git clone https://github.com/MinimaxFlora/openwrt_package package/openwrt_packag
 ```
 
 然后 `make menuconfig` 勾选需要的包即可。`mosdns`、`openlist2` 用 SDK 的 Go 工具链编译，`quickfile`
-用 SDK 的 Rust 工具链；`luci-app-mosdns` 需要
-[openwrt_helloworld](https://github.com/MinimaxFlora/openwrt_helloworld) 源（或 packages feed）里的
-`v2ray-geoip` / `v2ray-geosite`。
+用 SDK 的 Rust 工具链；`luci-app-mosdns` 依赖的 `v2ray-geoip` / `v2ray-geosite` 由本仓库的
+`v2ray-geodata` 包提供。
 
 ## 这个源是怎么产出的
 
@@ -129,11 +127,11 @@ git clone https://github.com/MinimaxFlora/openwrt_package package/openwrt_packag
 Actions → Build Packages → Run workflow
 ```
 
-每次运行两个 job——与 openwrt_helloworld 同一条管线，只是没有 eBPF 内核预编译：
+每次运行两个 job：
 
 **`build`**——6 个组合：`x86_64`、`aarch64_generic`、`aarch64_cortex-a53` × `openwrt-24.10`、
-`openwrt-25.12`。每个 job 克隆本仓库（外加 helloworld 的 `v2ray-geodata` 稀疏检出，供 mosdns 的 geo
-依赖使用），以 `ARCH=<架构>-<版本>` 调用 `sbwml/openwrt-gh-action-sdk`，最后**强制断言** `mosdns`、
+`openwrt-25.12`。每个 job 只克隆本仓库，以 `ARCH=<架构>-<版本>` 调用
+`sbwml/openwrt-gh-action-sdk`，最后**强制断言** `mosdns`、
 `openlist2`、`quickfile`、`luci-app-mosdns`、`luci-app-openlist2`、`luci-theme-argon` 确实产出了包——
 核心包被静默跳过会直接让这次运行失败，而不是发布一个缺件的源。
 
@@ -166,7 +164,7 @@ opkg
 | `OPKG_PRIVATE_KEY` | usign 私钥（`key-build.sec`），签 24.10 索引 |
 | `APK_PRIVATE_KEY` | EC P-256 私钥（PEM），签 25.12 的包与索引 |
 
-这两个私钥与 openwrt_helloworld 相同，对应公钥在 `.github/keys/`。Pages：源分支 `opkg`、目录 `/`；
+这两个私钥是本源专属的，对应公钥在 `.github/keys/`。Pages：源分支 `opkg`、目录 `/`；
 自定义域名 `package.tatalvpai.vip`；DNS 是到 `minimaxflora.github.io` 的 CNAME，**必须关闭 Cloudflare
 代理（灰云）**，否则 GitHub 无法签发证书。GitHub Pages 没有目录浏览，所以发布时用
 `.github/pages/make_index.py` 为根目录和每个 `版本/架构` 目录重新生成 `index.html`。
