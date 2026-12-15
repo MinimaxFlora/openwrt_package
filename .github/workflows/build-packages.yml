@@ -41,7 +41,7 @@ jobs:
           ARCH: ${{ matrix.arch }}-${{ matrix.tag }}
           FEEDNAME: packages_ci
           PACKAGES: >-
-            airconnect autocore-arm autocore-x86 bandix-plus geo2txt
+            airconnect autocore bandix-plus geo2txt
             luci-app-adguardhome luci-app-airconnect luci-app-argon-config
             luci-app-aurora-config luci-app-bandix-plus luci-app-diskman
             luci-app-mentohust luci-app-mosdns luci-app-openlist2
