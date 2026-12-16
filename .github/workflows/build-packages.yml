@@ -7,58 +7,144 @@ permissions:
   contents: write
 
 jobs:
+  # Exact-release SDKs only: a branch SDK kernel hash can differ from
+  # release firmware, making kmod-tcp-bbr3 uninstallable. aarch64_generic
+  # uses rockchip-armv8 because NanoPi firmware has that target hash.
+  resolve:
+    name: resolve latest point releases
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - name: Resolve latest 24.10.x / 25.12.x release tags
+        id: matrix
+        shell: bash
+        run: |
+          set -euo pipefail
+          tags=""
+          for i in 1 2 3; do
+            tags=$(git ls-remote --tags --refs https://github.com/openwrt/openwrt.git 2>/dev/null | awk -F'/' '{print $NF}' | sed 's/^v//' || true)
+            [ -n "$tags" ] && break
+            sleep 2
+          done
+          [ -n "$tags" ] || { echo "::error::failed to fetch OpenWrt release tags"; exit 1; }
+          latest() {
+            echo "$tags" | grep -E "^$1\.[0-9]+$" | sort -V | tail -n 1
+          }
+          v24=$(latest '24\.10')
+          v25=$(latest '25\.12')
+          [ -n "$v24" ] && [ -n "$v25" ] || { echo "::error::failed to resolve point releases"; exit 1; }
+          echo "openwrt-24.10 -> $v24"
+          echo "openwrt-25.12 -> $v25"
+          matrix=$(jq -nc --arg v24 "$v24" --arg v25 "$v25" '{include: [
+            {tag: "openwrt-24.10", sdk: $v24, arch: "aarch64_cortex-a53", target: "aarch64_cortex-a53"},
+            {tag: "openwrt-24.10", sdk: $v24, arch: "aarch64_generic", target: "rockchip-armv8"},
+            {tag: "openwrt-24.10", sdk: $v24, arch: "x86_64", target: "x86_64"},
+            {tag: "openwrt-25.12", sdk: $v25, arch: "aarch64_cortex-a53", target: "aarch64_cortex-a53"},
+            {tag: "openwrt-25.12", sdk: $v25, arch: "aarch64_generic", target: "rockchip-armv8"},
+            {tag: "openwrt-25.12", sdk: $v25, arch: "x86_64", target: "x86_64"}
+          ]}')
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+
   build:
-    name: ${{ matrix.tag }}-${{ matrix.arch }}
+    name: ${{ matrix.tag }}-${{ matrix.arch }} (SDK ${{ matrix.target }}-${{ matrix.sdk }})
+    needs: resolve
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
-      matrix:
-        arch:
-          - aarch64_cortex-a53
-          - aarch64_generic
-          - x86_64
-        tag:
-          - openwrt-24.10
-          - openwrt-25.12
+      matrix: ${{ fromJson(needs.resolve.outputs.matrix) }}
 
     steps:
-      - name: Free disk space
-        uses: sbwml/actions@free-disk
+      - name: Checkout
+        uses: actions/checkout@v7
 
-      - name: Clone feeds
-        run: |
-          git clone --depth=1 https://github.com/MinimaxFlora/openwrt_package openwrt_package
-
-      - name: Build Packages
-        uses: sbwml/openwrt-gh-action-sdk@helloworld
-        env:
-          ARCH: ${{ matrix.arch }}-${{ matrix.tag }}
-          FEEDNAME: packages_ci
-          PACKAGES: >-
-            airconnect autocore bandix-plus geo2txt
-            luci-app-adguardhome luci-app-airconnect luci-app-argon-config
-            luci-app-aurora-config luci-app-bandix-plus luci-app-diskman luci-app-eqos
-            luci-app-mentohust luci-app-mosdns luci-app-openlist2
-            luci-app-netspeedtest luci-app-quickfile luci-app-ramfree luci-app-socat
-            luci-app-vantage luci-app-vantage-aps luci-app-vantage-tailscale
-            luci-app-vantage-traffic luci-mod-fluentdashboard
-            luci-theme-argon luci-theme-aurora luci-theme-carbon
-            luci-theme-design luci-theme-fluent luci-theme-fluent-lite
-            luci-theme-shadcn luci-theme-vantage
-            mentohust mosdns openlist2 quickfile speedtest-cli tcp-bbr3 v2ray-geodata
-          NO_REFRESH_CHECK: true
-          IGNORE_ERRORS: true
-
-      - name: Check build output
+      - name: Assemble feed
+        shell: bash
         run: |
           set -euo pipefail
-          src="bin/packages/${{ matrix.arch }}/packages_ci"
-          mkdir -p "$src"
-          find bin/targets -type f \( -name 'autocore-*.ipk' -o -name 'autocore-*.apk' -o -name 'kmod-tcp-bbr3-*.ipk' -o -name 'kmod-tcp-bbr3-*.apk' -o -name 'kmod-tcp-bbr3_*.ipk' \) -exec mv -v {} "$src/" \; 2>/dev/null || true
-          if [ ! -d "$src" ]; then
-            echo "::error::build produced no output directory: $src"
+          mkdir -p staging_feed artifacts dl
+          for d in */; do
+            [ -f "$d/Makefile" ] && cp -a "$d" staging_feed/
+          done
+          cp -a luci-theme-fluent/package/* staging_feed/
+          cp -a luci-theme-vantage/*/ staging_feed/
+          cp -a luci-theme-argon/compat/luci-app-argon-config staging_feed/
+          rm -rf staging_feed/luci-theme-fluent staging_feed/luci-theme-vantage
+          echo "Package Makefiles in feed: $(find staging_feed -maxdepth 2 -name Makefile | wc -l)"
+          ls staging_feed
+
+      # Pin by digest so the SDK cannot drift between runs.
+      - name: Prepare official OpenWrt SDK image
+        id: sdk-image
+        shell: bash
+        env:
+          SDK_TARGET: ${{ matrix.target }}
+          SDK_VERSION: ${{ matrix.sdk }}
+        run: |
+          set -euo pipefail
+          source_image="docker.io/openwrt/sdk:${SDK_TARGET}-${SDK_VERSION}"
+          image="openwrt-sdk-ready:${SDK_TARGET}-${SDK_VERSION}"
+          digest=""
+          for attempt in 1 2 3; do
+            if digest=$(docker buildx imagetools inspect "$source_image" --format '{{.Manifest.Digest}}'); then
+              break
+            fi
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            sleep 2
+          done
+          [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
+          echo "SDK image: $source_image@$digest"
+          dockerfile="$RUNNER_TEMP/sdk-initialize.Dockerfile"
+          cat > "$dockerfile" <<'DOCKERFILE'
+          ARG SDK_BASE
+          FROM ${SDK_BASE}
+          USER buildbot
+          WORKDIR /builder
+          ENV UPSTREAM_URL=https://downloads.openwrt.org
+          RUN set -eu; \
+              printf 'dns_timeout = 15\nconnect_timeout = 15\nread_timeout = 60\ntries = 5\nwaitretry = 5\nretry_connrefused = on\nretry_on_host_error = on\nretry_on_http_error = 429,500,502,503,504\ncontinue = on\n' > ~/.wgetrc; \
+              if [ ! -x scripts/feeds ]; then bash setup.sh; fi; \
+              test -x scripts/feeds; \
+              test -f feeds.conf.default; \
+              rm -f setup.sh
+          LABEL org.openwrt.sdk.initialized="1"
+          DOCKERFILE
+          docker build --platform linux/amd64 --progress=plain \
+            --build-arg "SDK_BASE=docker.io/openwrt/sdk@$digest" \
+            --tag "$image" - < "$dockerfile"
+          echo "image=$image" >> "$GITHUB_OUTPUT"
+
+      - name: Compile packages in OpenWrt SDK container
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run --rm \
+            --user root \
+            -e UPSTREAM_URL="https://downloads.openwrt.org" \
+            -v "${{ github.workspace }}/staging_feed:/feed:ro" \
+            -v "${{ github.workspace }}/artifacts:/artifacts" \
+            -v "${{ github.workspace }}/dl:/builder/dl" \
+            -v "${{ github.workspace }}/.github/scripts/build_in_container.sh:/build.sh:ro" \
+            "${{ steps.sdk-image.outputs.image }}" \
+            bash /build.sh
+
+      - name: Restore artifact ownership
+        if: always()
+        shell: bash
+        run: sudo chown -R "$USER:$USER" "${{ github.workspace }}/artifacts" || true
+
+      - name: Check build output
+        shell: bash
+        run: |
+          set -euo pipefail
+          src="artifacts/pkg"
+          mkdir -p "$src" artifacts/kmod
+          kmod_count=$(find artifacts/kmod -maxdepth 1 -type f | wc -l)
+          if [ "$kmod_count" -ne 1 ]; then
+            echo "::error::expected exactly one kmod-tcp-bbr3 for ${{ matrix.tag }}/${{ matrix.arch }} (SDK ${{ matrix.target }}-${{ matrix.sdk }}), got $kmod_count"
             exit 1
           fi
+          ls -lh artifacts/kmod
           count=$(find "$src" -maxdepth 1 -type f \( -name '*.ipk' -o -name '*.apk' \) | wc -l)
           echo "built packages: $count"
           ls -lh "$src" | sed -n '1,80p'
@@ -66,13 +152,12 @@ jobs:
             echo "::error::no .ipk/.apk files were produced"
             exit 1
           fi
-
           missing=0
           case "${{ matrix.arch }}" in
             x86_64) autocore_pkg=autocore-x86 ;;
             *) autocore_pkg=autocore-arm ;;
           esac
-          for pkg in mosdns openlist2 quickfile luci-app-mosdns luci-app-openlist2 luci-theme-argon luci-app-eqos luci-app-netspeedtest speedtest-cli kmod-tcp-bbr3 "$autocore_pkg"; do
+          for pkg in mosdns openlist2 quickfile luci-app-mosdns luci-app-openlist2 luci-theme-argon luci-app-eqos luci-app-netspeedtest speedtest-cli "$autocore_pkg"; do
             built=$(ls -1 "$src" | grep -E "^${pkg}[_-]" || true)
             if [ -z "$built" ]; then
               echo "::error::$pkg was not built"
@@ -81,17 +166,35 @@ jobs:
           done
           [ "$missing" -eq 0 ] || exit 1
 
+      - name: Upload build logs
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: build-logs__${{ matrix.tag }}__${{ matrix.arch }}
+          path: artifacts/logs
+          if-no-files-found: warn
+          retention-days: 3
+
       - name: Upload packages
         uses: actions/upload-artifact@v7
         with:
           name: pkg__${{ matrix.tag }}__${{ matrix.arch }}
-          path: bin/packages/${{ matrix.arch }}/packages_ci
+          path: artifacts/pkg
+          if-no-files-found: error
+          compression-level: 0
+
+      - name: Upload kmod-tcp-bbr3
+        uses: actions/upload-artifact@v7
+        with:
+          name: kmod__${{ matrix.tag }}__${{ matrix.arch }}
+          path: artifacts/kmod
           if-no-files-found: error
           compression-level: 0
 
   publish:
     name: sign and publish to opkg branch
-    needs: build
+    needs: [build]
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout signing tools
@@ -101,7 +204,6 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           path: artifacts
-          pattern: pkg__*
 
       - name: Sign indexes and publish
         env:
@@ -132,9 +234,6 @@ jobs:
             echo "::group::$tag/$arch"
             mkdir -p "$out/kmod"
             cp -a "$d"/. "$out"/
-            # Kernel modules are version-locked to the exact kernel hash, so
-            # they publish under kmod/ with their own signed index.
-            find "$out" -maxdepth 1 -type f -name 'kmod-*' -exec mv -v {} "$out/kmod/" \;
 
             if [ "$tag" = "openwrt-24.10" ]; then
               ( cd "$out"
@@ -165,38 +264,25 @@ jobs:
                 echo "signed $(ls *.apk | wc -l) apk -> $(stat -c%s packages.adb) B index"
               )
             fi
-            if [ -n "$(ls -A "$out/kmod" 2>/dev/null)" ]; then
-              if [ "$tag" = "openwrt-24.10" ]; then
-                ( cd "$out/kmod"
-                  MKHASH="$tools/mkhash" "$tools/ipkg-make-index.sh" . > Packages 2>/dev/null
-                  gzip -9nc Packages > Packages.gz
-                  "$tools/usign" -S -m Packages -s "$RUNNER_TEMP/opkg.sec" -x Packages.sig
-                )
-              else
-                ( cd "$out/kmod"
-                  for f in *.apk; do
-                    "$tools/apk" adbsign --allow-untrusted --sign-key "$RUNNER_TEMP/apk.pem" "$f"
-                  done
-                  "$tools/apk" mkndx --allow-untrusted --sign-key "$RUNNER_TEMP/apk.pem" \
-                    -d "OpenWrt Package $tag $arch kmod" -o packages.adb *.apk
-                  {
-                    printf '{\n  "version": 2,\n  "architecture": "%s",\n  "packages": {\n' "$arch"
-                    "$tools/apk" adbdump packages.adb | awk '
-                      /^  - name: / { name = $3; next }
-                      name != "" && /^    version: / {
-                        printf "%s    \"%s\": \"%s\"", (n++ ? ",\n" : ""), name, $2
-                        name = ""
-                      }
-                      END { printf "\n" }
-                    '
-                    printf '  }\n}\n'
-                  } > index.json
-                )
-              fi
-              echo "kmod: $(ls "$out/kmod" | tr '\n' ' ')"
-            fi
             echo "::endgroup::"
           done
+
+          # Merge kmod after indexing: plain files only, never signed or indexed.
+          kmod_count=0
+          for d in artifacts/kmod__*; do
+            name=${d##*/}
+            tag=${name#kmod__}; tag=${tag%%__*}
+            arch=${name##*__}
+            out="$site/$tag/$arch/kmod"
+            mkdir -p "$out"
+            cp -av "$d"/. "$out"/
+            kmod_count=$((kmod_count + 1))
+          done
+          if [ "$kmod_count" -ne 6 ]; then
+            echo "::error::expected 6 kmod artifacts (2 series x 3 arch), got $kmod_count"
+            exit 1
+          fi
+          find "$site" -path '*/kmod/*' -type f | sort
 
           cp "$GITHUB_WORKSPACE/.github/keys/key-build.pub" "$site/"
           cp "$GITHUB_WORKSPACE/.github/keys/key-build.pem" "$site/"
