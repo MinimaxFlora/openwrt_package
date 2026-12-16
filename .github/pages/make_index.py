@@ -99,12 +99,12 @@ README_BLOCK = """			<div class="readme">
 				<hr />
 				<br>1. 添加 apk 公钥：<br><br>
 				<div class="well code">
-					<font color="#dd4a68">wget</font> <font color="#e90">https://opkg.tatalvpai.vip/key-build.pem</font><br><br>
+					<font color="#dd4a68">wget</font> <font color="#e90">https://package.tatalvpai.vip/key-build.pem</font><br><br>
 					<font color="#dd4a68">mv</font> <font color="#690">key-build.pem</font> /etc/apk/keys
 				</div>
 				<br>2. 添加 apk 软件源：<br><br>
 				<div class="well code">
-					<font color="#dd4a68">echo</font> <font color="#690">"</font>https://opkg.tatalvpai.vip/openwrt-25.12/$(cat /etc/apk/arch)/packages.adb<font color="#690">"</font> <font color="#905">&gt;&gt;</font> <font color="#e90">/etc/apk/repositories.d/customfeeds.list</font>
+					<font color="#dd4a68">echo</font> <font color="#690">"</font>https://package.tatalvpai.vip/openwrt-25.12/$(cat /etc/apk/arch)/packages.adb<font color="#690">"</font> <font color="#905">&gt;&gt;</font> <font color="#e90">/etc/apk/repositories.d/customfeeds.list</font>
 				</div>
 				<br>3. 更新 apk 软件源：<br><br>
 				<div class="well code">
@@ -116,12 +116,12 @@ README_BLOCK = """			<div class="readme">
 				<hr />
 				<br>1. 添加 opkg 公钥：<br><br>
 				<div class="well code">
-					<font color="#dd4a68">wget</font> <font color="#e90">https://opkg.tatalvpai.vip/key-build.pub</font><br><br>
+					<font color="#dd4a68">wget</font> <font color="#e90">https://package.tatalvpai.vip/key-build.pub</font><br><br>
 					<font color="#dd4a68">opkg-key</font> <font color="#690">add</font> key-build.pub
 				</div>
 				<br>2. 添加 opkg 软件源：<br><br>
 				<div class="well code">
-					<font color="#dd4a68">echo</font> <font color="#690">"</font>src/gz openwrt_extras https://opkg.tatalvpai.vip/openwrt-24.10/$(. /etc/openwrt_release ; echo $DISTRIB_ARCH)<font color="#690">"</font> <font color="#905">&gt;&gt;</font> <font color="#e90">/etc/opkg/customfeeds.conf</font>
+					<font color="#dd4a68">echo</font> <font color="#690">"</font>src/gz openwrt_extras https://package.tatalvpai.vip/openwrt-24.10/$(. /etc/openwrt_release ; echo $DISTRIB_ARCH)<font color="#690">"</font> <font color="#905">&gt;&gt;</font> <font color="#e90">/etc/opkg/customfeeds.conf</font>
 				</div>
 				<br>3. 更新 opkg 软件源：<br><br>
 				<div class="well code">
@@ -168,9 +168,9 @@ def page(dir_path, url_path, site_root):
     dirs.sort(key=str.lower)
     files.sort(key=str.lower)
 
-    title = os.path.basename(dir_path) or "opkg.tatalvpai.vip"
+    title = os.path.basename(dir_path) or "package.tatalvpai.vip"
     if dir_path == site_root:
-        title = "opkg.tatalvpai.vip"
+        title = "package.tatalvpai.vip"
 
     # breadcrumbs: /openwrt-24.10/x86_64/
     crumbs = [("", "/")]
