@@ -1,0 +1,131 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "FlowCone"
+msgstr "FlowCone"
+
+msgid "UDP Full-Cone NAT based on eBPF and TCX (RFC 4787 EIM/EIF; hairpin unsupported; out-of-order fragments not guaranteed)."
+msgstr "基于 eBPF 和 TCX 的 UDP 全锥型 NAT（RFC 4787 EIM/EIF；不支持回流，不保证乱序分片处理）。"
+
+msgid "Status"
+msgstr "状态"
+
+msgid "Running Status"
+msgstr "运行状态"
+
+msgid "Collecting data..."
+msgstr "正在收集数据..."
+
+msgid "Reload Service"
+msgstr "重载服务"
+
+msgid "Reloading..."
+msgstr "正在重载..."
+
+msgid "FlowCone service reloaded successfully."
+msgstr "FlowCone 服务重载成功。"
+
+msgid "Failed to reload FlowCone:"
+msgstr "重载 FlowCone 失败："
+
+msgid "FlowCone Running"
+msgstr "FlowCone 运行中"
+
+msgid "FlowCone Not Running"
+msgstr "FlowCone 未运行"
+
+msgid "Memory: %s"
+msgstr "内存占用: %s"
+
+msgid "Settings"
+msgstr "设置"
+
+msgid "IPv4 Full-Cone"
+msgstr "IPv4 全锥型 NAT"
+
+msgid "IPv6 Full-Cone"
+msgstr "IPv6 全锥型 NAT"
+
+msgid "Translate ULA; include GUA when WAN-wide UDP masquerading is detected."
+msgstr "转换 ULA；检测到覆盖整个 WAN 的 UDP masquerade 规则时也转换 GUA。"
+
+msgid "WAN Interface"
+msgstr "WAN 接口"
+
+msgid "WAN device. Leave empty for automatic detection."
+msgstr "WAN 网络设备。留空时自动探测。"
+
+msgid "Advanced Settings"
+msgstr "高级设置"
+
+msgid "Enable advanced port, timeout, and firewall options."
+msgstr "启用端口范围、超时和防火墙高级选项。"
+
+msgid "Min Port"
+msgstr "起始端口"
+
+msgid "Max Port"
+msgstr "结束端口"
+
+msgid "Port must be between 1 and 65535."
+msgstr "端口号必须在 1 到 65535 之间。"
+
+msgid "Min Port cannot be greater than Max Port."
+msgstr "起始端口不能大于结束端口。"
+
+msgid "Max Port cannot be less than Min Port."
+msgstr "结束端口不能小于起始端口。"
+
+msgid "Timeout (seconds)"
+msgstr "超时时间 (秒)"
+
+msgid "Expiry Scheduler Tick (seconds)"
+msgstr "过期调度器周期 (秒)"
+
+msgid "Firewall (fw4) Integration"
+msgstr "防火墙 (fw4) 集成"
+
+msgid "Automatically insert masquerade bypass and forward rules."
+msgstr "自动插入伪装豁免与入站放行规则。"
+
+msgid "Bypass Fwmark"
+msgstr "豁免 fwmark"
+
+msgid "Skip packets matching this fwmark (VAL or VAL/MASK)."
+msgstr "跳过匹配此 fwmark 的报文（VAL 或 VAL/MASK）。"
+
+msgid "Invalid fwmark syntax (expected VAL or VAL/MASK)."
+msgstr "fwmark 格式无效（应为 VAL 或 VAL/MASK）。"
+
+msgid "Invalid fwmark value."
+msgstr "fwmark 值无效。"
+
+msgid "Invalid fwmark mask."
+msgstr "fwmark 掩码无效。"
+
+msgid "Fwmark value has bits set outside the mask."
+msgstr "fwmark 值包含掩码范围之外的比特位。"
+
+msgid "Inbound DNAT Mark"
+msgstr "入站 DNAT 标记"
+
+msgid "Non-zero fwmark applied to inbound translated UDP packets."
+msgstr "附加到入站 DNAT 转发 UDP 报文的非零 fwmark 标记。"
+
+msgid "Inbound DNAT mark must be a non-zero 32-bit integer (e.g. 0x00800000)."
+msgstr "入站 DNAT 标记必须为非零 32 位整数（如 0x00800000）。"
+
+msgid "Timeout must be between 120 and 604800 seconds (RFC 4787 REQ-5)."
+msgstr "超时时间必须在 120 到 604800 秒之间（RFC 4787 REQ-5）。"
+
+msgid "Interval must be between 1 and 3600 seconds."
+msgstr "间隔必须在 1 到 3600 秒之间。"
+
+msgid "IPv6 NAT6 Helper"
+msgstr "IPv6 NAT6 辅助"
+
+msgid "Use the nat6 package for ULA/RA/DHCPv6; FlowCone keeps IPv6 UDP fullcone when enabled."
+msgstr "使用 nat6 包管理 ULA/RA/DHCPv6；启用时 FlowCone 仍负责 IPv6 UDP fullcone。"
+
+msgid "The nat6 package is not installed."
+msgstr "nat6 包未安装。"

@@ -1,0 +1,57 @@
+{
+  "luci-app-localclash": {
+    "description": "Grant LuCI access to localClash rpcd helper methods",
+    "read": {
+      "ubus": {
+        "localclash": [ "status", "dashboard_config", "log_storage_get", "logs_export_info", "reward_policy_get", "subscription_get", "subscription_schedule_get", "pool_capability_get", "pool_schedule_get", "custom_sites_get", "service_status", "bootstrap_logs", "task_status", "bootstrap_task_status", "boot_restore_status", "takeover_status", "takeover_logs", "update_checks_start", "update_checks_status", "core_update_check", "luci_update_check", "mcp_help", "one_click_update_preferences", "one_click_update_history" ]
+      },
+      "cgi-io": [ "exec" ],
+      "file": { "/usr/libexec/localclash/log-download": [ "exec" ] }
+    },
+    "write": {
+      "ubus": {
+        "localclash": [
+          "subscription_set",
+		  "log_storage_set",
+          "reward_policy_set",
+          "subscription_setup",
+          "subscription_setup_async",
+          "subscription_refresh",
+          "subscription_schedule_set",
+          "pool_capability_set_async",
+          "pool_schedule_set",
+          "pool_schedule_set_async",
+          "subscription_schedule_run_now",
+          "custom_sites_transact",
+          "custom_sites_transact_async",
+          "component_update",
+          "component_update_async",
+          "one_click_update",
+          "one_click_update_preferences_set",
+          "luci_update_async",
+          "apply",
+          "config_render",
+          "runtime_start",
+          "runtime_start_takeover",
+          "runtime_restart",
+          "runtime_stop",
+          "boot_restore_enable",
+          "boot_restore_disable",
+          "boot_restore_run",
+          "takeover_apply",
+          "takeover_restore",
+          "takeover_stop",
+          "reset",
+          "service_start",
+          "service_stop",
+          "service_ensure",
+          "bootstrap_core",
+          "bootstrap_core_async",
+          "bootstrap_assets",
+          "bootstrap_default",
+          "task_cancel"
+        ]
+      }
+    }
+  }
+}
