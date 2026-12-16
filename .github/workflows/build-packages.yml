@@ -39,13 +39,13 @@ jobs:
             luci-app-adguardhome luci-app-airconnect luci-app-argon-config
             luci-app-aurora-config luci-app-bandix-plus luci-app-diskman luci-app-eqos
             luci-app-mentohust luci-app-mosdns luci-app-openlist2
-            luci-app-quickfile luci-app-ramfree luci-app-socat
+            luci-app-netspeedtest luci-app-quickfile luci-app-ramfree luci-app-socat
             luci-app-vantage luci-app-vantage-aps luci-app-vantage-tailscale
             luci-app-vantage-traffic luci-mod-fluentdashboard
             luci-theme-argon luci-theme-aurora luci-theme-carbon
             luci-theme-design luci-theme-fluent luci-theme-fluent-lite
             luci-theme-shadcn luci-theme-vantage
-            mentohust mosdns openlist2 quickfile v2ray-geodata
+            mentohust mosdns openlist2 quickfile speedtest-cli tcp-bbr3 v2ray-geodata
           NO_REFRESH_CHECK: true
           IGNORE_ERRORS: true
 
@@ -54,7 +54,7 @@ jobs:
           set -euo pipefail
           src="bin/packages/${{ matrix.arch }}/packages_ci"
           mkdir -p "$src"
-          find bin/targets -type f \( -name 'autocore-*.ipk' -o -name 'autocore-*.apk' \) -exec mv -v {} "$src/" \; 2>/dev/null || true
+          find bin/targets -type f \( -name 'autocore-*.ipk' -o -name 'autocore-*.apk' -o -name 'kmod-tcp-bbr3-*.ipk' -o -name 'kmod-tcp-bbr3-*.apk' -o -name 'kmod-tcp-bbr3_*.ipk' \) -exec mv -v {} "$src/" \; 2>/dev/null || true
           if [ ! -d "$src" ]; then
             echo "::error::build produced no output directory: $src"
             exit 1
@@ -72,7 +72,7 @@ jobs:
             x86_64) autocore_pkg=autocore-x86 ;;
             *) autocore_pkg=autocore-arm ;;
           esac
-          for pkg in mosdns openlist2 quickfile luci-app-mosdns luci-app-openlist2 luci-theme-argon luci-app-eqos "$autocore_pkg"; do
+          for pkg in mosdns openlist2 quickfile luci-app-mosdns luci-app-openlist2 luci-theme-argon luci-app-eqos luci-app-netspeedtest speedtest-cli kmod-tcp-bbr3 "$autocore_pkg"; do
             built=$(ls -1 "$src" | grep -E "^${pkg}[_-]" || true)
             if [ -z "$built" ]; then
               echo "::error::$pkg was not built"
@@ -130,8 +130,11 @@ jobs:
             arch=${name##*__}
             out="$site/$tag/$arch"
             echo "::group::$tag/$arch"
-            mkdir -p "$out"
+            mkdir -p "$out/kmod"
             cp -a "$d"/. "$out"/
+            # Kernel modules are version-locked to the exact kernel hash, so
+            # they publish under kmod/ with their own signed index.
+            find "$out" -maxdepth 1 -type f -name 'kmod-*' -exec mv -v {} "$out/kmod/" \;
 
             if [ "$tag" = "openwrt-24.10" ]; then
               ( cd "$out"
@@ -161,6 +164,36 @@ jobs:
                 } > index.json
                 echo "signed $(ls *.apk | wc -l) apk -> $(stat -c%s packages.adb) B index"
               )
+            fi
+            if [ -n "$(ls -A "$out/kmod" 2>/dev/null)" ]; then
+              if [ "$tag" = "openwrt-24.10" ]; then
+                ( cd "$out/kmod"
+                  MKHASH="$tools/mkhash" "$tools/ipkg-make-index.sh" . > Packages 2>/dev/null
+                  gzip -9nc Packages > Packages.gz
+                  "$tools/usign" -S -m Packages -s "$RUNNER_TEMP/opkg.sec" -x Packages.sig
+                )
+              else
+                ( cd "$out/kmod"
+                  for f in *.apk; do
+                    "$tools/apk" adbsign --allow-untrusted --sign-key "$RUNNER_TEMP/apk.pem" "$f"
+                  done
+                  "$tools/apk" mkndx --allow-untrusted --sign-key "$RUNNER_TEMP/apk.pem" \
+                    -d "OpenWrt Package $tag $arch kmod" -o packages.adb *.apk
+                  {
+                    printf '{\n  "version": 2,\n  "architecture": "%s",\n  "packages": {\n' "$arch"
+                    "$tools/apk" adbdump packages.adb | awk '
+                      /^  - name: / { name = $3; next }
+                      name != "" && /^    version: / {
+                        printf "%s    \"%s\": \"%s\"", (n++ ? ",\n" : ""), name, $2
+                        name = ""
+                      }
+                      END { printf "\n" }
+                    '
+                    printf '  }\n}\n'
+                  } > index.json
+                )
+              fi
+              echo "kmod: $(ls "$out/kmod" | tr '\n' ' ')"
             fi
             echo "::endgroup::"
           done
