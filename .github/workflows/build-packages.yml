@@ -12,7 +12,7 @@ jobs:
   # uses rockchip-armv8 because NanoPi firmware has that target hash.
   resolve:
     name: resolve latest point releases
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     outputs:
       matrix: ${{ steps.matrix.outputs.matrix }}
     steps:
@@ -49,7 +49,7 @@ jobs:
   build:
     name: ${{ matrix.tag }}-${{ matrix.arch }} (SDK ${{ matrix.target }}-${{ matrix.sdk }})
     needs: resolve
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     strategy:
       fail-fast: false
       matrix: ${{ fromJson(needs.resolve.outputs.matrix) }}
@@ -195,7 +195,7 @@ jobs:
   publish:
     name: sign and publish to opkg branch
     needs: [build]
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - name: Checkout signing tools
         uses: actions/checkout@v7
