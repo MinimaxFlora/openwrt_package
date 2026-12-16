@@ -1,9 +1,0 @@
-experimental {
-    native_api {
-        enabled: true
-        listen: '0.0.0.0:9527'
-        secret: 'dae114514'
-        ui: '/etc/daeuniverse/doona'
-        config_write: true
-    }
-}

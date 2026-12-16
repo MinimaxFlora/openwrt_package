@@ -1,6 +1,0 @@
-
-config daeuniverse 'config'
-	option enabled '0'
-	option core 'honk'
-	option advanced '0'
-	option dashboard 'doona'

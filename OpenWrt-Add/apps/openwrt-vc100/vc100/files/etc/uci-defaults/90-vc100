@@ -1,2 +1,0 @@
-#!/bin/sh
-exec chmod 600 /etc/config/vc100
