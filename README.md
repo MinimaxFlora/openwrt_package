@@ -58,6 +58,7 @@ package-manager generation it targets, then signed on the runner and published o
 | `luci-app-openlist2` | OpenList |
 | `luci-app-quickfile` | QuickFile file manager |
 | `luci-app-diskman` | Disk Manager |
+| `luci-app-eqos` | Easy QoS (per-IP speed limit) |
 | `luci-app-bandix-plus` | Bandix Plus traffic monitoring |
 | `luci-app-airconnect` | AirConnect |
 | `luci-app-mentohust` | MentoHUST |

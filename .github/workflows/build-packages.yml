@@ -37,7 +37,7 @@ jobs:
           PACKAGES: >-
             airconnect autocore bandix-plus geo2txt
             luci-app-adguardhome luci-app-airconnect luci-app-argon-config
-            luci-app-aurora-config luci-app-bandix-plus luci-app-diskman
+            luci-app-aurora-config luci-app-bandix-plus luci-app-diskman luci-app-eqos
             luci-app-mentohust luci-app-mosdns luci-app-openlist2
             luci-app-quickfile luci-app-ramfree luci-app-socat
             luci-app-vantage luci-app-vantage-aps luci-app-vantage-tailscale
@@ -72,7 +72,7 @@ jobs:
             x86_64) autocore_pkg=autocore-x86 ;;
             *) autocore_pkg=autocore-arm ;;
           esac
-          for pkg in mosdns openlist2 quickfile luci-app-mosdns luci-app-openlist2 luci-theme-argon "$autocore_pkg"; do
+          for pkg in mosdns openlist2 quickfile luci-app-mosdns luci-app-openlist2 luci-theme-argon luci-app-eqos "$autocore_pkg"; do
             built=$(ls -1 "$src" | grep -E "^${pkg}[_-]" || true)
             if [ -z "$built" ]; then
               echo "::error::$pkg was not built"

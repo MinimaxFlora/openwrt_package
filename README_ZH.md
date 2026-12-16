@@ -56,6 +56,7 @@
 | `luci-app-openlist2` | OpenList |
 | `luci-app-quickfile` | QuickFile 文件管理器 |
 | `luci-app-diskman` | 磁盘管理 |
+| `luci-app-eqos` | Easy QoS（按 IP 限速） |
 | `luci-app-bandix-plus` | Bandix Plus 流量监控 |
 | `luci-app-airconnect` | AirConnect |
 | `luci-app-mentohust` | MentoHUST |
