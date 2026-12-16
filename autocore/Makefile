@@ -3,6 +3,7 @@
 # Copyright (C) 2020 Lean <coolsnowwolf@gmail.com>
 # Copyright (C) 2021 ImmortalWrt.org
 # Copyright (C) 2026 sbwml <admin@cooluc.com>
+# Copyright (C) 2026 MinimaxFlora <minimaxflora@gmail.com>
 
 include $(TOPDIR)/rules.mk
 
