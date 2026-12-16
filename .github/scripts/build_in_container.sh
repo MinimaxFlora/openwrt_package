@@ -37,6 +37,11 @@ sed -i '1i src-link packages_ci /feed' feeds.conf
 
 ./scripts/feeds update packages_ci base packages luci routing
 
+# OpenList needs the go1.27 toolchain; release SDK golang is older.
+rm -rf feeds/packages/lang/golang
+git clone --depth 1 -b 27.x https://github.com/sbwml/packages_lang_golang feeds/packages/lang/golang
+sed -i '/-linkmode external \\/d' feeds/packages/lang/golang/golang-package.mk
+
 ./scripts/feeds install -f -a -p packages_ci
 ./scripts/feeds install -a
 
