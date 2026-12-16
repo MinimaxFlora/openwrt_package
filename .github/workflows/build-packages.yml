@@ -53,6 +53,8 @@ jobs:
         run: |
           set -euo pipefail
           src="bin/packages/${{ matrix.arch }}/packages_ci"
+          mkdir -p "$src"
+          find bin/targets -type f \( -name 'autocore-*.ipk' -o -name 'autocore-*.apk' \) -exec mv -v {} "$src/" \; 2>/dev/null || true
           if [ ! -d "$src" ]; then
             echo "::error::build produced no output directory: $src"
             exit 1
@@ -66,7 +68,11 @@ jobs:
           fi
 
           missing=0
-          for pkg in mosdns openlist2 quickfile luci-app-mosdns luci-app-openlist2 luci-theme-argon; do
+          case "${{ matrix.arch }}" in
+            x86_64) autocore_pkg=autocore-x86 ;;
+            *) autocore_pkg=autocore-arm ;;
+          esac
+          for pkg in mosdns openlist2 quickfile luci-app-mosdns luci-app-openlist2 luci-theme-argon "$autocore_pkg"; do
             built=$(ls -1 "$src" | grep -E "^${pkg}[_-]" || true)
             if [ -z "$built" ]; then
               echo "::error::$pkg was not built"
