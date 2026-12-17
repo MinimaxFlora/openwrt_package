@@ -1,6 +1,0 @@
-#!/bin/sh
-
-[ -r /lib/functions/mise.sh ] || exit 1
-. /lib/functions/mise.sh
-
-istore_runtime_init
