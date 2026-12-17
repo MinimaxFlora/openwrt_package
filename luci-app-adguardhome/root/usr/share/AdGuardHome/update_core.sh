@@ -30,7 +30,7 @@ core_release_url=https://github.com/AdguardTeam/AdGuardHome/releases/latest
 core_download_url='https://github.com/AdguardTeam/AdGuardHome/releases/download/${Cloud_Version}/AdGuardHome_linux_${Arch}.tar.gz'
 
 # 内置加速站（前缀形式，后接原始 GitHub URL）。只保留实测可用的。
-MIRROR_LIST_DEFAULT="https://gh-proxy.com/ https://gh-proxy.tatalvpai.vip/ https://ghfast.top/ https://gh-proxy.net/"
+MIRROR_LIST_DEFAULT="https://gh-proxy.com/ https://gh-proxy.tatalvpai.vip/ https://ghfast.top/"
 
 # 调试/自检：AGH_DL_SKIP_DIRECT=1 时跳过直连，用来验证加速站回退链路。
 skip_direct=${AGH_DL_SKIP_DIRECT:-0}
@@ -41,7 +41,15 @@ Get_Mirrors(){
 	case "$mode" in
 	gh-proxy)	list="https://gh-proxy.com/" ;;
 	ghfast)		list="https://ghfast.top/" ;;
-	gh-proxy.net)	list="https://gh-proxy.net/" ;;
+	github.chenc.dev)	list="https://github.chenc.dev/" ;;
+	g.z321.cc.cd)	list="https://g.z321.cc.cd/" ;;
+	ghp.keleyaa.com)	list="https://ghp.keleyaa.com/" ;;
+	xsadwsd.kdns.fr)	list="https://xsadwsd.kdns.fr/" ;;
+	777.z321.cc.cd)	list="https://777.z321.cc.cd/" ;;
+	git.yylx.win)	list="https://git.yylx.win/" ;;
+	gh.acmsz.top)	list="https://gh.acmsz.top/" ;;
+	gh.jjj.gv.uy)	list="https://gh.jjj.gv.uy/" ;;
+	g.blfrp.cn)	list="https://g.blfrp.cn/" ;;
 	tatalvpai)	list="https://gh-proxy.tatalvpai.vip/" ;;
 	custom)
 		m=$(uci get AdGuardHome.AdGuardHome.update_mirror 2>/dev/null)

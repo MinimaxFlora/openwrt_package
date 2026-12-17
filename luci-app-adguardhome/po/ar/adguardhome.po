@@ -57,6 +57,10 @@ msgstr "النسخ الاحتياطي لملفات Workdir عند إيقاف ا�
 msgid "Backup workdir path"
 msgstr "مسار عمل النسخ الاحتياطي"
 
+#: root/usr/share/luci/menu.d/luci-app-adguardhome.json:15
+msgid "Base Setting"
+msgstr "الإعدادات الأساسية"
+
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:610
 msgid "Beta Version"
 msgstr "النسخة التجريبية"
@@ -196,6 +200,10 @@ msgstr "أحدث نسخة"
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:264
 msgid "Load culculate model"
 msgstr "تحميل نموذج حسابي"
+
+#: root/usr/share/luci/menu.d/luci-app-adguardhome.json:23
+msgid "Log"
+msgstr "السجل"
 
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:257
 msgid "loading..."
@@ -386,9 +394,9 @@ msgstr "سيتم استعادته عندما يكون دليل العمل/الب
 msgid "Work dir"
 msgstr "العمل دير"
 
-#: root/usr/share/luci/menu.d/luci-app-adguardhome.json:47
+#: root/usr/share/luci/menu.d/luci-app-adguardhome.json:31
 msgid "Manual Config"
-msgstr ""
+msgstr "الإعداد اليدوي"
 
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:214
 msgid "Culculate"

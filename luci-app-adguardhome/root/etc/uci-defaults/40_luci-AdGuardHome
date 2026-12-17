@@ -41,7 +41,15 @@ if ! uci -q get AdGuardHome.AdGuardHome.mirror >/dev/null 2>&1; then
 	"")			mirror=auto ;;
 	"https://gh-proxy.com/")	mirror=gh-proxy ;;
 	"https://ghfast.top/")		mirror=ghfast ;;
-	"https://gh-proxy.net/")	mirror=gh-proxy.net ;;
+	"https://github.chenc.dev/")	mirror=github.chenc.dev ;;
+	"https://g.z321.cc.cd/")	mirror=g.z321.cc.cd ;;
+	"https://ghp.keleyaa.com/")	mirror=ghp.keleyaa.com ;;
+	"https://xsadwsd.kdns.fr/")	mirror=xsadwsd.kdns.fr ;;
+	"https://777.z321.cc.cd/")	mirror=777.z321.cc.cd ;;
+	"https://git.yylx.win/")	mirror=git.yylx.win ;;
+	"https://gh.acmsz.top/")	mirror=gh.acmsz.top ;;
+	"https://gh.jjj.gv.uy/")	mirror=gh.jjj.gv.uy ;;
+	"https://g.blfrp.cn/")	mirror=g.blfrp.cn ;;
 	*)			mirror=custom ;;
 	esac
 	uci set AdGuardHome.AdGuardHome.mirror="$mirror"

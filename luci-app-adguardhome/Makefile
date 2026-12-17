@@ -4,7 +4,7 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=luci-app-adguardhome
-PKG_VERSION:=1.1.2
+PKG_VERSION:=1.1.3
 PKG_RELEASE:=1
 PKG_LICENSE:=Apache-2.0
 PKG_MAINTAINER:=MinimaxFlora <https://github.com/MinimaxFlora/luci-app-adguardhome>
@@ -38,14 +38,14 @@ endef
 define Package/$(PKG_NAME)/postinst
 
 #!/bin/sh
+	chmod +x "$${IPKG_INSTROOT}/usr/share/AdGuardHome/"* 2>/dev/null
+	chmod +x "$${IPKG_INSTROOT}/etc/init.d/AdGuardHome" "$${IPKG_INSTROOT}/etc/uci-defaults/40_luci-AdGuardHome"
 	# 固件镜像构建阶段：只在镜像根目录里创建 rc.d 链接，不操作宿主机的服务
 	if [ -n "$${IPKG_INSTROOT}" ]; then
 		"$${IPKG_INSTROOT}/etc/init.d/AdGuardHome" enable >/dev/null 2>&1
 		exit 0
 	fi
 
-	chmod +x /usr/share/AdGuardHome/*
-	chmod +x /etc/init.d/AdGuardHome
 	# 升级时补齐旧 conffile 缺失的新选项（update_url/core_version/waitonboot 等）
 	[ -x /etc/uci-defaults/40_luci-AdGuardHome ] && /etc/uci-defaults/40_luci-AdGuardHome
 	/etc/init.d/AdGuardHome enable >/dev/null 2>&1

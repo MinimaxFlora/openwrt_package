@@ -57,6 +57,10 @@ msgstr "종료 시 workdir 파일 백업"
 msgid "Backup workdir path"
 msgstr "백업 작업 디렉터리 경로"
 
+#: root/usr/share/luci/menu.d/luci-app-adguardhome.json:15
+msgid "Base Setting"
+msgstr "기본 설정"
+
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:610
 msgid "Beta Version"
 msgstr "베타 버전"
@@ -196,6 +200,10 @@ msgstr "최신 버전"
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:264
 msgid "Load culculate model"
 msgstr "계산 모델 로드"
+
+#: root/usr/share/luci/menu.d/luci-app-adguardhome.json:23
+msgid "Log"
+msgstr "로그"
 
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:257
 msgid "loading..."
@@ -386,9 +394,9 @@ msgstr "workdir/data가 비어 있으면 복원됩니다."
 msgid "Work dir"
 msgstr "직장 디렉토리"
 
-#: root/usr/share/luci/menu.d/luci-app-adguardhome.json:47
+#: root/usr/share/luci/menu.d/luci-app-adguardhome.json:31
 msgid "Manual Config"
-msgstr ""
+msgstr "수동 설정"
 
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:214
 msgid "Culculate"

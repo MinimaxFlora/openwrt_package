@@ -57,6 +57,10 @@ msgstr "Utwórz kopię zapasową plików workdir po wyłączeniu"
 msgid "Backup workdir path"
 msgstr "Ścieżka katalogu roboczego kopii zapasowej"
 
+#: root/usr/share/luci/menu.d/luci-app-adguardhome.json:15
+msgid "Base Setting"
+msgstr "Ustawienia podstawowe"
+
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:610
 msgid "Beta Version"
 msgstr "Wersja beta"
@@ -196,6 +200,10 @@ msgstr "Najnowsza wersja"
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:264
 msgid "Load culculate model"
 msgstr "Załaduj model kulkulacyjny"
+
+#: root/usr/share/luci/menu.d/luci-app-adguardhome.json:23
+msgid "Log"
+msgstr "Dziennik"
 
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:257
 msgid "loading..."
@@ -386,9 +394,9 @@ msgstr "Zostanie przywrócony, gdy katalog roboczy/dane będą puste"
 msgid "Work dir"
 msgstr "Praca reż"
 
-#: root/usr/share/luci/menu.d/luci-app-adguardhome.json:47
+#: root/usr/share/luci/menu.d/luci-app-adguardhome.json:31
 msgid "Manual Config"
-msgstr ""
+msgstr "Konfiguracja ręczna"
 
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:214
 msgid "Culculate"

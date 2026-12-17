@@ -57,6 +57,10 @@ msgstr "シャットダウン時に workdir ファイルをバックアップす
 msgid "Backup workdir path"
 msgstr "バックアップ作業ディレクトリのパス"
 
+#: root/usr/share/luci/menu.d/luci-app-adguardhome.json:15
+msgid "Base Setting"
+msgstr "基本設定"
+
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:610
 msgid "Beta Version"
 msgstr "ベータ版"
@@ -196,6 +200,10 @@ msgstr "最新バージョン"
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:264
 msgid "Load culculate model"
 msgstr "計算モデルのロード"
+
+#: root/usr/share/luci/menu.d/luci-app-adguardhome.json:23
+msgid "Log"
+msgstr "ログ"
 
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:257
 msgid "loading..."
@@ -386,9 +394,9 @@ msgstr "workdir/dataが空の場合に復元されます"
 msgid "Work dir"
 msgstr "作業ディレクトリ"
 
-#: root/usr/share/luci/menu.d/luci-app-adguardhome.json:47
+#: root/usr/share/luci/menu.d/luci-app-adguardhome.json:31
 msgid "Manual Config"
-msgstr ""
+msgstr "手動設定"
 
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:214
 msgid "Culculate"

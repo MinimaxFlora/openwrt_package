@@ -57,6 +57,10 @@ msgstr "Maak een back-up van werkdir-bestanden tijdens het afsluiten"
 msgid "Backup workdir path"
 msgstr "Back-upwerkmappad"
 
+#: root/usr/share/luci/menu.d/luci-app-adguardhome.json:15
+msgid "Base Setting"
+msgstr "Basisinstellingen"
+
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:610
 msgid "Beta Version"
 msgstr "Bètaversie"
@@ -196,6 +200,10 @@ msgstr "Nieuwste versie"
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:264
 msgid "Load culculate model"
 msgstr "Culculaatmodel laden"
+
+#: root/usr/share/luci/menu.d/luci-app-adguardhome.json:23
+msgid "Log"
+msgstr "Logboek"
 
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:257
 msgid "loading..."
@@ -386,9 +394,9 @@ msgstr "Zal worden hersteld als de werkmap/gegevens leeg is"
 msgid "Work dir"
 msgstr "Werk richt"
 
-#: root/usr/share/luci/menu.d/luci-app-adguardhome.json:47
+#: root/usr/share/luci/menu.d/luci-app-adguardhome.json:31
 msgid "Manual Config"
-msgstr ""
+msgstr "Handmatige configuratie"
 
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:214
 msgid "Culculate"

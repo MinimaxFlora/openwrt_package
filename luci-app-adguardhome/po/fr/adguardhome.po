@@ -57,6 +57,10 @@ msgstr "Sauvegarder les fichiers du répertoire de travail à l'arrêt"
 msgid "Backup workdir path"
 msgstr "Chemin du répertoire de travail de sauvegarde"
 
+#: root/usr/share/luci/menu.d/luci-app-adguardhome.json:15
+msgid "Base Setting"
+msgstr "Paramètres de base"
+
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:610
 msgid "Beta Version"
 msgstr "Version bêta"
@@ -196,6 +200,10 @@ msgstr "Dernière version"
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:264
 msgid "Load culculate model"
 msgstr "Charger le modèle de calcul"
+
+#: root/usr/share/luci/menu.d/luci-app-adguardhome.json:23
+msgid "Log"
+msgstr "Journal"
 
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:257
 msgid "loading..."
@@ -386,9 +394,9 @@ msgstr "Sera restauré lorsque le répertoire de travail/les données seront vid
 msgid "Work dir"
 msgstr "Répertoire de travail"
 
-#: root/usr/share/luci/menu.d/luci-app-adguardhome.json:47
+#: root/usr/share/luci/menu.d/luci-app-adguardhome.json:31
 msgid "Manual Config"
-msgstr ""
+msgstr "Configuration manuelle"
 
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:214
 msgid "Culculate"

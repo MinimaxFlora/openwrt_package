@@ -61,6 +61,10 @@ msgstr "在关机时备份工作目录文件"
 msgid "Backup workdir path"
 msgstr "工作目录备份路径"
 
+#: root/usr/share/luci/menu.d/luci-app-adguardhome.json:15
+msgid "Base Setting"
+msgstr "基本设置"
+
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:610
 msgid "Beta Version"
 msgstr "测试版"
@@ -200,6 +204,10 @@ msgstr "最新版"
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:264
 msgid "Load culculate model"
 msgstr "载入计算模块"
+
+#: root/usr/share/luci/menu.d/luci-app-adguardhome.json:23
+msgid "Log"
+msgstr "日志"
 
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:257
 msgid "loading..."
@@ -390,7 +398,7 @@ msgstr "在工作目录/data 为空的时候恢复"
 msgid "Work dir"
 msgstr "工作目录"
 
-#: root/usr/share/luci/menu.d/luci-app-adguardhome.json:47
+#: root/usr/share/luci/menu.d/luci-app-adguardhome.json:31
 msgid "Manual Config"
 msgstr "手动设置"
 

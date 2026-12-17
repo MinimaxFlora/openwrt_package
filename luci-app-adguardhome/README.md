@@ -73,7 +73,7 @@ make package/luci-app-adguardhome/compile V=s
 | | |
 | :-- | :-- |
 | **Core management** | Install, update or force-update AdGuard Home with live log output. Archives are validated before the binary is replaced. |
-| **Mirror fallback** | Direct GitHub first, then `gh-proxy.com`, `gh-proxy.tatalvpai.vip`, `ghfast.top`, `gh-proxy.net`; pick a preferred mirror in the UI. |
+| **Mirror fallback** | Direct GitHub first, then `gh-proxy.com`, `gh-proxy.tatalvpai.vip`, `ghfast.top`; more mirrors (from OpenClash) can be picked in the UI. |
 | **DNS redirection** | None, dnsmasq upstream, port 53 DNAT or port 53 exchange — switched with Save & Apply. |
 | **GFW list modes** | None, upstream DNS split or IPSET split, with live status and one-click sync. Every write is checked with `--check-config`. |
 | **YAML editor** | CodeMirror with validation before saving; an invalid configuration is never written to disk. |

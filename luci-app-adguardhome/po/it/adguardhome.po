@@ -57,6 +57,10 @@ msgstr "Backup dei file della directory di lavoro durante l'arresto"
 msgid "Backup workdir path"
 msgstr "Percorso della directory di lavoro del backup"
 
+#: root/usr/share/luci/menu.d/luci-app-adguardhome.json:15
+msgid "Base Setting"
+msgstr "Impostazioni di base"
+
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:610
 msgid "Beta Version"
 msgstr "Versione beta"
@@ -196,6 +200,10 @@ msgstr "Ultima versione"
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:264
 msgid "Load culculate model"
 msgstr "Carica il modello di calcolo"
+
+#: root/usr/share/luci/menu.d/luci-app-adguardhome.json:23
+msgid "Log"
+msgstr "Registro"
 
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:257
 msgid "loading..."
@@ -386,9 +394,9 @@ msgstr "Verrà ripristinato quando la directory di lavoro/i dati saranno vuoti"
 msgid "Work dir"
 msgstr "Dir. lavoro"
 
-#: root/usr/share/luci/menu.d/luci-app-adguardhome.json:47
+#: root/usr/share/luci/menu.d/luci-app-adguardhome.json:31
 msgid "Manual Config"
-msgstr ""
+msgstr "Configurazione manuale"
 
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:214
 msgid "Culculate"

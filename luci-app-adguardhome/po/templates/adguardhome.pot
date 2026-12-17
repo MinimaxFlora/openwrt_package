@@ -53,6 +53,10 @@ msgstr ""
 msgid "Backup workdir path"
 msgstr ""
 
+#: root/usr/share/luci/menu.d/luci-app-adguardhome.json:15
+msgid "Base Setting"
+msgstr ""
+
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:610
 msgid "Beta Version"
 msgstr ""
@@ -191,6 +195,10 @@ msgstr ""
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:261
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:264
 msgid "Load culculate model"
+msgstr ""
+
+#: root/usr/share/luci/menu.d/luci-app-adguardhome.json:23
+msgid "Log"
 msgstr ""
 
 #: htdocs/luci-static/resources/view/AdGuardHome/base.js:257
@@ -382,7 +390,7 @@ msgstr ""
 msgid "Work dir"
 msgstr ""
 
-#: root/usr/share/luci/menu.d/luci-app-adguardhome.json:47
+#: root/usr/share/luci/menu.d/luci-app-adguardhome.json:31
 msgid "Manual Config"
 msgstr ""
 
