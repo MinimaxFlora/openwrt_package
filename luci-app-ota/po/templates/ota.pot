@@ -1,0 +1,513 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: luci-app-ota\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-24 03:09+0800\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: htdocs/luci-static/resources/view/ota/update.js:120
+msgid "(from version)"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:284
+msgid "/sbin/sysupgrade is not available on this system."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:641
+msgid "A new firmware is available"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:824
+msgid "A new firmware is available."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/settings.js:71
+msgid "Allow insecure connections"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/settings.js:72
+msgid ""
+"Allow plain http:// URLs and skip TLS certificate verification. Only "
+"enable this if you really have to."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/settings.js:32
+msgid "An update index URL is required."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:528
+msgid "Architecture"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:622
+msgid "Available build"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:620
+msgid "Available version"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:526
+#: htdocs/luci-static/resources/view/ota/update.js:901
+msgid "Build date"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:907
+msgid "Cancel"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:687
+msgid "Cancel download"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:882
+msgid "Cancel failed: %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:279
+msgid ""
+"Cannot tell whether a newer firmware is available: the index entry has "
+"neither a build date nor a version."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:654
+msgid "Changelog"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:607
+#: htdocs/luci-static/resources/view/ota/update.js:648
+#: htdocs/luci-static/resources/view/ota/update.js:793
+msgid "Check again"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:841
+msgid "Check failed: %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:362
+msgid "Check for new firmware, download it and install it with sysupgrade."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:588
+msgid "Check for updates"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/settings.js:51
+msgid "Check on page load"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:813
+msgid "Checking for updates…"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/settings.js:41
+msgid "Choose the GitHub proxy acceleration site."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:903
+#: root/usr/share/luci/menu.d/luci-app-ota.json:24
+msgid "Configuration"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/settings.js:18
+msgid ""
+"Configure where LuCI looks for firmware updates and how they are "
+"handled."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:275
+msgid ""
+"Could not download the update index. Please check the network "
+"connection."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:543
+msgid "Current firmware"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/settings.js:46
+#: htdocs/luci-static/resources/view/ota/update.js:529
+msgid "Device key"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:770
+msgid "Discard download"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:952
+msgid "Do not power off the device."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/settings.js:40
+msgid "Download acceleration site"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:792
+msgid "Download again"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:1089
+#: htdocs/luci-static/resources/view/ota/update.js:880
+msgid "Download canceled."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:869
+msgid "Download failed: %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:647
+msgid "Download firmware"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:624
+msgid "Download site"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:674
+msgid "Downloading firmware"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:955
+msgid "Elapsed"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:627
+msgid "File"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:739
+msgid "Firmware downloaded and verified"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:1083
+msgid "Firmware downloaded and verified."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:962
+msgid "Firmware is flashing, please do not leave or reload this page."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:583
+msgid "Firmware update"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:525
+msgid "Firmware version"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:958
+msgid "Flashing firmware…"
+msgstr ""
+
+#: root/usr/share/rpcd/acl.d/luci-app-ota.json:3
+msgid "Grant access to the OTA firmware update functionality"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:766
+#: htdocs/luci-static/resources/view/ota/update.js:891
+msgid "Install firmware"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:621
+msgid "Installed build"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:619
+msgid "Installed version"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:604
+msgid "Installed version: %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:760
+msgid "Keep settings and retain the current configuration"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/settings.js:56
+msgid "Keep settings by default"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/settings.js:47
+msgid ""
+"Key that identifies this device in the update index. Leave empty to "
+"detect it automatically from the running firmware."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:311
+msgid "Keys in the index: %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:605
+#: htdocs/luci-static/resources/view/ota/update.js:650
+msgid "Last checked: %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/settings.js:62
+msgid ""
+"Let sysupgrade check the downloaded image for this device right after "
+"the download. A rejected image is discarded."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/settings.js:52
+msgid ""
+"Look for a new firmware when the overview page is opened and the last "
+"check is older than ten minutes."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:308
+msgid "Looked up key(s): %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:524
+msgid "Model"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:276
+msgid "Neither curl nor uclient-fetch is installed on this device."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:273
+msgid "No update index URL is configured yet."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:586
+msgid "No update index has been configured for this firmware yet."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:282
+msgid "Not enough free space in /tmp to download this firmware."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/settings.js:17
+#: htdocs/luci-static/resources/view/ota/update.js:361
+#: root/usr/share/luci/menu.d/luci-app-ota.json:3
+msgid "OTA Firmware Update"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:264
+msgid "Open the configuration page"
+msgstr ""
+
+#: root/usr/share/luci/menu.d/luci-app-ota.json:15
+msgid "Overview"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:280
+msgid "Please check for updates first."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/settings.js:57
+msgid "Preselect the \"keep settings\" option before installing a firmware."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:585
+msgid "Press \"Check for updates\" to look for a new firmware."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:378
+#: htdocs/luci-static/resources/view/ota/update.js:379
+msgid "Refresh"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:680
+msgid "Remaining"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/settings.js:67
+msgid ""
+"Restrict the index and firmware downloads to IPv4. Helps on networks "
+"with broken IPv6 connectivity."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:391
+msgid "Retry"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:628
+#: htdocs/luci-static/resources/view/ota/update.js:750
+msgid "SHA256"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/settings.js:22
+msgid "Settings"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:623
+#: htdocs/luci-static/resources/view/ota/update.js:746
+#: htdocs/luci-static/resources/view/ota/update.js:899
+msgid "Size"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:679
+msgid "Speed"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:923
+msgid "Start installation"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:668
+msgid "Starting download…"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:527
+msgid "Target"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:289
+msgid "The OTA backend could not be executed."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:387
+msgid "The OTA backend did not respond."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/settings.js:35
+msgid "The URL has to start with http:// or https://."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:894
+msgid "The device will be flashed and rebooted. This takes a few minutes."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:772
+msgid "The device will reboot after the firmware has been written."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:287
+msgid "The download failed."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:288
+msgid "The downloaded image could not be moved into place."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:285
+msgid "The downloaded image failed the SHA256 verification and was discarded."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:283
+msgid "The firmware is not completely downloaded yet."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:281
+msgid ""
+"The index entry has no SHA256 checksum. The download was blocked for "
+"safety reasons."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:954
+msgid ""
+"The router is writing the image and reboots when it is done. This page "
+"reconnects automatically."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:274
+msgid ""
+"The update index URL must use HTTPS. Enable \"Allow insecure "
+"connections\" in the configuration to allow plain HTTP."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:278
+msgid "The update index does not contain a firmware image for this device."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/settings.js:24
+msgid ""
+"The update index is a small JSON file that lists the firmware images "
+"available for each device. It is published by whoever builds the "
+"firmware."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:277
+msgid "The update index is not valid JSON."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:119
+msgid ""
+"This firmware does not record a build timestamp, the date is derived "
+"from the version string."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:603
+msgid "This firmware is up to date"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/settings.js:27
+msgid ""
+"URL of the JSON update index. It has to be reachable from the router "
+"itself, not from the browser."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:290
+#: htdocs/luci-static/resources/view/ota/update.js:296
+msgid "Unknown error."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:780
+msgid "Update failed"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:530
+msgid "Update index"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/settings.js:26
+msgid "Update index URL"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/settings.js:66
+msgid "Use IPv4 only"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/settings.js:61
+msgid "Validate the image before installing"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:742
+#: htdocs/luci-static/resources/view/ota/update.js:897
+msgid "Version"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/settings.js:48
+msgid "detect automatically"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:626
+msgid "direct (GitHub)"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:722
+msgid "downloading…"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:904
+msgid "erased"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:904
+msgid "kept"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:530
+msgid "not configured"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:124
+msgid "not recorded"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:286
+msgid "sysupgrade rejected the downloaded image (wrong device or broken file)."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:627
+msgid "unknown"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/ota/update.js:718
+msgid "verifying…"
+msgstr ""
