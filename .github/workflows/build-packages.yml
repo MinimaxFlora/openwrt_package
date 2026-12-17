@@ -150,13 +150,13 @@ jobs:
         run: |
           set -euo pipefail
           src="artifacts/pkg"
-          mkdir -p "$src" artifacts/kmod
-          kmod_count=$(find artifacts/kmod -maxdepth 1 -type f | wc -l)
+          mkdir -p "$src"
+          kmod_count=$(find "$src" -maxdepth 1 -type f \( -name 'kmod-tcp-bbr3_*.ipk' -o -name 'kmod-tcp-bbr3-*.apk' \) | wc -l)
           if [ "$kmod_count" -ne 1 ]; then
             echo "::error::expected exactly one kmod-tcp-bbr3 for ${{ matrix.tag }}/${{ matrix.arch }} (SDK ${{ matrix.target }}-${{ matrix.sdk }}), got $kmod_count"
             exit 1
           fi
-          ls -lh artifacts/kmod
+          ls -lh "$src"/kmod-tcp-bbr3*
           count=$(find "$src" -maxdepth 1 -type f \( -name '*.ipk' -o -name '*.apk' \) | wc -l)
           echo "built packages: $count"
           ls -lh "$src" | sed -n '1,80p'
@@ -199,15 +199,6 @@ jobs:
           if-no-files-found: error
           compression-level: 0
 
-      # Upload kernel module artifacts separately from indexed packages.
-      - name: Upload kmod-tcp-bbr3
-        uses: actions/upload-artifact@v7
-        with:
-          name: kmod__${{ matrix.tag }}__${{ matrix.arch }}
-          path: artifacts/kmod
-          if-no-files-found: error
-          compression-level: 0
-
   # Aggregate artifacts, sign repository metadata, and force-push to the opkg branch.
   publish:
     name: sign and publish to opkg branch
@@ -222,7 +213,7 @@ jobs:
         with:
           path: artifacts
 
-      # Generate and sign repository indexes, attach kmod binaries, and publish site assets.
+      # Generate and sign repository indexes and publish site assets.
       - name: Sign indexes and publish
         env:
           OPKG_PRIVATE_KEY: ${{ secrets.OPKG_PRIVATE_KEY }}
@@ -252,17 +243,14 @@ jobs:
             tag=${name#pkg__}; tag=${tag%%__*}
             arch=${name##*__}
             out="$site/$tag/$arch"
-            kmod_dir="artifacts/kmod__${tag}__${arch}"
             echo "::group::$tag/$arch"
             mkdir -p "$out"
             cp -a "$d"/. "$out"/
-            # Merge before indexing so package managers can install it from the feed.
-            kmod_files=$(find "$kmod_dir" -maxdepth 1 -type f \( -name 'kmod-tcp-bbr3_*.ipk' -o -name 'kmod-tcp-bbr3-*.apk' \) | wc -l)
+            kmod_files=$(find "$out" -maxdepth 1 -type f \( -name 'kmod-tcp-bbr3_*.ipk' -o -name 'kmod-tcp-bbr3-*.apk' \) | wc -l)
             if [ "$kmod_files" -ne 1 ]; then
-              echo "::error::expected exactly one kmod-tcp-bbr3 in $kmod_dir, got $kmod_files"
+              echo "::error::expected exactly one kmod-tcp-bbr3 in $out, got $kmod_files"
               exit 1
             fi
-            cp -av "$kmod_dir"/. "$out"/
             kmod_count=$((kmod_count + 1))
 
             if [ "$tag" = "openwrt-24.10" ]; then
@@ -300,7 +288,7 @@ jobs:
           done
 
           if [ "$kmod_count" -ne 6 ]; then
-            echo "::error::expected 6 kmod artifacts (2 series x 3 arch), got $kmod_count"
+            echo "::error::expected kmod-tcp-bbr3 in 6 feeds (2 series x 3 arch), got $kmod_count"
             exit 1
           fi
           find "$site" -type f \( -name 'kmod-tcp-bbr3_*.ipk' -o -name 'kmod-tcp-bbr3-*.apk' \) | sort

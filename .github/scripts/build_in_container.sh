@@ -92,15 +92,14 @@ fi
 
 cp /tmp/build.log /artifacts/logs/00-build.log
 
-mkdir -p /artifacts/pkg /artifacts/kmod
+mkdir -p /artifacts/pkg
 find bin/packages -path '*/packages_ci/*' \( -name '*.ipk' -o -name '*.apk' \) \
     -exec cp {} /artifacts/pkg/ \; 2>/dev/null || true
 # nonshared/KernelPackages land in bin/targets, not the feed dir.
 find bin/targets -type f \( -name 'autocore-*.ipk' -o -name 'autocore-*.apk' \) \
     -exec cp {} /artifacts/pkg/ \; 2>/dev/null || true
 find bin -type f \( -name 'kmod-tcp-bbr3-*.apk' -o -name 'kmod-tcp-bbr3_*.ipk' \) \
-    -exec cp {} /artifacts/kmod/ \; 2>/dev/null || true
-rm -f /artifacts/pkg/kmod-tcp-bbr3-*.apk /artifacts/pkg/kmod-tcp-bbr3_*.ipk
+    -exec cp {} /artifacts/pkg/ \; 2>/dev/null || true
 INNER_EOF
 
 chmod 755 /tmp/inner.sh
