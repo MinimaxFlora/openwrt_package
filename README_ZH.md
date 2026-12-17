@@ -44,6 +44,8 @@
 | `bandix-plus` | Bandix Plus——网络流量监控守护进程 |
 | `mentohust` | MentoHUST——锐捷校园网认证客户端 |
 | `autocore-arm` · `autocore-x86` | AutoCore CPU 信息 / 跑分工具 |
+| `rtp2httpd` | 组播 RTP/RTSP 转单播 HTTP 流（中国 IPTV） |
+| `vlmcsd` | KMS 模拟器 |
 | `geo2txt` | 把 v2ray geo 数据文件转成纯文本列表 |
 | `v2ray-geoip` · `v2ray-geosite` | GeoIP / Geosite 数据文件（`luci-app-mosdns` 的依赖） |
 
@@ -65,6 +67,10 @@
 | `luci-app-airconnect` | AirConnect |
 | `luci-app-mentohust` | MentoHUST |
 | `luci-app-socat` | Socat 端口转发 |
+| `luci-app-ap-modem` | AP / 光猫便捷访问 |
+| `luci-app-rtp2httpd` | rtp2httpd |
+| `luci-app-webdav` | WebDAV |
+| `luci-app-vlmcsd` | vlmcsd（KMS） |
 | `luci-app-ramfree` | 释放内存 |
 | `luci-app-aurora-config` | Aurora 主题配置界面 |
 | `luci-app-argon-config` | Argon 主题配置界面（兼容包） |

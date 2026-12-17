@@ -46,6 +46,8 @@ package-manager generation it targets, then signed on the runner and published o
 | `bandix-plus` | Bandix Plus — network traffic monitoring daemon |
 | `mentohust` | MentoHUST — Ruijie campus network authentication client |
 | `autocore-arm` · `autocore-x86` | AutoCore CPU info / benchmark helpers |
+| `rtp2httpd` | Multicast RTP/RTSP to unicast HTTP stream converter (China IPTV) |
+| `vlmcsd` | KMS emulator |
 | `geo2txt` | Converts v2ray geo data files to plain text lists |
 | `v2ray-geoip` · `v2ray-geosite` | GeoIP / Geosite data files (dependency of `luci-app-mosdns`) |
 
@@ -67,6 +69,10 @@ package-manager generation it targets, then signed on the runner and published o
 | `luci-app-airconnect` | AirConnect |
 | `luci-app-mentohust` | MentoHUST |
 | `luci-app-socat` | Socat port forwarding |
+| `luci-app-ap-modem` | Easy Access AP / Modem |
+| `luci-app-rtp2httpd` | rtp2httpd |
+| `luci-app-webdav` | WebDAV |
+| `luci-app-vlmcsd` | vlmcsd (KMS) |
 | `luci-app-ramfree` | Release RAM |
 | `luci-app-aurora-config` | Configuration UI for the Aurora theme |
 | `luci-app-argon-config` | Configuration UI for the Argon theme (compat) |
