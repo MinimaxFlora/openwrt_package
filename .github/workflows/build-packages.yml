@@ -69,7 +69,6 @@ jobs:
           cp -a luci-theme-fluent/package/* staging_feed/
           cp -a luci-theme-vantage/*/ staging_feed/
           cp -a luci-theme-argon/compat/luci-app-argon-config staging_feed/
-          rm -rf staging_feed/luci-theme-fluent staging_feed/luci-theme-vantage
           echo "Package Makefiles in feed: $(find staging_feed -maxdepth 2 -name Makefile | wc -l)"
           ls staging_feed
 
@@ -157,7 +156,7 @@ jobs:
             x86_64) autocore_pkg=autocore-x86 ;;
             *) autocore_pkg=autocore-arm ;;
           esac
-          for pkg in mosdns openlist2 quickfile luci-app-mosdns luci-app-openlist2 luci-theme-argon luci-app-eqos luci-app-netspeedtest speedtest-cli "$autocore_pkg"; do
+          for pkg in mosdns mentohust openlist2 quickfile luci-app-mosdns luci-app-openlist2 luci-theme-argon luci-theme-fluent luci-theme-fluent-lite luci-theme-vantage luci-app-vantage luci-app-eqos luci-app-netspeedtest speedtest-cli "$autocore_pkg"; do
             built=$(ls -1 "$src" | grep -E "^${pkg}[_-]" || true)
             if [ -z "$built" ]; then
               echo "::error::$pkg was not built"

@@ -41,6 +41,9 @@ sed -i '1i src-link packages_ci /feed' feeds.conf
 rm -rf feeds/packages/lang/golang
 git clone --depth 1 -b 27.x https://github.com/sbwml/packages_lang_golang feeds/packages/lang/golang
 sed -i '/-linkmode external \\/d' feeds/packages/lang/golang/golang-package.mk
+# quickfile needs rustc 1.94.1; 24.10 SDK ships 1.90.
+rm -rf feeds/packages/lang/rust
+git clone --depth 1 https://github.com/sbwml/packages_lang_rust feeds/packages/lang/rust
 
 ./scripts/feeds install -f -a -p packages_ci
 ./scripts/feeds install -a
