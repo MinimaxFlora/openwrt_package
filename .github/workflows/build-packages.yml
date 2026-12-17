@@ -1,12 +1,15 @@
 name: Build Packages
 
-# Trigger builds manually on demand.
 on:
   workflow_dispatch:
 
-# Grant write permission to publish the package repository to the opkg branch.
 permissions:
-  contents: write
+  contents: read
+
+# Serialize runs: publish force-pushes the opkg branch.
+concurrency:
+  group: build-packages
+  cancel-in-progress: false
 
 jobs:
   # Exact-release SDKs only: a branch SDK kernel hash can differ from
@@ -15,33 +18,30 @@ jobs:
   resolve:
     name: resolve latest point releases
     runs-on: ubuntu-26.04
+    timeout-minutes: 10
     outputs:
       matrix: ${{ steps.matrix.outputs.matrix }}
     steps:
-      # Query upstream release tags and resolve the latest point releases for 24.10.x and 25.12.x.
       - name: Resolve latest 24.10.x / 25.12.x release tags
         id: matrix
         shell: bash
         run: |
           set -euo pipefail
           tags=""
-          # Retry tag enumeration to tolerate transient network errors.
           for i in 1 2 3; do
             tags=$(git ls-remote --tags --refs https://github.com/openwrt/openwrt.git 2>/dev/null | awk -F'/' '{print $NF}' | sed 's/^v//' || true)
             [ -n "$tags" ] && break
             sleep 2
           done
           [ -n "$tags" ] || { echo "::error::failed to fetch OpenWrt release tags"; exit 1; }
-          # Select the highest point release for a given release branch prefix.
           latest() {
-            echo "$tags" | grep -E "^$1\.[0-9]+$" | sort -V | tail -n 1
+            echo "$tags" | grep -E "^$1\.[0-9]+$" | sort -V | tail -n 1 || true
           }
           v24=$(latest '24\.10')
           v25=$(latest '25\.12')
           [ -n "$v24" ] && [ -n "$v25" ] || { echo "::error::failed to resolve point releases"; exit 1; }
           echo "openwrt-24.10 -> $v24"
           echo "openwrt-25.12 -> $v25"
-          # Construct the build matrix across release branches, targets, and architectures.
           matrix=$(jq -nc --arg v24 "$v24" --arg v25 "$v25" '{include: [
             {tag: "openwrt-24.10", sdk: $v24, arch: "aarch64_cortex-a53", target: "aarch64_cortex-a53"},
             {tag: "openwrt-24.10", sdk: $v24, arch: "aarch64_generic", target: "rockchip-armv8"},
@@ -52,33 +52,30 @@ jobs:
           ]}')
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
 
-  # Compile packages and kmod-tcp-bbr3 concurrently for each matrix entry.
   build:
     name: ${{ matrix.tag }}-${{ matrix.arch }} (SDK ${{ matrix.target }}-${{ matrix.sdk }})
     needs: resolve
     runs-on: ubuntu-26.04
+    timeout-minutes: 240
     strategy:
       fail-fast: false
       matrix: ${{ fromJson(needs.resolve.outputs.matrix) }}
-
     steps:
       - name: Checkout
         uses: actions/checkout@v7
 
-      # Stage local package makefiles and component subdirectories into a unified feed.
       - name: Assemble feed
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p staging_feed artifacts dl
-          for d in */; do
+          for d in */ luci-theme-fluent/package/*/ luci-theme-vantage/*/ luci-theme-argon/compat/*/; do
             [ -f "$d/Makefile" ] && cp -a "$d" staging_feed/
           done
-          cp -a luci-theme-fluent/package/* staging_feed/
-          cp -a luci-theme-vantage/*/ staging_feed/
-          cp -a luci-theme-argon/compat/luci-app-argon-config staging_feed/
-          echo "Package Makefiles in feed: $(find staging_feed -maxdepth 2 -name Makefile | wc -l)"
+          count=$(find staging_feed -maxdepth 2 -name Makefile | wc -l)
+          echo "Package Makefiles in feed: $count"
           ls staging_feed
+          [ "$count" -gt 0 ]
 
       # Pin by digest so the SDK cannot drift between runs.
       - name: Prepare official OpenWrt SDK image
@@ -92,7 +89,6 @@ jobs:
           source_image="docker.io/openwrt/sdk:${SDK_TARGET}-${SDK_VERSION}"
           image="openwrt-sdk-ready:${SDK_TARGET}-${SDK_VERSION}"
           digest=""
-          # Inspect the remote image manifest digest with retries.
           for attempt in 1 2 3; do
             if digest=$(docker buildx imagetools inspect "$source_image" --format '{{.Manifest.Digest}}'); then
               break
@@ -102,7 +98,6 @@ jobs:
           done
           [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
           echo "SDK image: $source_image@$digest"
-          # Build an initialized SDK image with resilient wget settings and feeds setup.
           dockerfile="$RUNNER_TEMP/sdk-initialize.Dockerfile"
           cat > "$dockerfile" <<'DOCKERFILE'
           ARG SDK_BASE
@@ -111,7 +106,6 @@ jobs:
           WORKDIR /builder
           ENV UPSTREAM_URL=https://downloads.openwrt.org
           RUN set -eu; \
-              printf 'dns_timeout = 15\nconnect_timeout = 15\nread_timeout = 60\ntries = 5\nwaitretry = 5\nretry_connrefused = on\nretry_on_host_error = on\nretry_on_http_error = 429,500,502,503,504\ncontinue = on\n' > ~/.wgetrc; \
               if [ ! -x scripts/feeds ]; then bash setup.sh; fi; \
               test -x scripts/feeds; \
               test -f feeds.conf.default; \
@@ -123,14 +117,12 @@ jobs:
             --tag "$image" - < "$dockerfile"
           echo "image=$image" >> "$GITHUB_OUTPUT"
 
-      # Execute package compilation inside the initialized SDK container.
       - name: Compile packages in OpenWrt SDK container
         shell: bash
         run: |
           set -euo pipefail
           docker run --rm \
             --user root \
-            -e UPSTREAM_URL="https://downloads.openwrt.org" \
             -v "${{ github.workspace }}/staging_feed:/feed:ro" \
             -v "${{ github.workspace }}/artifacts:/artifacts" \
             -v "${{ github.workspace }}/dl:/builder/dl" \
@@ -138,48 +130,32 @@ jobs:
             "${{ steps.sdk-image.outputs.image }}" \
             bash /build.sh
 
-      # Reassign artifact ownership to the runner user after root-mode container execution.
-      - name: Restore artifact ownership
-        if: always()
-        shell: bash
-        run: sudo chown -R "$USER:$USER" "${{ github.workspace }}/artifacts" || true
-
-      # Verify expected kernel module count, non-empty package output, and required packages.
       - name: Check build output
         shell: bash
         run: |
           set -euo pipefail
           src="artifacts/pkg"
-          mkdir -p "$src"
           kmod_count=$(find "$src" -maxdepth 1 -type f \( -name 'kmod-tcp-bbr3_*.ipk' -o -name 'kmod-tcp-bbr3-*.apk' \) | wc -l)
           if [ "$kmod_count" -ne 1 ]; then
             echo "::error::expected exactly one kmod-tcp-bbr3 for ${{ matrix.tag }}/${{ matrix.arch }} (SDK ${{ matrix.target }}-${{ matrix.sdk }}), got $kmod_count"
             exit 1
           fi
-          ls -lh "$src"/kmod-tcp-bbr3*
-          count=$(find "$src" -maxdepth 1 -type f \( -name '*.ipk' -o -name '*.apk' \) | wc -l)
-          echo "built packages: $count"
-          ls -lh "$src" | sed -n '1,80p'
-          if [ "$count" -eq 0 ]; then
-            echo "::error::no .ipk/.apk files were produced"
-            exit 1
-          fi
-          missing=0
-          # Map target architecture to the corresponding autocore package variant.
+          echo "built packages: $(find "$src" -maxdepth 1 -type f \( -name '*.ipk' -o -name '*.apk' \) | wc -l)"
+          ls -lh "$src"
           case "${{ matrix.arch }}" in
             x86_64) autocore_pkg=autocore-x86 ;;
             *) autocore_pkg=autocore-arm ;;
           esac
+          missing=0
           for pkg in mosdns mentohust openlist2 quickfile luci-app-mosdns luci-app-openlist2 luci-theme-argon luci-theme-fluent luci-theme-fluent-lite luci-theme-vantage luci-app-vantage luci-app-eqos luci-app-netspeedtest speedtest-cli "$autocore_pkg"; do
-            built=$(ls -1 "$src" | grep -E "^${pkg}[_-]" || true)
-            if [ -z "$built" ]; then
+            # Version separator required: fluent-lite must not satisfy fluent.
+            if ! ls -1 "$src" | grep -qE "^${pkg}[_-][0-9]"; then
               echo "::error::$pkg was not built"
               missing=1
             fi
           done
-          [ "$missing" -eq 0 ] || exit 1
+          [ "$missing" -eq 0 ]
 
-      # Retain build logs for three days to assist with troubleshooting.
       - name: Upload build logs
         if: always()
         continue-on-error: true
@@ -190,7 +166,6 @@ jobs:
           if-no-files-found: warn
           retention-days: 3
 
-      # Upload built package artifacts without extra compression overhead.
       - name: Upload packages
         uses: actions/upload-artifact@v7
         with:
@@ -199,21 +174,25 @@ jobs:
           if-no-files-found: error
           compression-level: 0
 
-  # Aggregate artifacts, sign repository metadata, and force-push to the opkg branch.
   publish:
     name: sign and publish to opkg branch
     needs: [build]
     runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
     steps:
       - name: Checkout signing tools
         uses: actions/checkout@v7
+        with:
+          sparse-checkout: .github
 
       - name: Download packages
         uses: actions/download-artifact@v8
         with:
+          pattern: pkg__*
           path: artifacts
 
-      # Generate and sign repository indexes and publish site assets.
       - name: Sign indexes and publish
         env:
           OPKG_PRIVATE_KEY: ${{ secrets.OPKG_PRIVATE_KEY }}
@@ -221,13 +200,6 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-
-          tools="$GITHUB_WORKSPACE/.github/tools"
-          chmod +x "$tools"/*
-          site="$GITHUB_WORKSPACE/site"
-          mkdir -p "$site"
-
-          # Validate presence of signing credentials and stage them in temporary files.
           if [ -z "${OPKG_PRIVATE_KEY:-}" ] || [ -z "${APK_PRIVATE_KEY:-}" ]; then
             echo "::error::OPKG_PRIVATE_KEY / APK_PRIVATE_KEY secrets are missing"
             exit 1
@@ -236,9 +208,14 @@ jobs:
           printf '%s\n' "$APK_PRIVATE_KEY"  > "$RUNNER_TEMP/apk.pem"
           chmod 600 "$RUNNER_TEMP/opkg.sec" "$RUNNER_TEMP/apk.pem"
 
-          # Assemble per-release/architecture directories and sign format-specific indexes.
-          kmod_count=0
+          tools="$GITHUB_WORKSPACE/.github/tools"
+          chmod +x "$tools"/*
+          site="$GITHUB_WORKSPACE/site"
+          mkdir -p "$site"
+
+          feed_count=0
           for d in artifacts/pkg__*; do
+            [ -d "$d" ] || { echo "::error::no package artifacts downloaded"; exit 1; }
             name=${d##*/}
             tag=${name#pkg__}; tag=${tag%%__*}
             arch=${name##*__}
@@ -251,58 +228,61 @@ jobs:
               echo "::error::expected exactly one kmod-tcp-bbr3 in $out, got $kmod_files"
               exit 1
             fi
-            kmod_count=$((kmod_count + 1))
+            feed_count=$((feed_count + 1))
 
-            if [ "$tag" = "openwrt-24.10" ]; then
-              # Build and sign the opkg package index for 24.10 releases.
-              ( cd "$out"
-                MKHASH="$tools/mkhash" "$tools/ipkg-make-index.sh" . > Packages 2>/dev/null
-                gzip -9nc Packages > Packages.gz
-                "$tools/usign" -S -m Packages -s "$RUNNER_TEMP/opkg.sec" -x Packages.sig
-                echo "signed $(ls *.ipk | wc -l) ipk -> $(stat -c%s Packages.gz) B index"
-              )
-            else
-              # Sign apk packages, generate packages.adb, and emit index.json metadata for 25.12 releases.
-              ( cd "$out"
-                for f in *.apk; do
-                  "$tools/apk" adbsign --allow-untrusted --sign-key "$RUNNER_TEMP/apk.pem" "$f"
-                done
-                "$tools/apk" mkndx --allow-untrusted --sign-key "$RUNNER_TEMP/apk.pem" \
-                  -d "OpenWrt Package $tag $arch" -o packages.adb *.apk
-                {
-                  printf '{\n  "version": 2,\n  "architecture": "%s",\n  "packages": {\n' "$arch"
-                  "$tools/apk" adbdump packages.adb | awk '
-                    /^  - name: / { name = $3; next }
-                    name != "" && /^    version: / {
-                      printf "%s    \"%s\": \"%s\"", (n++ ? ",\n" : ""), name, $2
-                      name = ""
-                    }
-                    END { printf "\n" }
-                  '
-                  printf '  }\n}\n'
-                } > index.json
-                echo "signed $(ls *.apk | wc -l) apk -> $(stat -c%s packages.adb) B index"
-              )
-            fi
+            case "$tag" in
+              openwrt-24.10)
+                ( cd "$out"
+                  MKHASH="$tools/mkhash" "$tools/ipkg-make-index.sh" . > Packages 2>/dev/null
+                  gzip -9nc Packages > Packages.gz
+                  "$tools/usign" -S -m Packages -s "$RUNNER_TEMP/opkg.sec" -x Packages.sig
+                  echo "signed $(find . -maxdepth 1 -name '*.ipk' | wc -l) ipk -> $(stat -c%s Packages.gz) B index"
+                )
+                ;;
+              openwrt-25.12)
+                ( cd "$out"
+                  for f in *.apk; do
+                    "$tools/apk" adbsign --allow-untrusted --sign-key "$RUNNER_TEMP/apk.pem" "$f"
+                  done
+                  "$tools/apk" mkndx --allow-untrusted --sign-key "$RUNNER_TEMP/apk.pem" \
+                    -d "OpenWrt Package $tag $arch" -o packages.adb *.apk
+                  {
+                    printf '{\n  "version": 2,\n  "architecture": "%s",\n  "packages": {\n' "$arch"
+                    "$tools/apk" adbdump packages.adb | awk '
+                      /^  - name: / { name = $3; next }
+                      name != "" && /^    version: / {
+                        printf "%s    \"%s\": \"%s\"", (n++ ? ",\n" : ""), name, $2
+                        name = ""
+                      }
+                      END { printf "\n" }
+                    '
+                    printf '  }\n}\n'
+                  } > index.json
+                  echo "signed $(find . -maxdepth 1 -name '*.apk' | wc -l) apk -> $(stat -c%s packages.adb) B index"
+                )
+                ;;
+              *)
+                echo "::error::unknown feed tag: $tag"
+                exit 1
+                ;;
+            esac
             echo "::endgroup::"
           done
 
-          if [ "$kmod_count" -ne 6 ]; then
-            echo "::error::expected kmod-tcp-bbr3 in 6 feeds (2 series x 3 arch), got $kmod_count"
+          if [ "$feed_count" -ne 6 ]; then
+            echo "::error::expected 6 feeds (2 series x 3 arch), got $feed_count"
             exit 1
           fi
           find "$site" -type f \( -name 'kmod-tcp-bbr3_*.ipk' -o -name 'kmod-tcp-bbr3-*.apk' \) | sort
 
-          # Copy repository keys and static site metadata, then generate the directory index.
           cp "$GITHUB_WORKSPACE/.github/keys/key-build.pub" "$site/"
           cp "$GITHUB_WORKSPACE/.github/keys/key-build.pem" "$site/"
           cp "$GITHUB_WORKSPACE/.github/pages/favicon.ico" "$site/"
           printf 'package.tatalvpai.vip\n' > "$site/CNAME"
           : > "$site/.nojekyll"
-
           python3 "$GITHUB_WORKSPACE/.github/pages/make_index.py" "$site"
 
-          # Initialize a single commit and force-push to keep the opkg branch compact.
+          # Single force-pushed commit keeps the opkg branch compact.
           cd "$site"
           git init -q -b opkg
           git config user.name "github-actions[bot]"

@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 # Exact-release SDK only: kmod-tcp-bbr3 locks to that kernel hash.
-set -e
+set -euo pipefail
 
-chown -R 1000:1000 /builder /artifacts 2>/dev/null || true
+# Only the bind mounts are runner-owned; /builder belongs to buildbot.
+chown -R 1000:1000 /artifacts /builder/dl
 
 cat > /tmp/inner.sh <<'INNER_EOF'
-set -e
+set -euo pipefail
 
 export CI=""
 export GITHUB_ACTIONS=""
@@ -23,12 +24,7 @@ retry_on_http_error = 429,500,502,503,504
 continue = on
 WGETRC_EOF
 
-mkdir -p /artifacts/logs
-if [ -f setup.sh ]; then
-    set -o pipefail
-    bash setup.sh 2>&1 | tee /artifacts/logs/00-sdk-setup.log
-fi
-
+mkdir -p /artifacts/logs /artifacts/pkg
 [ -f feeds.conf.default ] || { echo "feeds.conf.default missing"; exit 1; }
 cp feeds.conf.default feeds.conf
 sed -i -e 's,https://git.openwrt.org/feed/,https://github.com/openwrt/,' -e 's,https://git.openwrt.org/openwrt/,https://github.com/openwrt/,' -e 's,https://git.openwrt.org/project/,https://github.com/openwrt/,' feeds.conf
@@ -45,37 +41,38 @@ sed -i '/-linkmode external \\/d' feeds/packages/lang/golang/golang-package.mk
 rm -rf feeds/packages/lang/rust
 git clone --depth 1 https://github.com/sbwml/packages_lang_rust feeds/packages/lang/rust
 
+# Force local feed first; the plain install below cannot replace its links.
 ./scripts/feeds install -f -a -p packages_ci
 ./scripts/feeds install -a
 
 pkgs=$(./scripts/feeds list -r packages_ci | grep -v '^TARGET:' | awk 'NF {print $1}' | sort -u)
 [ -n "$pkgs" ] || { echo "::error::no packages found in packages_ci feed"; exit 1; }
-echo "packages in packages_ci feed: $(echo "$pkgs" | wc -l)"
-for p in $pkgs; do
-    echo "CONFIG_PACKAGE_$p=m" >> .config
-done
-echo "CONFIG_LUCI_LANG_zh_Hans=y" >> .config
-
-# Keep SDK kernel headers and toolchains intact for KernelPackages.
-echo "# CONFIG_AUTOREMOVE is not set" >> .config
-
-# LuCI host tools that lack source in the SDK.
-for opt in LUCI_CSSTIDY LUCI_UTMIN LUCI_SRCDIET; do
-    echo "# CONFIG_$opt is not set" >> .config
-done
+echo "packages in packages_ci feed: $(printf '%s\n' "$pkgs" | wc -l)"
+{
+    for p in $pkgs; do
+        echo "CONFIG_PACKAGE_$p=m"
+    done
+    echo "CONFIG_LUCI_LANG_zh_Hans=y"
+    # Keep SDK kernel headers and toolchains intact for KernelPackages.
+    echo "# CONFIG_AUTOREMOVE is not set"
+    # LuCI host tools that lack source in the SDK.
+    for opt in LUCI_CSSTIDY LUCI_UTMIN LUCI_SRCDIET; do
+        echo "# CONFIG_$opt is not set"
+    done
+} >> .config
 
 make defconfig
 
-targets=""
+targets=()
 for d in package/feeds/packages_ci/*; do
     [ -e "$d" ] || continue
-    targets="$targets package/feeds/packages_ci/$(basename "$d")/compile"
+    targets+=("package/feeds/packages_ci/$(basename "$d")/compile")
 done
-echo "build targets: $(echo $targets | wc -w) package dir(s)"
+[ "${#targets[@]}" -gt 0 ] || { echo "::error::no build targets in packages_ci feed"; exit 1; }
+echo "build targets: ${#targets[@]} package dir(s)"
 
 # Keep building past failures; the workflow asserts required output.
-# shellcheck disable=SC2086
-IGNORE_ERRORS=1 make -k -j"$(( $(nproc) + 1 ))" $targets 2>&1 | tee /tmp/build.log || true
+IGNORE_ERRORS=1 make -k -j"$(( $(nproc) + 1 ))" "${targets[@]}" 2>&1 | tee /tmp/build.log || true
 
 grep -oE 'ERROR: package/[^ ]+ .*failed to build' /tmp/build.log 2>/dev/null \
     | awk '{print $2}' | sort -u > /tmp/failed.txt || true
@@ -89,18 +86,15 @@ if [ -s /tmp/failed.txt ]; then
         make "$tgt/compile" V=s 2>&1 | tee "$out" || true
     done < /tmp/failed.txt
 fi
-
 cp /tmp/build.log /artifacts/logs/00-build.log
 
-mkdir -p /artifacts/pkg
-find bin/packages -path '*/packages_ci/*' \( -name '*.ipk' -o -name '*.apk' \) \
-    -exec cp {} /artifacts/pkg/ \; 2>/dev/null || true
+find bin/packages -path '*/packages_ci/*' -type f \( -name '*.ipk' -o -name '*.apk' \) \
+    -exec cp {} /artifacts/pkg/ \;
 # nonshared/KernelPackages land in bin/targets, not the feed dir.
-find bin/targets -type f \( -name 'autocore-*.ipk' -o -name 'autocore-*.apk' \) \
-    -exec cp {} /artifacts/pkg/ \; 2>/dev/null || true
-find bin -type f \( -name 'kmod-tcp-bbr3-*.apk' -o -name 'kmod-tcp-bbr3_*.ipk' \) \
-    -exec cp {} /artifacts/pkg/ \; 2>/dev/null || true
+find bin/targets -type f \( -name 'autocore-*.ipk' -o -name 'autocore-*.apk' \
+    -o -name 'kmod-tcp-bbr3-*.apk' -o -name 'kmod-tcp-bbr3_*.ipk' \) \
+    -exec cp {} /artifacts/pkg/ \;
 INNER_EOF
 
 chmod 755 /tmp/inner.sh
-su -s /bin/bash buildbot -c "UPSTREAM_URL='${UPSTREAM_URL:-https://downloads.openwrt.org}' bash /tmp/inner.sh"
+su -s /bin/bash buildbot -c "bash /tmp/inner.sh"
