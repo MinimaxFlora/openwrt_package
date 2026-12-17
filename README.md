@@ -61,7 +61,7 @@ package-manager generation it targets, then signed on the runner and published o
 | `luci-app-eqos` | Easy QoS (per-IP speed limit) |
 | `luci-app-netspeedtest` | Network speed test (iperf3 + Ookla speedtest-cli) |
 | `speedtest-cli` | Ookla Speedtest CLI |
-| `kmod-tcp-bbr3` | BBRv3 TCP congestion control (in `kmod/` subfolder, kernel-version locked) |
+| `kmod-tcp-bbr3` | BBRv3 TCP congestion control (kernel-version locked) |
 | `luci-app-bandix-plus` | Bandix Plus traffic monitoring |
 | `luci-app-airconnect` | AirConnect |
 | `luci-app-mentohust` | MentoHUST |

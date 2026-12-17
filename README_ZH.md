@@ -59,7 +59,7 @@
 | `luci-app-eqos` | Easy QoS（按 IP 限速） |
 | `luci-app-netspeedtest` | 网络测速（iperf3 + Ookla speedtest-cli） |
 | `speedtest-cli` | Ookla Speedtest 命令行 |
-| `kmod-tcp-bbr3` | BBRv3 TCP 拥塞控制（在 `kmod/` 子目录，锁定内核版本） |
+| `kmod-tcp-bbr3` | BBRv3 TCP 拥塞控制（锁定内核版本） |
 | `luci-app-bandix-plus` | Bandix Plus 流量监控 |
 | `luci-app-airconnect` | AirConnect |
 | `luci-app-mentohust` | MentoHUST |

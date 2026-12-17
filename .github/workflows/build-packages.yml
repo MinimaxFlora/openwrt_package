@@ -246,14 +246,24 @@ jobs:
           chmod 600 "$RUNNER_TEMP/opkg.sec" "$RUNNER_TEMP/apk.pem"
 
           # Assemble per-release/architecture directories and sign format-specific indexes.
+          kmod_count=0
           for d in artifacts/pkg__*; do
             name=${d##*/}
             tag=${name#pkg__}; tag=${tag%%__*}
             arch=${name##*__}
             out="$site/$tag/$arch"
+            kmod_dir="artifacts/kmod__${tag}__${arch}"
             echo "::group::$tag/$arch"
-            mkdir -p "$out/kmod"
+            mkdir -p "$out"
             cp -a "$d"/. "$out"/
+            # Merge before indexing so package managers can install it from the feed.
+            kmod_files=$(find "$kmod_dir" -maxdepth 1 -type f \( -name 'kmod-tcp-bbr3_*.ipk' -o -name 'kmod-tcp-bbr3-*.apk' \) | wc -l)
+            if [ "$kmod_files" -ne 1 ]; then
+              echo "::error::expected exactly one kmod-tcp-bbr3 in $kmod_dir, got $kmod_files"
+              exit 1
+            fi
+            cp -av "$kmod_dir"/. "$out"/
+            kmod_count=$((kmod_count + 1))
 
             if [ "$tag" = "openwrt-24.10" ]; then
               # Build and sign the opkg package index for 24.10 releases.
@@ -289,22 +299,11 @@ jobs:
             echo "::endgroup::"
           done
 
-          # Merge kmod after indexing: plain files only, never signed or indexed.
-          kmod_count=0
-          for d in artifacts/kmod__*; do
-            name=${d##*/}
-            tag=${name#kmod__}; tag=${tag%%__*}
-            arch=${name##*__}
-            out="$site/$tag/$arch/kmod"
-            mkdir -p "$out"
-            cp -av "$d"/. "$out"/
-            kmod_count=$((kmod_count + 1))
-          done
           if [ "$kmod_count" -ne 6 ]; then
             echo "::error::expected 6 kmod artifacts (2 series x 3 arch), got $kmod_count"
             exit 1
           fi
-          find "$site" -path '*/kmod/*' -type f | sort
+          find "$site" -type f \( -name 'kmod-tcp-bbr3_*.ipk' -o -name 'kmod-tcp-bbr3-*.apk' \) | sort
 
           # Copy repository keys and static site metadata, then generate the directory index.
           cp "$GITHUB_WORKSPACE/.github/keys/key-build.pub" "$site/"
