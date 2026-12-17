@@ -54,6 +54,7 @@
 | `luci-app-adguardhome` | AdGuard Home |
 | `luci-app-mosdns` | MosDNS |
 | `luci-app-openlist2` | OpenList |
+| `luci-app-ota` | OTA 固件在线升级 |
 | `luci-app-quickfile` | QuickFile 文件管理器 |
 | `luci-app-diskman` | 磁盘管理 |
 | `luci-app-eqos` | Easy QoS（按 IP 限速） |

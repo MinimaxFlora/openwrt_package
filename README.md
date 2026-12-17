@@ -56,6 +56,7 @@ package-manager generation it targets, then signed on the runner and published o
 | `luci-app-adguardhome` | AdGuard Home |
 | `luci-app-mosdns` | MosDNS |
 | `luci-app-openlist2` | OpenList |
+| `luci-app-ota` | OTA firmware update |
 | `luci-app-quickfile` | QuickFile file manager |
 | `luci-app-diskman` | Disk Manager |
 | `luci-app-eqos` | Easy QoS (per-IP speed limit) |
