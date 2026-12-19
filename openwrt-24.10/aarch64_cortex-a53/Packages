@@ -1,0 +1,3241 @@
+Package: airconnect
+Version: 1.12.5-r1
+Depends: libc, libpthread, libopenssl3, libupnp, libflac, shine, jansson4
+Source: /feed/airconnect
+SourceName: airconnect
+License: MIT
+Section: multimedia
+SourceDateEpoch: 1784877710
+URL: https://github.com/philippe44/AirConnect
+Maintainer: sbwml <admin@cooluc.com>
+Architecture: aarch64_cortex-a53
+Installed-Size: 419840
+Filename: airconnect_1.12.5-r1_aarch64_cortex-a53.ipk
+Size: 158650
+SHA256sum: 9a2c922f079451626894f04bdd22faed087abf6f84434d5f9f69d6c6e562bd94
+Description:  AirConnect enables AirPlay streaming to UPnP/Sonos and Chromecast devices.
+
+Package: autocore-arm
+Version: 1.0.1-r1
+Depends: libc, bcm27xx-userland, luci-base
+Source: /feed/autocore
+SourceName: autocore
+Section: opt
+SourceDateEpoch: 1784877710
+Maintainer: CN_SZTL
+Architecture: aarch64_cortex-a53
+Installed-Size: 71680
+Filename: autocore-arm_1.0.1-r1_aarch64_cortex-a53.ipk
+Size: 15550
+SHA256sum: f2d26e10db3f2c1d5cb0044fc1d0f5968a854e25472ab62943fa4dc59495f853
+Description:  ARM auto core script.
+
+Package: bandix-plus
+Version: 0.1.3-r1
+Depends: libc, zoneinfo-all, conntrack, iw
+Source: /feed/bandix-plus
+SourceName: bandix-plus
+License: Apache-2.0
+Section: net
+SourceDateEpoch: 1784877710
+Maintainer: timsaya
+Architecture: aarch64_cortex-a53
+Installed-Size: 5120000
+Filename: bandix-plus_0.1.3-r1_aarch64_cortex-a53.ipk
+Size: 2075683
+SHA256sum: f51c7357683d5c1af290031d697a5ecfddfc22bd27743ce2d4f877acd096f18f
+Description:  Bandix Plus core service for network traffic monitoring
+
+Package: bash-completion
+Version: 2.19.0-r1
+Depends: libc, bash
+Source: /feed/bash-completion
+SourceName: bash-completion
+License: GPL-2.0
+LicenseFiles: COPYING
+Section: utils
+SourceDateEpoch: 1784877710
+URL: https://github.com/scop/bash-completion
+Maintainer: sbwml <admin@cooluc.com>
+Architecture: aarch64_cortex-a53
+Installed-Size: 1781760
+Filename: bash-completion_2.19.0-r1_aarch64_cortex-a53.ipk
+Size: 254776
+SHA256sum: e1b9ae10250d283b5d53d15a268ed6d8bd905b2acc2ef3b7734ff10e634e5566
+Description:  bash-completion is a collection of command line command completions for the Bash shell, 
+ collection of helper functions to assist in creating new completions, 
+ and set of facilities for loading completions automatically on demand, as well as installing them.
+
+Package: geo2txt
+Version: 1.0.1-r1
+Depends: libc
+Source: /feed/geo2txt
+SourceName: geo2txt
+License: GPL-3.0
+Section: utils
+SourceDateEpoch: 1784877710
+URL: https://github.com/sbwml/geo2txt
+Maintainer: sbwml <admin@cooluc.com>
+Architecture: aarch64_cortex-a53
+Installed-Size: 71680
+Filename: geo2txt_1.0.1-r1_aarch64_cortex-a53.ipk
+Size: 8685
+SHA256sum: 8747c24df2259941fcb55e2695f603875ac92d31481d6e6fea94cc08ba7dc1c7
+Description:  V2ray geosite & geoip unpacking CLI tool
+
+Package: kmod-tcp-bbr3
+Version: 6.6.144.1.0.0-r4
+Depends: kernel (=6.6.144~6d92f02c711cfa5140db71cafd39cbc8-r1)
+Source: /feed/tcp-bbr3
+SourceName: tcp-bbr3
+License: Dual BSD/GPL
+Section: kernel
+SourceDateEpoch: 1784877710
+Architecture: aarch64_cortex-a53
+Installed-Size: 40960
+Filename: kmod-tcp-bbr3_6.6.144.1.0.0-r4_aarch64_cortex-a53.ipk
+Size: 13925
+SHA256sum: 6d1895308405fa35e5b7cb97a1f3bd76237c2ae1d4eea0fb41b70512f618e751
+Description:  TCP BBRv3 congestion control algorithm with adaptive LFN loss tolerance.
+
+Package: luci-app-adguardhome
+Version: 1.1.3-r1
+Depends: libc, ca-bundle, curl
+Source: /feed/luci-app-adguardhome
+SourceName: luci-app-adguardhome
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+URL: https://github.com/openwrt/luci
+Maintainer: OpenWrt LuCI community
+Architecture: all
+Installed-Size: 337920
+Filename: luci-app-adguardhome_1.1.3-r1_all.ipk
+Size: 101594
+SHA256sum: 582e42a293603b5d5be591e741f8b647a8db1179ce21d82ef56f37e9b2084139
+Description:  LuCI support for AdGuardHome
+
+Package: luci-app-airconnect
+Version: 1.0.3-r1
+Depends: libc, airconnect
+Source: /feed/luci-app-airconnect
+SourceName: luci-app-airconnect
+Section: luci
+SourceDateEpoch: 1784877710
+URL: https://github.com/openwrt/luci
+Maintainer: OpenWrt LuCI community
+Architecture: all
+Installed-Size: 20480
+Filename: luci-app-airconnect_1.0.3-r1_all.ipk
+Size: 2714
+SHA256sum: 4ee1d5443daedb99c8b56c3c393873fd8eaa3148e2dfff9f1901abd246846328
+Description:  LuCI support for AirConnect
+
+Package: luci-app-ap-modem
+Version: 1.0.5-r20241208
+Depends: libc
+Source: /feed/luci-app-ap-modem
+SourceName: luci-app-ap-modem
+Section: luci
+SourceDateEpoch: 1784877710
+URL: https://github.com/openwrt/luci
+Maintainer: OpenWrt LuCI community
+Architecture: all
+Installed-Size: 30720
+Filename: luci-app-ap-modem_1.0.5-r20241208_all.ipk
+Size: 3900
+SHA256sum: 6888f628882b968fd4913ebcb395bcffb62efea575de0b8d28f5f322c8d3a533
+Description:  Easy Access AP / Modem
+
+Package: luci-app-argon-config
+Version: 3.2.2-r20261214
+Depends: libc, luci-theme-argon
+Source: /feed/luci-app-argon-config
+SourceName: luci-app-argon-config
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+URL: https://github.com/openwrt/luci
+Maintainer: OpenWrt LuCI community
+Architecture: all
+Installed-Size: 10240
+Filename: luci-app-argon-config_3.2.2-r20261214_all.ipk
+Size: 1104
+SHA256sum: 14a0c169488e949c7cd8d3bbbf1aed996829b575b99b6ecb0178ada1fdced862
+Description:  Argon configuration compatibility package
+
+Package: luci-app-aurora-config
+Version: 1.2.5-r20260920
+Depends: libc, luci-base
+Source: /feed/luci-app-aurora-config
+SourceName: luci-app-aurora-config
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+URL: https://github.com/openwrt/luci
+Maintainer: OpenWrt LuCI community
+Architecture: all
+Installed-Size: 471040
+Filename: luci-app-aurora-config_1.2.5-r20260920_all.ipk
+Size: 138242
+SHA256sum: b27eec56d238e4d51ecaef83e6cc71ab61aec31b973ae14971bf076e805d58fa
+Description:  LuCI configuration UI for the Aurora theme
+
+Package: luci-app-bandix-plus
+Version: 0.1.3-r2
+Depends: libc, luci-base, luci-lib-jsonc, curl, bandix-plus
+Source: /feed/luci-app-bandix-plus
+SourceName: luci-app-bandix-plus
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+URL: https://github.com/openwrt/luci
+Maintainer: OpenWrt LuCI community
+Architecture: all
+Installed-Size: 256000
+Filename: luci-app-bandix-plus_0.1.3-r2_all.ipk
+Size: 49858
+SHA256sum: 9b7e630abd2aee5ae0eea1915d054286bcec68bb2de75e0611f55644f69e55b1
+Description:  LuCI Bandix Plus app for network traffic monitoring
+
+Package: luci-app-diskman
+Version: 1.0.0-r4
+Depends: libc, luci-base, ucode, block-mount, parted, smartmontools, wipefs, btrfs-progs, dosfstools, e2fsprogs, exfat-fsck, exfat-mkfs, f2fs-tools, swap-utils, xfs-mkfs, kmod-fs-exfat, kmod-fs-f2fs, kmod-fs-vfat, kmod-fs-xfs
+Source: /feed/luci-app-diskman
+SourceName: luci-app-diskman
+License: GPL-3.0-or-later
+Section: luci
+SourceDateEpoch: 1784877710
+URL: https://github.com/openwrt/luci
+Maintainer: OpenWrt LuCI community
+Architecture: all
+Installed-Size: 81920
+Filename: luci-app-diskman_1.0.0-r4_all.ipk
+Size: 14663
+SHA256sum: 26141872cf023371744ca40b2f0d126f7b709a09ffcf3270d8349167531c46e2
+Description:  Provides Web UI for Disk Manager
+
+Package: luci-app-eqos
+Version: 0.261219.21678
+Depends: libc, tc, kmod-sched-core, kmod-ifb
+Source: /feed/luci-app-eqos
+SourceName: luci-app-eqos
+Section: luci
+SourceDateEpoch: 1784877710
+URL: https://github.com/openwrt/luci
+Maintainer: OpenWrt LuCI community
+Architecture: all
+Installed-Size: 30720
+Filename: luci-app-eqos_0.261219.21678_all.ipk
+Size: 3473
+SHA256sum: 98ac9546f4efd9bc58ab9f8c64c452c42bbe84ca9c9f744cb0cc4947631f76ee
+Description:  LuCI support for Easy QoS
+
+Package: luci-app-mentohust
+Version: 1.0.2-r1
+Depends: libc, mentohust
+Source: /feed/luci-app-mentohust
+SourceName: luci-app-mentohust
+Section: luci
+SourceDateEpoch: 1784877710
+URL: https://github.com/openwrt/luci
+Maintainer: OpenWrt LuCI community
+Architecture: all
+Installed-Size: 20480
+Filename: luci-app-mentohust_1.0.2-r1_all.ipk
+Size: 3067
+SHA256sum: 1d37eab34a94718619bcaa6d179406cf1cac52d78773c7b1cf2b0e548036bb51
+Description:  LuCI support for MentoHUST
+
+Package: luci-app-mosdns
+Version: 1.7.15-r1
+Depends: libc, mosdns, uclient-fetch, v2ray-geoip, v2ray-geosite, geo2txt, ucode
+Source: /feed/luci-app-mosdns
+SourceName: luci-app-mosdns
+Section: luci
+SourceDateEpoch: 1784877710
+URL: https://github.com/openwrt/luci
+Maintainer: OpenWrt LuCI community
+Architecture: all
+Installed-Size: 440320
+Filename: luci-app-mosdns_1.7.15-r1_all.ipk
+Size: 117328
+SHA256sum: 267e24ca4a61252f774db839a3a19532c43bfd1c285cdd8abb9f2100cc029553
+Description:  LuCI Support for mosdns
+
+Package: luci-app-netspeedtest
+Version: 1.1-r1
+Depends: libc, iperf3, speedtest-cli, curl, jsonfilter, taskset
+Source: /feed/luci-app-netspeedtest
+SourceName: luci-app-netspeedtest
+Section: luci
+SourceDateEpoch: 1784877710
+URL: https://github.com/openwrt/luci
+Maintainer: OpenWrt LuCI community
+Architecture: all
+Installed-Size: 30720
+Filename: luci-app-netspeedtest_1.1-r1_all.ipk
+Size: 5080
+SHA256sum: 9ad9970aaa8739899d7acd4e673b47220d190eda51d3fafda6a9ccc6b3edcdd2
+Description:  LuCI Net Speedtest
+
+Package: luci-app-openlist2
+Version: 1.0.3-r1
+Depends: libc, openlist2
+Source: /feed/luci-app-openlist2
+SourceName: luci-app-openlist2
+Section: luci
+SourceDateEpoch: 1784877710
+URL: https://github.com/openwrt/luci
+Maintainer: OpenWrt LuCI community
+Architecture: all
+Installed-Size: 30720
+Filename: luci-app-openlist2_1.0.3-r1_all.ipk
+Size: 5844
+SHA256sum: bcb0aaf4d6cb6343c269c3201b003ae5cab9bad0ef6f092693b1d4522dee91eb
+Description:  LuCI support for openlist
+
+Package: luci-app-ota
+Version: 1.0.0-r4
+Depends: libc, luci-base, rpcd, rpcd-mod-ucode, ucode, ucode-mod-fs, ucode-mod-uci, curl
+Source: /feed/luci-app-ota
+SourceName: luci-app-ota
+License: MIT
+Section: luci
+SourceDateEpoch: 1784877710
+URL: https://github.com/openwrt/luci
+Maintainer: OpenWrt LuCI community
+Architecture: all
+Installed-Size: 92160
+Filename: luci-app-ota_1.0.0-r4_all.ipk
+Size: 22754
+SHA256sum: 1baa6d095cf835b6298aacb03b3f851366b5bc0634482b5526823aeb6585ef7e
+Description:  Check, download and flash firmware images published through a simple JSON index. Provides a "System -> OTA Firmware Update" page with update check, resumable download and sysupgrade, plus a small CLI (/usr/bin/ota).
+
+Package: luci-app-quickfile
+Version: 1.0.0-r1
+Depends: libc, luci-nginx, quickfile
+Source: /feed/luci-app-quickfile
+SourceName: luci-app-quickfile
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+URL: https://github.com/openwrt/luci
+Maintainer: OpenWrt LuCI community
+Architecture: all
+Installed-Size: 10240
+Filename: luci-app-quickfile_1.0.0-r1_all.ipk
+Size: 1670
+SHA256sum: 6aea79bee85262f27b102189df74f55df665596575d30063f8f332716dc098c9
+Description:  LuCI File Manager module
+
+Package: luci-app-ramfree
+Version: 1.0-r1
+Depends: libc
+Source: /feed/luci-app-ramfree
+SourceName: luci-app-ramfree
+Section: luci
+SourceDateEpoch: 1784877710
+URL: https://github.com/openwrt/luci
+Maintainer: OpenWrt LuCI community
+Architecture: all
+Installed-Size: 10240
+Filename: luci-app-ramfree_1.0-r1_all.ipk
+Size: 1590
+SHA256sum: 43618fc3345534372a1e33528d1853d91dae014fae491cbbe897e4632060bc8a
+Description:  LuCI support for ramfree
+
+Package: luci-app-rtp2httpd
+Version: 3.14.2-r1
+Depends: libc, rtp2httpd
+Source: /feed/luci-app-rtp2httpd
+SourceName: luci-app-rtp2httpd
+License: GPL-2.0-or-later
+Section: luci
+SourceDateEpoch: 1784877710
+URL: https://github.com/openwrt/luci
+Maintainer: OpenWrt LuCI community
+Architecture: all
+Installed-Size: 30720
+Filename: luci-app-rtp2httpd_3.14.2-r1_all.ipk
+Size: 6923
+SHA256sum: 9c44535e31cd95aa6d9ff5b86828f722a196d2f5e1fe312932dcd2ae3406b3f2
+Description:  LuCI Support for rtp2httpd
+
+Package: luci-app-socat
+Version: 1.1-r1
+Depends: libc, socat
+Source: /feed/luci-app-socat
+SourceName: luci-app-socat
+Section: luci
+SourceDateEpoch: 1784877710
+URL: https://github.com/openwrt/luci
+Maintainer: OpenWrt LuCI community
+Architecture: all
+Installed-Size: 20480
+Filename: luci-app-socat_1.1-r1_all.ipk
+Size: 3906
+SHA256sum: 41090556a836637d7f3f29ff74fb486aebf97fa813e0c20b4a13f6b7206ff20c
+Description:  LuCI support for Socat
+
+Package: luci-app-sqm
+Version: 0.261219.21678
+Depends: libc, luci-base, sqm-scripts
+Source: /feed/luci-app-sqm
+SourceName: luci-app-sqm
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+URL: https://github.com/openwrt/luci
+Maintainer: OpenWrt LuCI community
+Architecture: all
+Installed-Size: 20480
+Filename: luci-app-sqm_0.261219.21678_all.ipk
+Size: 4603
+SHA256sum: 4fb2a1de6b9692f82727c5a6ded59880d4617a4a0274ca93dba58799bb56761e
+Description:  Luci interface for the SQM scripts queue management package
+
+Package: luci-app-vantage-aps
+Version: 1.4.0-r1
+Depends: luci-app-vantage (>=1.4.0), libc, luci-app-vantage, rpcd-mod-ucode, ucode-mod-fs, ucode-mod-ubus, ucode-mod-uci, ucode-mod-uloop
+Source: /feed/luci-app-vantage-aps
+SourceName: luci-app-vantage-aps
+License: GPL-3.0-or-later
+Section: luci
+SourceDateEpoch: 1784877710
+URL: https://github.com/anothaDev/luci-theme-vantage
+Maintainer: anothaDev <10740588+anothaDev@users.noreply.github.com>
+Architecture: all
+Installed-Size: 143360
+Filename: luci-app-vantage-aps_1.4.0-r1_all.ipk
+Size: 40059
+SHA256sum: f6a28cc442e19a441c3f00989e22ce72506aeb45e8e23b1c334b48eff60c8fb1
+Description:  Shows the network's other access points on the Vantage dashboard: each one is paired once, then the router reads its SSIDs, stations and wired hosts over SSH, with a key that can only run the access point's read-only report. Needs Dropbear (server on the access points, dbclient on the router).
+
+Package: luci-app-vantage-tailscale
+Version: 1.4.0-r1
+Depends: luci-app-vantage (>=1.4.0), libc, luci-app-vantage, ucode, ucode-mod-socket, ucode-mod-ubus, ucode-mod-uloop
+Source: /feed/luci-app-vantage-tailscale
+SourceName: luci-app-vantage-tailscale
+License: GPL-3.0-or-later
+Section: luci
+SourceDateEpoch: 1784877710
+URL: https://github.com/anothaDev/luci-theme-vantage
+Maintainer: anothaDev <10740588+anothaDev@users.noreply.github.com>
+Architecture: all
+Installed-Size: 30720
+Filename: luci-app-vantage-tailscale_1.4.0-r1_all.ipk
+Size: 7632
+SHA256sum: 910bff404f349ae2fe891c6cffb4df10f4701b3ae7407f312b02b039d986326d
+Description:  Shows on the Vantage dashboard this router's Tailscale state, as tailscaled reports it: its addresses, subnet routes, exit node, DERP region, warnings and the devices online with their addresses, never the login link or keys. A service running as root, as OpenWrt's services do, asks tailscaled for its status and sends it nothing else. Changes nothing of Tailscale's. Does not install Tailscale.
+
+Package: luci-app-vantage-traffic
+Version: 1.4.0-r1
+Depends: luci-app-vantage (>=1.4.0), libc, luci-app-vantage, rpcd, ucode, ucode-mod-fs, ucode-mod-rtnl, ucode-mod-uci
+Source: /feed/luci-app-vantage-traffic
+SourceName: luci-app-vantage-traffic
+License: GPL-3.0-or-later
+Section: luci
+SourceDateEpoch: 1784877710
+URL: https://github.com/anothaDev/luci-theme-vantage
+Maintainer: anothaDev <10740588+anothaDev@users.noreply.github.com>
+Architecture: all
+Installed-Size: 30720
+Filename: luci-app-vantage-traffic_1.4.0-r1_all.ipk
+Size: 10991
+SHA256sum: 7c5d150e7ad7bd958ed51dcdd85279fc382b405b25cd18ea5cf98a3baaa9e1ce
+Description:  Shows on the Vantage dashboard the traffic of devices that share a port of the router, counted from the router's connection tracking: traffic through the router, not between devices of one network. Changes nothing on the router. Experimental.
+
+Package: luci-app-vantage-updater
+Version: 1.4.0-r1
+Depends: libc, luci-base, rpcd, ucode, ucode-mod-fs
+Source: /feed/luci-app-vantage-updater
+SourceName: luci-app-vantage-updater
+License: GPL-3.0-or-later
+Section: luci
+SourceDateEpoch: 1784877710
+URL: https://github.com/anothaDev/luci-theme-vantage
+Maintainer: anothaDev <10740588+anothaDev@users.noreply.github.com>
+Architecture: all
+Installed-Size: 71680
+Filename: luci-app-vantage-updater_1.4.0-r1_all.ipk
+Size: 15813
+SHA256sum: c33a73095a16c4e1480094dba3bffb0fbff8c71e5275ef8a30fd3ace9cb6010e
+Description:  Opt-in System -> Vantage Updates page for checking and upgrading installed Vantage packages from the configured signed repository (apk on OpenWrt 25.12, opkg on 24.10). Admin-only ACL.
+
+Package: luci-app-vantage
+Version: 1.4.0-r1
+Depends: libc, luci-base, rpcd, rpcd-mod-iwinfo, rpcd-mod-ucode, ucode-mod-uci, ucode-mod-ubus, ucode-mod-fs, ucode-mod-rtnl, ucode-mod-nl80211
+Source: /feed/luci-app-vantage
+SourceName: luci-app-vantage
+License: GPL-3.0-or-later
+Section: luci
+SourceDateEpoch: 1784877710
+URL: https://github.com/anothaDev/luci-theme-vantage
+Maintainer: anothaDev <10740588+anothaDev@users.noreply.github.com>
+Architecture: all
+Installed-Size: 716800
+Filename: luci-app-vantage_1.4.0-r1_all.ipk
+Size: 202060
+SHA256sum: ffea1d3ee165d2f913b3f599ca7559bf5033e97f97cfd6ec84faa4bac1d6d093
+Description:  Live network dashboard (landing page under admin/dashboard): device, uplink, radios, SSIDs and stations with health and experience scores. Read-only except for station names and stations set not to warn about their signal, which are kept in /etc/config/vantage.
+
+Package: luci-app-vlmcsd
+Version: 1.0.0-r1
+Depends: libc, vlmcsd
+Source: /feed/luci-app-vlmcsd
+SourceName: luci-app-vlmcsd
+Section: luci
+SourceDateEpoch: 1784877710
+URL: https://github.com/openwrt/luci
+Maintainer: OpenWrt LuCI community
+Architecture: all
+Installed-Size: 20480
+Filename: luci-app-vlmcsd_1.0.0-r1_all.ipk
+Size: 2800
+SHA256sum: a91754d61c7ac85c7ae17ffc50436707056f98f5d52b2a43649a6c76ecd5d1fc
+Description:  LuCI support for vlmcsd
+
+Package: luci-app-webdav
+Version: 1.0.0-r1
+Depends: libc, nginx-mod-dav-ext
+Source: /feed/luci-app-webdav
+SourceName: luci-app-webdav
+Section: luci
+SourceDateEpoch: 1784877710
+URL: https://github.com/openwrt/luci
+Maintainer: OpenWrt LuCI community
+Architecture: all
+Installed-Size: 30720
+Filename: luci-app-webdav_1.0.0-r1_all.ipk
+Size: 4260
+SHA256sum: 8c64d32a9248d33dc179f96fc30ad34a6b7aec5c86b0585430b2977ca46ef466
+Description:  LuCI support for WebDav
+
+Package: luci-app-zerotier
+Version: 1.0.0-r1
+Depends: libc, zerotier
+Source: /feed/luci-app-zerotier
+SourceName: luci-app-zerotier
+Section: luci
+SourceDateEpoch: 1784877710
+URL: https://github.com/openwrt/luci
+Maintainer: OpenWrt LuCI community
+Architecture: all
+Installed-Size: 20480
+Filename: luci-app-zerotier_1.0.0-r1_all.ipk
+Size: 4187
+SHA256sum: 1f7570ed4cb23938e4d7655280bbcc4f181dfd66cde2cea6d93088c00aa0bc60
+Description:  LuCI for Zerotier
+
+Package: luci-i18n-adguardhome-ar
+Version: 1.1.3-r1
+Depends: libc, luci-app-adguardhome
+Source: /feed/luci-app-adguardhome
+SourceName: luci-app-adguardhome
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: MinimaxFlora <https://github.com/MinimaxFlora/luci-app-adguardhome>
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-adguardhome-ar_1.1.3-r1_all.ipk
+Size: 3670
+SHA256sum: 0219c86a6c9d23fdedaae3b490c272f602eca12cfbcf48faf67d15d64c980b32
+Description:  Translation for luci-app-adguardhome - العربية (Arabic)
+
+Package: luci-i18n-adguardhome-de
+Version: 1.1.3-r1
+Depends: libc, luci-app-adguardhome
+Source: /feed/luci-app-adguardhome
+SourceName: luci-app-adguardhome
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: MinimaxFlora <https://github.com/MinimaxFlora/luci-app-adguardhome>
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-adguardhome-de_1.1.3-r1_all.ipk
+Size: 3514
+SHA256sum: 3c8f5a41e79f42475cdace3db2522befe664007b7007c9f4e312749389108da7
+Description:  Translation for luci-app-adguardhome - Deutsch (German)
+
+Package: luci-i18n-adguardhome-es
+Version: 1.1.3-r1
+Depends: libc, luci-app-adguardhome
+Source: /feed/luci-app-adguardhome
+SourceName: luci-app-adguardhome
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: MinimaxFlora <https://github.com/MinimaxFlora/luci-app-adguardhome>
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-adguardhome-es_1.1.3-r1_all.ipk
+Size: 3498
+SHA256sum: 7c14d253ed83807c99dca506f7a66fa8663922b47ce23d940d8b58b6be6589db
+Description:  Translation for luci-app-adguardhome - Español (Spanish)
+
+Package: luci-i18n-adguardhome-fr
+Version: 1.1.3-r1
+Depends: libc, luci-app-adguardhome
+Source: /feed/luci-app-adguardhome
+SourceName: luci-app-adguardhome
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: MinimaxFlora <https://github.com/MinimaxFlora/luci-app-adguardhome>
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-adguardhome-fr_1.1.3-r1_all.ipk
+Size: 3598
+SHA256sum: 4fd9cce719cbee720b2d8c6e667e16851582cf7749aa62e1550177361d9711c9
+Description:  Translation for luci-app-adguardhome - Français (French)
+
+Package: luci-i18n-adguardhome-it
+Version: 1.1.3-r1
+Depends: libc, luci-app-adguardhome
+Source: /feed/luci-app-adguardhome
+SourceName: luci-app-adguardhome
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: MinimaxFlora <https://github.com/MinimaxFlora/luci-app-adguardhome>
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-adguardhome-it_1.1.3-r1_all.ipk
+Size: 3497
+SHA256sum: 2a86febed8e6714740334751e7f23c8bd739677f5728780f6e9b25abfe629458
+Description:  Translation for luci-app-adguardhome - Italiano (Italian)
+
+Package: luci-i18n-adguardhome-ja
+Version: 1.1.3-r1
+Depends: libc, luci-app-adguardhome
+Source: /feed/luci-app-adguardhome
+SourceName: luci-app-adguardhome
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: MinimaxFlora <https://github.com/MinimaxFlora/luci-app-adguardhome>
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-adguardhome-ja_1.1.3-r1_all.ipk
+Size: 3704
+SHA256sum: 864061892f8e04d71b029a3c1afd7c2200ddbb0ae625f9c7a47300585e39d296
+Description:  Translation for luci-app-adguardhome - 日本語 (Japanese)
+
+Package: luci-i18n-adguardhome-ko
+Version: 1.1.3-r1
+Depends: libc, luci-app-adguardhome
+Source: /feed/luci-app-adguardhome
+SourceName: luci-app-adguardhome
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: MinimaxFlora <https://github.com/MinimaxFlora/luci-app-adguardhome>
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-adguardhome-ko_1.1.3-r1_all.ipk
+Size: 3570
+SHA256sum: 85c6313912ff88a4507244777d0ae3f2e8eedc128b8a282eac6881dac8ae70a6
+Description:  Translation for luci-app-adguardhome - 한국어 (Korean)
+
+Package: luci-i18n-adguardhome-nl
+Version: 1.1.3-r1
+Depends: libc, luci-app-adguardhome
+Source: /feed/luci-app-adguardhome
+SourceName: luci-app-adguardhome
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: MinimaxFlora <https://github.com/MinimaxFlora/luci-app-adguardhome>
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-adguardhome-nl_1.1.3-r1_all.ipk
+Size: 3434
+SHA256sum: 7e5f47add1fe7c694d276c4f9a96ba51614f79d9d41df638d1259488590230a7
+Description:  Translation for luci-app-adguardhome - Nederlands (Dutch)
+
+Package: luci-i18n-adguardhome-pl
+Version: 1.1.3-r1
+Depends: libc, luci-app-adguardhome
+Source: /feed/luci-app-adguardhome
+SourceName: luci-app-adguardhome
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: MinimaxFlora <https://github.com/MinimaxFlora/luci-app-adguardhome>
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-adguardhome-pl_1.1.3-r1_all.ipk
+Size: 3657
+SHA256sum: a5be400f4d01d277227554861b3bcab0c6a36dcf4026e46b4f173e7192adf894
+Description:  Translation for luci-app-adguardhome - Polski (Polish)
+
+Package: luci-i18n-adguardhome-pt-br
+Version: 1.1.3-r1
+Depends: libc, luci-app-adguardhome
+Source: /feed/luci-app-adguardhome
+SourceName: luci-app-adguardhome
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: MinimaxFlora <https://github.com/MinimaxFlora/luci-app-adguardhome>
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-adguardhome-pt-br_1.1.3-r1_all.ipk
+Size: 3534
+SHA256sum: baf628d91253252bb95ae78a3bbb7ded96f206e955c1c673cb450d9a0193c5e3
+Description:  Translation for luci-app-adguardhome - Português do Brasil (Brazilian Portuguese)
+
+Package: luci-i18n-adguardhome-ru
+Version: 1.1.3-r1
+Depends: libc, luci-app-adguardhome
+Source: /feed/luci-app-adguardhome
+SourceName: luci-app-adguardhome
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: MinimaxFlora <https://github.com/MinimaxFlora/luci-app-adguardhome>
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-adguardhome-ru_1.1.3-r1_all.ipk
+Size: 4032
+SHA256sum: 34bbeb5961bbcdcd85a0d0ec04b888bfdb112f384f08bf7a6f568cf9913fca52
+Description:  Translation for luci-app-adguardhome - Русский (Russian)
+
+Package: luci-i18n-adguardhome-tr
+Version: 1.1.3-r1
+Depends: libc, luci-app-adguardhome
+Source: /feed/luci-app-adguardhome
+SourceName: luci-app-adguardhome
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: MinimaxFlora <https://github.com/MinimaxFlora/luci-app-adguardhome>
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-adguardhome-tr_1.1.3-r1_all.ipk
+Size: 3573
+SHA256sum: 021318f86bd586e6814998f7c3c6543cda04a86098fe1c25834230eeb9c26168
+Description:  Translation for luci-app-adguardhome - Türkçe (Turkish)
+
+Package: luci-i18n-adguardhome-uk
+Version: 1.1.3-r1
+Depends: libc, luci-app-adguardhome
+Source: /feed/luci-app-adguardhome
+SourceName: luci-app-adguardhome
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: MinimaxFlora <https://github.com/MinimaxFlora/luci-app-adguardhome>
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-adguardhome-uk_1.1.3-r1_all.ipk
+Size: 3889
+SHA256sum: 17df93486a810b4b76e8b3527e53529c36c3901190c6dff8f4ea000b0faa6796
+Description:  Translation for luci-app-adguardhome - Українська (Ukrainian)
+
+Package: luci-i18n-adguardhome-vi
+Version: 1.1.3-r1
+Depends: libc, luci-app-adguardhome
+Source: /feed/luci-app-adguardhome
+SourceName: luci-app-adguardhome
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: MinimaxFlora <https://github.com/MinimaxFlora/luci-app-adguardhome>
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-adguardhome-vi_1.1.3-r1_all.ipk
+Size: 3577
+SHA256sum: 24a3ed110cb584753af5125d9d258dede0a7e181b5a29963aed687870da177c9
+Description:  Translation for luci-app-adguardhome - Tiếng Việt (Vietnamese)
+
+Package: luci-i18n-adguardhome-zh-cn
+Version: 1.1.3-r1
+Depends: libc, luci-app-adguardhome
+Source: /feed/luci-app-adguardhome
+SourceName: luci-app-adguardhome
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: MinimaxFlora <https://github.com/MinimaxFlora/luci-app-adguardhome>
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-adguardhome-zh-cn_1.1.3-r1_all.ipk
+Size: 3408
+SHA256sum: c4630a175e3f1dc9273d5d7d265282de1a7689689738a06b3bb43f3e7f958e2b
+Description:  Translation for luci-app-adguardhome - 简体中文 (Simplified Chinese)
+
+Package: luci-i18n-adguardhome-zh-tw
+Version: 1.1.3-r1
+Depends: libc, luci-app-adguardhome
+Source: /feed/luci-app-adguardhome
+SourceName: luci-app-adguardhome
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: MinimaxFlora <https://github.com/MinimaxFlora/luci-app-adguardhome>
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-adguardhome-zh-tw_1.1.3-r1_all.ipk
+Size: 3574
+SHA256sum: de156b82047cd16a876929a7d06c817548a22beabf75e840da366336589e10c5
+Description:  Translation for luci-app-adguardhome - 正體中文 (Traditional Chinese)
+
+Package: luci-i18n-airconnect-zh-cn
+Version: 0.261219.21678
+Depends: libc, luci-app-airconnect
+Source: /feed/luci-app-airconnect
+SourceName: luci-app-airconnect
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: sbwml <admin@cooluc.com>
+Architecture: all
+Installed-Size: 10240
+Filename: luci-i18n-airconnect-zh-cn_0.261219.21678_all.ipk
+Size: 1611
+SHA256sum: 27c7c98bb368be730b91dff0da597226c1221499f896366d389212bc71651e69
+Description:  Translation for luci-app-airconnect - 简体中文 (Simplified Chinese)
+
+Package: luci-i18n-ap-modem-zh-cn
+Version: 0.261219.21678
+Depends: libc, luci-app-ap-modem
+Source: /feed/luci-app-ap-modem
+SourceName: luci-app-ap-modem
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: jjm2473 <jjm2473@gmail.com>
+Architecture: all
+Installed-Size: 10240
+Filename: luci-i18n-ap-modem-zh-cn_0.261219.21678_all.ipk
+Size: 1778
+SHA256sum: 2f78cd176f3a4945eca901b7e397eea46108d7438ea67985c075f51d64ec8467
+Description:  Translation for luci-app-ap-modem - 简体中文 (Simplified Chinese)
+
+Package: luci-i18n-argon-config-ar
+Version: v3.2.2
+Depends: libc, luci-theme-argon
+Source: /feed/luci-theme-argon
+SourceName: luci-theme-argon
+License: Apache-2.0 MIT
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-argon-config-ar_v3.2.2_all.ipk
+Size: 4849
+SHA256sum: d939f20109079b7b3eb5e5c941534914e7b88d3a56da82bf599ad6ee92e7134b
+Description:  Translation for luci-theme-argon - العربية (Arabic)
+
+Package: luci-i18n-argon-config-de
+Version: v3.2.2
+Depends: libc, luci-theme-argon
+Source: /feed/luci-theme-argon
+SourceName: luci-theme-argon
+License: Apache-2.0 MIT
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-argon-config-de_v3.2.2_all.ipk
+Size: 4765
+SHA256sum: 2be7b400678adfb53a2a19b86f269ab912f70877705a7ceceb8b7555e6dcfea1
+Description:  Translation for luci-theme-argon - Deutsch (German)
+
+Package: luci-i18n-argon-config-es
+Version: v3.2.2
+Depends: libc, luci-theme-argon
+Source: /feed/luci-theme-argon
+SourceName: luci-theme-argon
+License: Apache-2.0 MIT
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-argon-config-es_v3.2.2_all.ipk
+Size: 4661
+SHA256sum: 1363d0de84c5744c0e60c04e4778cfe213b3ef472b639431654160d33e8841e1
+Description:  Translation for luci-theme-argon - Español (Spanish)
+
+Package: luci-i18n-argon-config-fr
+Version: v3.2.2
+Depends: libc, luci-theme-argon
+Source: /feed/luci-theme-argon
+SourceName: luci-theme-argon
+License: Apache-2.0 MIT
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-argon-config-fr_v3.2.2_all.ipk
+Size: 4703
+SHA256sum: da0854bd65dbf558e31b98ec98fc21d6fd3e82fd84dcd821b8b7248d8ea9d37c
+Description:  Translation for luci-theme-argon - Français (French)
+
+Package: luci-i18n-argon-config-it
+Version: v3.2.2
+Depends: libc, luci-theme-argon
+Source: /feed/luci-theme-argon
+SourceName: luci-theme-argon
+License: Apache-2.0 MIT
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-argon-config-it_v3.2.2_all.ipk
+Size: 4578
+SHA256sum: 05d2be52e1eb2b43484b38531f703b531e076ac758946bf278e6ca93c66c982a
+Description:  Translation for luci-theme-argon - Italiano (Italian)
+
+Package: luci-i18n-argon-config-ja
+Version: v3.2.2
+Depends: libc, luci-theme-argon
+Source: /feed/luci-theme-argon
+SourceName: luci-theme-argon
+License: Apache-2.0 MIT
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-argon-config-ja_v3.2.2_all.ipk
+Size: 4777
+SHA256sum: a1980962c321013c880ba700a30d29bca43ac75ec43dc24bb8000e9364150991
+Description:  Translation for luci-theme-argon - 日本語 (Japanese)
+
+Package: luci-i18n-argon-config-ko
+Version: v3.2.2
+Depends: libc, luci-theme-argon
+Source: /feed/luci-theme-argon
+SourceName: luci-theme-argon
+License: Apache-2.0 MIT
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-argon-config-ko_v3.2.2_all.ipk
+Size: 4660
+SHA256sum: d823ea0a9248138af952f71691a4bf0f4334a5581d824018b552a9d42e3a6067
+Description:  Translation for luci-theme-argon - 한국어 (Korean)
+
+Package: luci-i18n-argon-config-nl
+Version: v3.2.2
+Depends: libc, luci-theme-argon
+Source: /feed/luci-theme-argon
+SourceName: luci-theme-argon
+License: Apache-2.0 MIT
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-argon-config-nl_v3.2.2_all.ipk
+Size: 4617
+SHA256sum: 95f93c6dab9b87c10501347e36b0fafa4b07e51eeea63404a60823f36c80bdf1
+Description:  Translation for luci-theme-argon - Nederlands (Dutch)
+
+Package: luci-i18n-argon-config-pl
+Version: v3.2.2
+Depends: libc, luci-theme-argon
+Source: /feed/luci-theme-argon
+SourceName: luci-theme-argon
+License: Apache-2.0 MIT
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-argon-config-pl_v3.2.2_all.ipk
+Size: 4825
+SHA256sum: 33800d250430031a4b3e838248310e238ba4cac14a8593dd4cc7f7db65b831f1
+Description:  Translation for luci-theme-argon - Polski (Polish)
+
+Package: luci-i18n-argon-config-pt-br
+Version: v3.2.2
+Depends: libc, luci-theme-argon
+Source: /feed/luci-theme-argon
+SourceName: luci-theme-argon
+License: Apache-2.0 MIT
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-argon-config-pt-br_v3.2.2_all.ipk
+Size: 4672
+SHA256sum: c2a40764e73b69e0b0eab001e402f4b0cbae1222694aaef0b5399029f0dcb8ac
+Description:  Translation for luci-theme-argon - Português do Brasil (Brazilian Portuguese)
+
+Package: luci-i18n-argon-config-ru
+Version: v3.2.2
+Depends: libc, luci-theme-argon
+Source: /feed/luci-theme-argon
+SourceName: luci-theme-argon
+License: Apache-2.0 MIT
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-argon-config-ru_v3.2.2_all.ipk
+Size: 5142
+SHA256sum: 9c6fce91040d47996de5180a01a9ab5e5ee301dcff22b9969e4bf15ceaf57a3d
+Description:  Translation for luci-theme-argon - Русский (Russian)
+
+Package: luci-i18n-argon-config-tr
+Version: v3.2.2
+Depends: libc, luci-theme-argon
+Source: /feed/luci-theme-argon
+SourceName: luci-theme-argon
+License: Apache-2.0 MIT
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-argon-config-tr_v3.2.2_all.ipk
+Size: 4592
+SHA256sum: 7833599e286c7dd62783b456c069b9c3a32f259e56d6425571469be0aaa47380
+Description:  Translation for luci-theme-argon - Türkçe (Turkish)
+
+Package: luci-i18n-argon-config-uk
+Version: v3.2.2
+Depends: libc, luci-theme-argon
+Source: /feed/luci-theme-argon
+SourceName: luci-theme-argon
+License: Apache-2.0 MIT
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-argon-config-uk_v3.2.2_all.ipk
+Size: 5179
+SHA256sum: 5bb58735206a91db3864dba72b0ac7aff4f577770beaddd206eccc8dea6fab53
+Description:  Translation for luci-theme-argon - Українська (Ukrainian)
+
+Package: luci-i18n-argon-config-vi
+Version: v3.2.2
+Depends: libc, luci-theme-argon
+Source: /feed/luci-theme-argon
+SourceName: luci-theme-argon
+License: Apache-2.0 MIT
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-argon-config-vi_v3.2.2_all.ipk
+Size: 4605
+SHA256sum: 98cb67be9260c599aa2904da42f5c44202216daa18703cd409835c19754bfcdf
+Description:  Translation for luci-theme-argon - Tiếng Việt (Vietnamese)
+
+Package: luci-i18n-argon-config-zh-cn
+Version: v3.2.2
+Depends: libc, luci-theme-argon
+Source: /feed/luci-theme-argon
+SourceName: luci-theme-argon
+License: Apache-2.0 MIT
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-argon-config-zh-cn_v3.2.2_all.ipk
+Size: 4428
+SHA256sum: ec6e9cdf263ab636bb86186867aa7aff9cb937ec0a9ea663455e6d2b92f03a9a
+Description:  Translation for luci-theme-argon - 简体中文 (Simplified Chinese)
+
+Package: luci-i18n-argon-config-zh-tw
+Version: v3.2.2
+Depends: libc, luci-theme-argon
+Source: /feed/luci-theme-argon
+SourceName: luci-theme-argon
+License: Apache-2.0 MIT
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-argon-config-zh-tw_v3.2.2_all.ipk
+Size: 4476
+SHA256sum: b683e77ace36d0e426fe8d7bdfd186b531b639f9b478cdb0a71f0700ccb39e94
+Description:  Translation for luci-theme-argon - 正體中文 (Traditional Chinese)
+
+Package: luci-i18n-aurora-config-de
+Version: 0.261219.21678
+Depends: libc, luci-app-aurora-config
+Source: /feed/luci-app-aurora-config
+SourceName: luci-app-aurora-config
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 40960
+Filename: luci-i18n-aurora-config-de_0.261219.21678_all.ipk
+Size: 13461
+SHA256sum: 5396c51e16ed3b7f611426196dc8a0a3725f3725f2f82a2cb638b09961ec29a5
+Description:  Translation for luci-app-aurora-config - Deutsch (German)
+
+Package: luci-i18n-aurora-config-es
+Version: 0.261219.21678
+Depends: libc, luci-app-aurora-config
+Source: /feed/luci-app-aurora-config
+SourceName: luci-app-aurora-config
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 40960
+Filename: luci-i18n-aurora-config-es_0.261219.21678_all.ipk
+Size: 13516
+SHA256sum: 477177c28a6450929002c8c098599b1cb7050f243b23a41173a29fcfd9470585
+Description:  Translation for luci-app-aurora-config - Español (Spanish)
+
+Package: luci-i18n-aurora-config-fr
+Version: 0.261219.21678
+Depends: libc, luci-app-aurora-config
+Source: /feed/luci-app-aurora-config
+SourceName: luci-app-aurora-config
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 40960
+Filename: luci-i18n-aurora-config-fr_0.261219.21678_all.ipk
+Size: 13613
+SHA256sum: 07e9b86460308d330e9c0534f592fad9b1e526765bf5c8985b65432c3c602845
+Description:  Translation for luci-app-aurora-config - Français (French)
+
+Package: luci-i18n-aurora-config-it
+Version: 0.261219.21678
+Depends: libc, luci-app-aurora-config
+Source: /feed/luci-app-aurora-config
+SourceName: luci-app-aurora-config
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 40960
+Filename: luci-i18n-aurora-config-it_0.261219.21678_all.ipk
+Size: 13235
+SHA256sum: 8a6650a8c6069a75ff3adaa8d21c605a96ecba0efd35124abc05037fa85788de
+Description:  Translation for luci-app-aurora-config - Italiano (Italian)
+
+Package: luci-i18n-aurora-config-ja
+Version: 0.261219.21678
+Depends: libc, luci-app-aurora-config
+Source: /feed/luci-app-aurora-config
+SourceName: luci-app-aurora-config
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 51200
+Filename: luci-i18n-aurora-config-ja_0.261219.21678_all.ipk
+Size: 14068
+SHA256sum: dccd49148d279f10e2929ff4e74e89ad7e4031d437c4ec7c356aaf53e8baec8f
+Description:  Translation for luci-app-aurora-config - 日本語 (Japanese)
+
+Package: luci-i18n-aurora-config-ko
+Version: 0.261219.21678
+Depends: libc, luci-app-aurora-config
+Source: /feed/luci-app-aurora-config
+SourceName: luci-app-aurora-config
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 40960
+Filename: luci-i18n-aurora-config-ko_0.261219.21678_all.ipk
+Size: 13623
+SHA256sum: b8778f003a2e99330f91904cf69ad93ad166ade019f198556be079201276686d
+Description:  Translation for luci-app-aurora-config - 한국어 (Korean)
+
+Package: luci-i18n-aurora-config-nl
+Version: 0.261219.21678
+Depends: libc, luci-app-aurora-config
+Source: /feed/luci-app-aurora-config
+SourceName: luci-app-aurora-config
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 40960
+Filename: luci-i18n-aurora-config-nl_0.261219.21678_all.ipk
+Size: 13112
+SHA256sum: 7a6407f0e481f152268330155ebe3018180e0aa024ca556c2b1bae9f922ede82
+Description:  Translation for luci-app-aurora-config - Nederlands (Dutch)
+
+Package: luci-i18n-aurora-config-pl
+Version: 0.261219.21678
+Depends: libc, luci-app-aurora-config
+Source: /feed/luci-app-aurora-config
+SourceName: luci-app-aurora-config
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 40960
+Filename: luci-i18n-aurora-config-pl_0.261219.21678_all.ipk
+Size: 13877
+SHA256sum: b7881ce6e7b2e2672d64c54cbe3d6fe7f749bd8b74bfcb63446323713f380532
+Description:  Translation for luci-app-aurora-config - Polski (Polish)
+
+Package: luci-i18n-aurora-config-ru
+Version: 0.261219.21678
+Depends: libc, luci-app-aurora-config
+Source: /feed/luci-app-aurora-config
+SourceName: luci-app-aurora-config
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 51200
+Filename: luci-i18n-aurora-config-ru_0.261219.21678_all.ipk
+Size: 15251
+SHA256sum: 26c75b32f862991518cc0ab214405b66c4773ba82dba54e383039b8161262df7
+Description:  Translation for luci-app-aurora-config - Русский (Russian)
+
+Package: luci-i18n-aurora-config-tr
+Version: 0.261219.21678
+Depends: libc, luci-app-aurora-config
+Source: /feed/luci-app-aurora-config
+SourceName: luci-app-aurora-config
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 40960
+Filename: luci-i18n-aurora-config-tr_0.261219.21678_all.ipk
+Size: 13441
+SHA256sum: 618a693397fa323257f94a4a3b9971444ac5bc287fb50e9ee943f818c6a46d59
+Description:  Translation for luci-app-aurora-config - Türkçe (Turkish)
+
+Package: luci-i18n-aurora-config-uk
+Version: 0.261219.21678
+Depends: libc, luci-app-aurora-config
+Source: /feed/luci-app-aurora-config
+SourceName: luci-app-aurora-config
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 51200
+Filename: luci-i18n-aurora-config-uk_0.261219.21678_all.ipk
+Size: 15231
+SHA256sum: 3de23f8c6830cee91a9fb8d56969af4d4a503d5ad8268cdbd38907362984aecd
+Description:  Translation for luci-app-aurora-config - Українська (Ukrainian)
+
+Package: luci-i18n-aurora-config-zh-cn
+Version: 0.261219.21678
+Depends: libc, luci-app-aurora-config
+Source: /feed/luci-app-aurora-config
+SourceName: luci-app-aurora-config
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 40960
+Filename: luci-i18n-aurora-config-zh-cn_0.261219.21678_all.ipk
+Size: 12890
+SHA256sum: ccadfc95ff7f671cb5efe0e8fd949e729eba55686eef8ee6ce8a7475ce71d820
+Description:  Translation for luci-app-aurora-config - 简体中文 (Simplified Chinese)
+
+Package: luci-i18n-aurora-config-zh-tw
+Version: 0.261219.21678
+Depends: libc, luci-app-aurora-config
+Source: /feed/luci-app-aurora-config
+SourceName: luci-app-aurora-config
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 40960
+Filename: luci-i18n-aurora-config-zh-tw_0.261219.21678_all.ipk
+Size: 12861
+SHA256sum: 5c93e3ac94599ec48bb5aeb2fc266c03c88498cadda98415c6dfc87c0b10edae
+Description:  Translation for luci-app-aurora-config - 正體中文 (Traditional Chinese)
+
+Package: luci-i18n-bandix-plus-es
+Version: 0.261219.21678
+Depends: libc, luci-app-bandix-plus
+Source: /feed/luci-app-bandix-plus
+SourceName: luci-app-bandix-plus
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: timsaya
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-bandix-plus-es_0.261219.21678_all.ipk
+Size: 5647
+SHA256sum: 7ad1279f021f55d472ecc1aec439376d2e76b40645a312eaa7db3068af8eb5c0
+Description:  Translation for luci-app-bandix-plus - Español (Spanish)
+
+Package: luci-i18n-bandix-plus-fr
+Version: 0.261219.21678
+Depends: libc, luci-app-bandix-plus
+Source: /feed/luci-app-bandix-plus
+SourceName: luci-app-bandix-plus
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: timsaya
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-bandix-plus-fr_0.261219.21678_all.ipk
+Size: 5749
+SHA256sum: 71ad4432a10573d01ccda4db9d69b278a5e90ab872694a4e1238f5bf5cabb3ae
+Description:  Translation for luci-app-bandix-plus - Français (French)
+
+Package: luci-i18n-bandix-plus-ja
+Version: 0.261219.21678
+Depends: libc, luci-app-bandix-plus
+Source: /feed/luci-app-bandix-plus
+SourceName: luci-app-bandix-plus
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: timsaya
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-bandix-plus-ja_0.261219.21678_all.ipk
+Size: 5805
+SHA256sum: cb521e53ee0262d58c2f42b7b60adbdbfb79f435e5595e332749006988c471e9
+Description:  Translation for luci-app-bandix-plus - 日本語 (Japanese)
+
+Package: luci-i18n-bandix-plus-pl
+Version: 0.261219.21678
+Depends: libc, luci-app-bandix-plus
+Source: /feed/luci-app-bandix-plus
+SourceName: luci-app-bandix-plus
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: timsaya
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-bandix-plus-pl_0.261219.21678_all.ipk
+Size: 5515
+SHA256sum: f017b0697ce188eb4b547494694f1a7a286bed0abce4eea6d02fd6c111df6284
+Description:  Translation for luci-app-bandix-plus - Polski (Polish)
+
+Package: luci-i18n-bandix-plus-ru
+Version: 0.261219.21678
+Depends: libc, luci-app-bandix-plus
+Source: /feed/luci-app-bandix-plus
+SourceName: luci-app-bandix-plus
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: timsaya
+Architecture: all
+Installed-Size: 30720
+Filename: luci-i18n-bandix-plus-ru_0.261219.21678_all.ipk
+Size: 6280
+SHA256sum: f725889d281c43901a8f2204ae39219df444b21eb025f0475785373064332d42
+Description:  Translation for luci-app-bandix-plus - Русский (Russian)
+
+Package: luci-i18n-bandix-plus-zh-cn
+Version: 0.261219.21678
+Depends: libc, luci-app-bandix-plus
+Source: /feed/luci-app-bandix-plus
+SourceName: luci-app-bandix-plus
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: timsaya
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-bandix-plus-zh-cn_0.261219.21678_all.ipk
+Size: 5322
+SHA256sum: db001645096f28b0c9fb50b0a4dd27a5bc42132e59503bbdc243c88e6b6e2c5f
+Description:  Translation for luci-app-bandix-plus - 简体中文 (Simplified Chinese)
+
+Package: luci-i18n-bandix-plus-zh-tw
+Version: 0.261219.21678
+Depends: libc, luci-app-bandix-plus
+Source: /feed/luci-app-bandix-plus
+SourceName: luci-app-bandix-plus
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: timsaya
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-bandix-plus-zh-tw_0.261219.21678_all.ipk
+Size: 5328
+SHA256sum: 6ad3e7e7f62f102bad8396315e659f7acdc786d4b77592298d8932ca8ddd2f9f
+Description:  Translation for luci-app-bandix-plus - 正體中文 (Traditional Chinese)
+
+Package: luci-i18n-carbon-de
+Version: 0.261219.21678
+Depends: libc, luci-theme-carbon
+Source: /feed/luci-theme-carbon
+SourceName: luci-theme-carbon
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-carbon-de_0.261219.21678_all.ipk
+Size: 6887
+SHA256sum: 014b82b032f7d290a2f34ae3e07c0655e45aaaaa44f0cf94c8ba68f39c0a72dc
+Description:  Translation for luci-theme-carbon - Deutsch (German)
+
+Package: luci-i18n-carbon-es
+Version: 0.261219.21678
+Depends: libc, luci-theme-carbon
+Source: /feed/luci-theme-carbon
+SourceName: luci-theme-carbon
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-carbon-es_0.261219.21678_all.ipk
+Size: 6803
+SHA256sum: 710976b8010b1043f79008833a317864320bb36ca9f4686318ad5801b7185620
+Description:  Translation for luci-theme-carbon - Español (Spanish)
+
+Package: luci-i18n-carbon-fr
+Version: 0.261219.21678
+Depends: libc, luci-theme-carbon
+Source: /feed/luci-theme-carbon
+SourceName: luci-theme-carbon
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-carbon-fr_0.261219.21678_all.ipk
+Size: 6859
+SHA256sum: 04aa8c82752aa58fd0a5e1981db01ce85592189538f9994d56d5b3f37458d55f
+Description:  Translation for luci-theme-carbon - Français (French)
+
+Package: luci-i18n-carbon-it
+Version: 0.261219.21678
+Depends: libc, luci-theme-carbon
+Source: /feed/luci-theme-carbon
+SourceName: luci-theme-carbon
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-carbon-it_0.261219.21678_all.ipk
+Size: 6603
+SHA256sum: e398b6f97678705ce291df80a8f627b6d387123b3040562cc4223e53795304ef
+Description:  Translation for luci-theme-carbon - Italiano (Italian)
+
+Package: luci-i18n-carbon-ja
+Version: 0.261219.21678
+Depends: libc, luci-theme-carbon
+Source: /feed/luci-theme-carbon
+SourceName: luci-theme-carbon
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 30720
+Filename: luci-i18n-carbon-ja_0.261219.21678_all.ipk
+Size: 7269
+SHA256sum: 2d3f511eb604da0ea976720e82e7c78f31ba1dda741b51af70666b92139a671b
+Description:  Translation for luci-theme-carbon - 日本語 (Japanese)
+
+Package: luci-i18n-carbon-ko
+Version: 0.261219.21678
+Depends: libc, luci-theme-carbon
+Source: /feed/luci-theme-carbon
+SourceName: luci-theme-carbon
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-carbon-ko_0.261219.21678_all.ipk
+Size: 6884
+SHA256sum: 281276ad55c29b24d292e24bf70607554634b88117860760df501ccc305dc4c0
+Description:  Translation for luci-theme-carbon - 한국어 (Korean)
+
+Package: luci-i18n-carbon-pt-br
+Version: 0.261219.21678
+Depends: libc, luci-theme-carbon
+Source: /feed/luci-theme-carbon
+SourceName: luci-theme-carbon
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-carbon-pt-br_0.261219.21678_all.ipk
+Size: 6712
+SHA256sum: 0c9ae4edc1dd3ad10b3c2c098b1b0287400e9b50bd4e773a8700c277be1242c7
+Description:  Translation for luci-theme-carbon - Português do Brasil (Brazilian Portuguese)
+
+Package: luci-i18n-carbon-ru
+Version: 0.261219.21678
+Depends: libc, luci-theme-carbon
+Source: /feed/luci-theme-carbon
+SourceName: luci-theme-carbon
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 30720
+Filename: luci-i18n-carbon-ru_0.261219.21678_all.ipk
+Size: 7758
+SHA256sum: 33a451c43e5af00300f9f8f6c87b6a2ece9eb278ec9687ce4edaa0480f3671a7
+Description:  Translation for luci-theme-carbon - Русский (Russian)
+
+Package: luci-i18n-carbon-tr
+Version: 0.261219.21678
+Depends: libc, luci-theme-carbon
+Source: /feed/luci-theme-carbon
+SourceName: luci-theme-carbon
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-carbon-tr_0.261219.21678_all.ipk
+Size: 6699
+SHA256sum: 08bac426c025f7b42aaf2bd7147d27ddfd82e69a66d8dbcdeda2b2a00c422817
+Description:  Translation for luci-theme-carbon - Türkçe (Turkish)
+
+Package: luci-i18n-carbon-vi
+Version: 0.261219.21678
+Depends: libc, luci-theme-carbon
+Source: /feed/luci-theme-carbon
+SourceName: luci-theme-carbon
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-carbon-vi_0.261219.21678_all.ipk
+Size: 6772
+SHA256sum: ecebb80b45efd31aa636c6e5c3d0bb612ab2ac2c331136869de47312ff09c4ed
+Description:  Translation for luci-theme-carbon - Tiếng Việt (Vietnamese)
+
+Package: luci-i18n-carbon-zh-cn
+Version: 0.261219.21678
+Depends: libc, luci-theme-carbon
+Source: /feed/luci-theme-carbon
+SourceName: luci-theme-carbon
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-carbon-zh-cn_0.261219.21678_all.ipk
+Size: 6755
+SHA256sum: 162ca06ec0f37e02277b10deb609cec5b3dd2db44f4c0e15be061df747766535
+Description:  Translation for luci-theme-carbon - 简体中文 (Simplified Chinese)
+
+Package: luci-i18n-carbon-zh-tw
+Version: 0.261219.21678
+Depends: libc, luci-theme-carbon
+Source: /feed/luci-theme-carbon
+SourceName: luci-theme-carbon
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-carbon-zh-tw_0.261219.21678_all.ipk
+Size: 6735
+SHA256sum: e6eb254011344949524dcc706c518947c5853e000c4405fe510ab8e05e269aef
+Description:  Translation for luci-theme-carbon - 正體中文 (Traditional Chinese)
+
+Package: luci-i18n-diskman-zh-cn
+Version: 0.261219.21678
+Depends: libc, luci-app-diskman
+Source: /feed/luci-app-diskman
+SourceName: luci-app-diskman
+License: GPL-3.0-or-later
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: sbwml <admin@cooluc.com>
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-diskman-zh-cn_0.261219.21678_all.ipk
+Size: 3839
+SHA256sum: d112856f19457605b82770aa41242025aa0cc525cb5d76aceb6fffe928170d2d
+Description:  Translation for luci-app-diskman - 简体中文 (Simplified Chinese)
+
+Package: luci-i18n-eqos-zh-cn
+Version: 0.261219.21678
+Depends: libc, luci-app-eqos
+Source: /feed/luci-app-eqos
+SourceName: luci-app-eqos
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: Jianhui Zhao <jianhuizhao329@gmail.com>
+Architecture: all
+Installed-Size: 10240
+Filename: luci-i18n-eqos-zh-cn_0.261219.21678_all.ipk
+Size: 1505
+SHA256sum: 88840ba8cf6e593882e69ba75f2cd111059d842c20a8fd65f47ecaf4876893b0
+Description:  Translation for luci-app-eqos - 简体中文 (Simplified Chinese)
+
+Package: luci-i18n-fluent-de
+Version: 0.261219.21678
+Depends: libc, luci-theme-fluent
+Source: /feed/luci-theme-fluent
+SourceName: luci-theme-fluent
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-fluent-de_0.261219.21678_all.ipk
+Size: 6842
+SHA256sum: db717e3cd1c683c5e34050ac396290b15afc949e7838399045ff01529b34fd81
+Description:  Translation for luci-theme-fluent - Deutsch (German)
+
+Package: luci-i18n-fluent-es
+Version: 0.261219.21678
+Depends: libc, luci-theme-fluent
+Source: /feed/luci-theme-fluent
+SourceName: luci-theme-fluent
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-fluent-es_0.261219.21678_all.ipk
+Size: 6756
+SHA256sum: 555bf4f15ea41289afe1e690b151702741a863252f13e7808c81bdb53bdbcdd4
+Description:  Translation for luci-theme-fluent - Español (Spanish)
+
+Package: luci-i18n-fluent-fa
+Version: 0.261219.21678
+Depends: libc, luci-theme-fluent
+Source: /feed/luci-theme-fluent
+SourceName: luci-theme-fluent
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 30720
+Filename: luci-i18n-fluent-fa_0.261219.21678_all.ipk
+Size: 6811
+SHA256sum: 90f11cf50080113166237c701853dda21d11b23ae755f653e258077af742db9c
+Description:  Translation for luci-theme-fluent - Farsi (Persian)
+
+Package: luci-i18n-fluent-fr
+Version: 0.261219.21678
+Depends: libc, luci-theme-fluent
+Source: /feed/luci-theme-fluent
+SourceName: luci-theme-fluent
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-fluent-fr_0.261219.21678_all.ipk
+Size: 6709
+SHA256sum: 89798cec9b4a7cc193d341dc669ed314d93c08da497f38d34fabd77d8ef72e59
+Description:  Translation for luci-theme-fluent - Français (French)
+
+Package: luci-i18n-fluent-it
+Version: 0.261219.21678
+Depends: libc, luci-theme-fluent
+Source: /feed/luci-theme-fluent
+SourceName: luci-theme-fluent
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-fluent-it_0.261219.21678_all.ipk
+Size: 6570
+SHA256sum: a17961dc70827f55cce0ce79e17ba0d5f0a4f7ca1ea819b2710c4ed8580a332f
+Description:  Translation for luci-theme-fluent - Italiano (Italian)
+
+Package: luci-i18n-fluent-ja
+Version: 0.261219.21678
+Depends: libc, luci-theme-fluent
+Source: /feed/luci-theme-fluent
+SourceName: luci-theme-fluent
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 30720
+Filename: luci-i18n-fluent-ja_0.261219.21678_all.ipk
+Size: 7038
+SHA256sum: ebd37e2922b168d342d703f026be2d84365c1d1982215877598b3b6970a598d8
+Description:  Translation for luci-theme-fluent - 日本語 (Japanese)
+
+Package: luci-i18n-fluent-ko
+Version: 0.261219.21678
+Depends: libc, luci-theme-fluent
+Source: /feed/luci-theme-fluent
+SourceName: luci-theme-fluent
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-fluent-ko_0.261219.21678_all.ipk
+Size: 6624
+SHA256sum: 954b2980025f18291c96e79ec1400b35e58d5e84afbe57b6e204c59229b72433
+Description:  Translation for luci-theme-fluent - 한국어 (Korean)
+
+Package: luci-i18n-fluent-pl
+Version: 0.261219.21678
+Depends: libc, luci-theme-fluent
+Source: /feed/luci-theme-fluent
+SourceName: luci-theme-fluent
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-fluent-pl_0.261219.21678_all.ipk
+Size: 6806
+SHA256sum: a2a87f09de92512e08f9128055a4ea0ea00fff0c18e7b62610202ded68d6517d
+Description:  Translation for luci-theme-fluent - Polski (Polish)
+
+Package: luci-i18n-fluent-ru
+Version: 0.261219.21678
+Depends: libc, luci-theme-fluent
+Source: /feed/luci-theme-fluent
+SourceName: luci-theme-fluent
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 30720
+Filename: luci-i18n-fluent-ru_0.261219.21678_all.ipk
+Size: 7460
+SHA256sum: ab007683530cf35c7f1beb928072bf2dcee73242d71f3a5dfd370a26c86bf050
+Description:  Translation for luci-theme-fluent - Русский (Russian)
+
+Package: luci-i18n-fluent-tr
+Version: 0.261219.21678
+Depends: libc, luci-theme-fluent
+Source: /feed/luci-theme-fluent
+SourceName: luci-theme-fluent
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-fluent-tr_0.261219.21678_all.ipk
+Size: 6678
+SHA256sum: b232bd505fe3e58da0678a994b3dbbd4d10aa74b37e6dd538a73c96d562fe7b0
+Description:  Translation for luci-theme-fluent - Türkçe (Turkish)
+
+Package: luci-i18n-fluent-uk
+Version: 0.261219.21678
+Depends: libc, luci-theme-fluent
+Source: /feed/luci-theme-fluent
+SourceName: luci-theme-fluent
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 30720
+Filename: luci-i18n-fluent-uk_0.261219.21678_all.ipk
+Size: 7616
+SHA256sum: e5df227730e6fc0e856d8de53a210e4632a21e2c42f6e94b270563e711983ada
+Description:  Translation for luci-theme-fluent - Українська (Ukrainian)
+
+Package: luci-i18n-fluent-vi
+Version: 0.261219.21678
+Depends: libc, luci-theme-fluent
+Source: /feed/luci-theme-fluent
+SourceName: luci-theme-fluent
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 30720
+Filename: luci-i18n-fluent-vi_0.261219.21678_all.ipk
+Size: 6697
+SHA256sum: 7dda56b94869f5766b3e570fe5db76f794cf8a7e3d2027abf4f2e960d90e987b
+Description:  Translation for luci-theme-fluent - Tiếng Việt (Vietnamese)
+
+Package: luci-i18n-fluent-zh-cn
+Version: 0.261219.21678
+Depends: libc, luci-theme-fluent
+Source: /feed/luci-theme-fluent
+SourceName: luci-theme-fluent
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-fluent-zh-cn_0.261219.21678_all.ipk
+Size: 6445
+SHA256sum: 89090f8aaceac93b53ba4761cffd753bf8563b5dbd788e2212b1d2f14597e585
+Description:  Translation for luci-theme-fluent - 简体中文 (Simplified Chinese)
+
+Package: luci-i18n-fluent-zh-tw
+Version: 0.261219.21678
+Depends: libc, luci-theme-fluent
+Source: /feed/luci-theme-fluent
+SourceName: luci-theme-fluent
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-fluent-zh-tw_0.261219.21678_all.ipk
+Size: 6476
+SHA256sum: 7f2c4dfe92bad03c15b533d7ee36cdf3e699d00a51b1fd231d40d1ba247cc26e
+Description:  Translation for luci-theme-fluent - 正體中文 (Traditional Chinese)
+
+Package: luci-i18n-fluentdashboard-zh-cn
+Version: 0.261219.21678
+Depends: libc, luci-mod-fluentdashboard
+Source: /feed/luci-mod-fluentdashboard
+SourceName: luci-mod-fluentdashboard
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 10240
+Filename: luci-i18n-fluentdashboard-zh-cn_0.261219.21678_all.ipk
+Size: 2160
+SHA256sum: d957ff9703a7509cc863828922b776ddad96c1da6b41f3cea02bf5f93eb559cd
+Description:  Translation for luci-mod-fluentdashboard - 简体中文 (Simplified Chinese)
+
+Package: luci-i18n-mentohust-zh-cn
+Version: 0.261219.21678
+Depends: libc, luci-app-mentohust
+Source: /feed/luci-app-mentohust
+SourceName: luci-app-mentohust
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: sbwml <admin@cooluc.com>
+Architecture: all
+Installed-Size: 10240
+Filename: luci-i18n-mentohust-zh-cn_0.261219.21678_all.ipk
+Size: 1977
+SHA256sum: f254d886f9b0fe091c60701110dd25eba8c1018bb67dba8cd770b89eb1f399c7
+Description:  Translation for luci-app-mentohust - 简体中文 (Simplified Chinese)
+
+Package: luci-i18n-mosdns-zh-cn
+Version: 0.261219.21678
+Depends: libc, luci-app-mosdns
+Source: /feed/luci-app-mosdns
+SourceName: luci-app-mosdns
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: sbwml <admin@cooluc.com>
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-mosdns-zh-cn_0.261219.21678_all.ipk
+Size: 7108
+SHA256sum: 379530ca5e776c0c4e6230cc4b61f522635db57209693e5945a393e38cb2f6b1
+Description:  Translation for luci-app-mosdns - 简体中文 (Simplified Chinese)
+
+Package: luci-i18n-netspeedtest-zh-cn
+Version: 0.261219.21678
+Depends: libc, luci-app-netspeedtest
+Source: /feed/luci-app-netspeedtest
+SourceName: luci-app-netspeedtest
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 10240
+Filename: luci-i18n-netspeedtest-zh-cn_0.261219.21678_all.ipk
+Size: 1658
+SHA256sum: 354f86931331237511aebae9bfced5cfe5ef9eb27f3d8839d4132f7fff2405f8
+Description:  Translation for luci-app-netspeedtest - 简体中文 (Simplified Chinese)
+
+Package: luci-i18n-openlist2-zh-cn
+Version: 0.261219.21678
+Depends: libc, luci-app-openlist2
+Source: /feed/luci-app-openlist2
+SourceName: luci-app-openlist2
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-openlist2-zh-cn_0.261219.21678_all.ipk
+Size: 3625
+SHA256sum: 5c231d01ce8d8e67313c6eb8b387e7eada0a379117e2c28587a10011b9fe8155
+Description:  Translation for luci-app-openlist2 - 简体中文 (Simplified Chinese)
+
+Package: luci-i18n-ota-zh-cn
+Version: 0.261219.21678
+Depends: libc, luci-app-ota
+Source: /feed/luci-app-ota
+SourceName: luci-app-ota
+License: MIT
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: MinimaxFlora <MinimaxFlora@users.noreply.github.com>
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-ota-zh-cn_0.261219.21678_all.ipk
+Size: 4000
+SHA256sum: 07813b675dee254dc02238864abae78707f0da819a88df61fdbe31357f6b511a
+Description:  Translation for luci-app-ota - 简体中文 (Simplified Chinese)
+
+Package: luci-i18n-quickfile-zh-cn
+Version: 0.261219.21678
+Depends: libc, luci-app-quickfile
+Source: /feed/luci-app-quickfile
+SourceName: luci-app-quickfile
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: sbwml <admin@cooluc.com>
+Architecture: all
+Installed-Size: 10240
+Filename: luci-i18n-quickfile-zh-cn_0.261219.21678_all.ipk
+Size: 1192
+SHA256sum: e65409ad6471f6d13ecb63f6f4c2ae777053f74c27961b71f0cf35e0495490de
+Description:  Translation for luci-app-quickfile - 简体中文 (Simplified Chinese)
+
+Package: luci-i18n-ramfree-zh-cn
+Version: 0.261219.21678
+Depends: libc, luci-app-ramfree
+Source: /feed/luci-app-ramfree
+SourceName: luci-app-ramfree
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 10240
+Filename: luci-i18n-ramfree-zh-cn_0.261219.21678_all.ipk
+Size: 1149
+SHA256sum: 148cafe54852465d9449aada0300556c487aa3bf7dc11164cd9e53978e014aa1
+Description:  Translation for luci-app-ramfree - 简体中文 (Simplified Chinese)
+
+Package: luci-i18n-rtp2httpd-zh-cn
+Version: 0.261219.21678
+Depends: libc, luci-app-rtp2httpd
+Source: /feed/luci-app-rtp2httpd
+SourceName: luci-app-rtp2httpd
+License: GPL-2.0-or-later
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: Stackie Jia <jsq2627@gmail.com>
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-rtp2httpd-zh-cn_0.261219.21678_all.ipk
+Size: 4759
+SHA256sum: b7a04e9524dc99f5569545528be7a12097cbc45360eb6d48bcc077189d3c4158
+Description:  Translation for luci-app-rtp2httpd - 简体中文 (Simplified Chinese)
+
+Package: luci-i18n-socat-zh-cn
+Version: 0.261219.21678
+Depends: libc, luci-app-socat
+Source: /feed/luci-app-socat
+SourceName: luci-app-socat
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: Lienol <lawlienol@gmail.com> sbwml <admin@cooluc.com>
+Architecture: all
+Installed-Size: 10240
+Filename: luci-i18n-socat-zh-cn_0.261219.21678_all.ipk
+Size: 1690
+SHA256sum: a5754d5b6e77c1bcd64b6bb674f370b42287aac3900cd5e27abfc0aeeb82f697
+Description:  Translation for luci-app-socat - 简体中文 (Simplified Chinese)
+
+Package: luci-i18n-sqm-ar
+Version: 0.261219.21678
+Depends: libc, luci-app-sqm
+Source: /feed/luci-app-sqm
+SourceName: luci-app-sqm
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: Toke Høiland-Jørgensen <toke@toke.dk>
+Architecture: all
+Installed-Size: 10240
+Filename: luci-i18n-sqm-ar_0.261219.21678_all.ipk
+Size: 1409
+SHA256sum: 1f6f7d7d108e1057840b503e28adf21123816c89cdcd8394d8d718e1a9b23dff
+Description:  Translation for luci-app-sqm - العربية (Arabic)
+
+Package: luci-i18n-sqm-bg
+Version: 0.261219.21678
+Depends: libc, luci-app-sqm
+Source: /feed/luci-app-sqm
+SourceName: luci-app-sqm
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: Toke Høiland-Jørgensen <toke@toke.dk>
+Architecture: all
+Installed-Size: 10240
+Filename: luci-i18n-sqm-bg_0.261219.21678_all.ipk
+Size: 1806
+SHA256sum: f50a0d84be74b7db32c0fbe2f8f57b16695a3d9132ddd9cfa5c2e181fd33871b
+Description:  Translation for luci-app-sqm - български (Bulgarian)
+
+Package: luci-i18n-sqm-bn
+Version: 0.261219.21678
+Depends: libc, luci-app-sqm
+Source: /feed/luci-app-sqm
+SourceName: luci-app-sqm
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: Toke Høiland-Jørgensen <toke@toke.dk>
+Architecture: all
+Installed-Size: 10240
+Filename: luci-i18n-sqm-bn_0.261219.21678_all.ipk
+Size: 1206
+SHA256sum: 46b864d846927d6fe284aa9d61694b99672acaa61b5b1cd503fcc1aaa4457825
+Description:  Translation for luci-app-sqm - বাংলা (Bengali)
+
+Package: luci-i18n-sqm-ca
+Version: 0.261219.21678
+Depends: libc, luci-app-sqm
+Source: /feed/luci-app-sqm
+SourceName: luci-app-sqm
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: Toke Høiland-Jørgensen <toke@toke.dk>
+Architecture: all
+Installed-Size: 10240
+Filename: luci-i18n-sqm-ca_0.261219.21678_all.ipk
+Size: 1067
+SHA256sum: 54d491c91009fdd9c6ed4813015cd89827fc66f5b2123062f8ff9fec46cdee18
+Description:  Translation for luci-app-sqm - Català (Catalan)
+
+Package: luci-i18n-sqm-cs
+Version: 0.261219.21678
+Depends: libc, luci-app-sqm
+Source: /feed/luci-app-sqm
+SourceName: luci-app-sqm
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: Toke Høiland-Jørgensen <toke@toke.dk>
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-sqm-cs_0.261219.21678_all.ipk
+Size: 3503
+SHA256sum: d88dffe5a7c64a6dc1ca60e8b61414257acac068dccb88db0476be7524e3bb56
+Description:  Translation for luci-app-sqm - Čeština (Czech)
+
+Package: luci-i18n-sqm-da
+Version: 0.261219.21678
+Depends: libc, luci-app-sqm
+Source: /feed/luci-app-sqm
+SourceName: luci-app-sqm
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: Toke Høiland-Jørgensen <toke@toke.dk>
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-sqm-da_0.261219.21678_all.ipk
+Size: 3151
+SHA256sum: 340ccdc0d31d945eef6ee3b50826905094985ffa36911db8726c99cdd2b5c129
+Description:  Translation for luci-app-sqm - Dansk (Danish)
+
+Package: luci-i18n-sqm-de
+Version: 0.261219.21678
+Depends: libc, luci-app-sqm
+Source: /feed/luci-app-sqm
+SourceName: luci-app-sqm
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: Toke Høiland-Jørgensen <toke@toke.dk>
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-sqm-de_0.261219.21678_all.ipk
+Size: 3292
+SHA256sum: 35403a2e4175c2a7c2d780a3b9d5eec98d27c29edd35e0ca814d67d20cc6f434
+Description:  Translation for luci-app-sqm - Deutsch (German)
+
+Package: luci-i18n-sqm-el
+Version: 0.261219.21678
+Depends: libc, luci-app-sqm
+Source: /feed/luci-app-sqm
+SourceName: luci-app-sqm
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: Toke Høiland-Jørgensen <toke@toke.dk>
+Architecture: all
+Installed-Size: 10240
+Filename: luci-i18n-sqm-el_0.261219.21678_all.ipk
+Size: 1339
+SHA256sum: 0e5fc65fe4ac48d3bfe13cbdc9246fc6c59be3c7cb96be75231e76cc00414fd2
+Description:  Translation for luci-app-sqm - Ελληνικά (Greek)
+
+Package: luci-i18n-sqm-es
+Version: 0.261219.21678
+Depends: libc, luci-app-sqm
+Source: /feed/luci-app-sqm
+SourceName: luci-app-sqm
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: Toke Høiland-Jørgensen <toke@toke.dk>
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-sqm-es_0.261219.21678_all.ipk
+Size: 3237
+SHA256sum: b912fe26f77f79ed594b6e08550742f300b3595947292eb91d491226cbf0d2ac
+Description:  Translation for luci-app-sqm - Español (Spanish)
+
+Package: luci-i18n-sqm-fi
+Version: 0.261219.21678
+Depends: libc, luci-app-sqm
+Source: /feed/luci-app-sqm
+SourceName: luci-app-sqm
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: Toke Høiland-Jørgensen <toke@toke.dk>
+Architecture: all
+Installed-Size: 10240
+Filename: luci-i18n-sqm-fi_0.261219.21678_all.ipk
+Size: 1560
+SHA256sum: 782afc84f26d397215757a095018440151745ca9e3ae0322c5ff9dee965e5d58
+Description:  Translation for luci-app-sqm - Suomi (Finnish)
+
+Package: luci-i18n-sqm-fr
+Version: 0.261219.21678
+Depends: libc, luci-app-sqm
+Source: /feed/luci-app-sqm
+SourceName: luci-app-sqm
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: Toke Høiland-Jørgensen <toke@toke.dk>
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-sqm-fr_0.261219.21678_all.ipk
+Size: 3285
+SHA256sum: 44bb11d1d813de7f0382aeb22c285f410a201d6a15afb94ab913865cdd8a52e9
+Description:  Translation for luci-app-sqm - Français (French)
+
+Package: luci-i18n-sqm-ga
+Version: 0.261219.21678
+Depends: libc, luci-app-sqm
+Source: /feed/luci-app-sqm
+SourceName: luci-app-sqm
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: Toke Høiland-Jørgensen <toke@toke.dk>
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-sqm-ga_0.261219.21678_all.ipk
+Size: 3407
+SHA256sum: b65018aa3ab504ba14c552a63bf0ac0d4638dae0c8e7efa9b5847971b83b2d1b
+Description:  Translation for luci-app-sqm - Gaeilge (Irish)
+
+Package: luci-i18n-sqm-he
+Version: 0.261219.21678
+Depends: libc, luci-app-sqm
+Source: /feed/luci-app-sqm
+SourceName: luci-app-sqm
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: Toke Høiland-Jørgensen <toke@toke.dk>
+Architecture: all
+Installed-Size: 10240
+Filename: luci-i18n-sqm-he_0.261219.21678_all.ipk
+Size: 1240
+SHA256sum: 461588b2dfaf2512c80e3e2bbc095e518dc4a0ecc9d15151eb02c84c7f5da62d
+Description:  Translation for luci-app-sqm - עִבְרִית (Hebrew)
+
+Package: luci-i18n-sqm-hi
+Version: 0.261219.21678
+Depends: libc, luci-app-sqm
+Source: /feed/luci-app-sqm
+SourceName: luci-app-sqm
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: Toke Høiland-Jørgensen <toke@toke.dk>
+Architecture: all
+Installed-Size: 10240
+Filename: luci-i18n-sqm-hi_0.261219.21678_all.ipk
+Size: 1101
+SHA256sum: 98adec005c5c2dbad8c8481a18d03aad7f9094f4caf6ce943ab8f80ac8f91b58
+Description:  Translation for luci-app-sqm - हिंदी (Hindi)
+
+Package: luci-i18n-sqm-hu
+Version: 0.261219.21678
+Depends: libc, luci-app-sqm
+Source: /feed/luci-app-sqm
+SourceName: luci-app-sqm
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: Toke Høiland-Jørgensen <toke@toke.dk>
+Architecture: all
+Installed-Size: 10240
+Filename: luci-i18n-sqm-hu_0.261219.21678_all.ipk
+Size: 1356
+SHA256sum: 8d9626272b205ce986c93b387fb95a6e3173b99ef010fccd93f971f69d1ccd1e
+Description:  Translation for luci-app-sqm - Magyar (Hungarian)
+
+Package: luci-i18n-sqm-it
+Version: 0.261219.21678
+Depends: libc, luci-app-sqm
+Source: /feed/luci-app-sqm
+SourceName: luci-app-sqm
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: Toke Høiland-Jørgensen <toke@toke.dk>
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-sqm-it_0.261219.21678_all.ipk
+Size: 3318
+SHA256sum: 38b33bd43b3e2f5ccb70200a80dbbf4d6c1b3792969ec367373a33469c3c1bbb
+Description:  Translation for luci-app-sqm - Italiano (Italian)
+
+Package: luci-i18n-sqm-ja
+Version: 0.261219.21678
+Depends: libc, luci-app-sqm
+Source: /feed/luci-app-sqm
+SourceName: luci-app-sqm
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: Toke Høiland-Jørgensen <toke@toke.dk>
+Architecture: all
+Installed-Size: 10240
+Filename: luci-i18n-sqm-ja_0.261219.21678_all.ipk
+Size: 1462
+SHA256sum: bd98241f7ca4e063417a9276ae600456024c60a35c766ec206b33013389b183b
+Description:  Translation for luci-app-sqm - 日本語 (Japanese)
+
+Package: luci-i18n-sqm-ko
+Version: 0.261219.21678
+Depends: libc, luci-app-sqm
+Source: /feed/luci-app-sqm
+SourceName: luci-app-sqm
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: Toke Høiland-Jørgensen <toke@toke.dk>
+Architecture: all
+Installed-Size: 10240
+Filename: luci-i18n-sqm-ko_0.261219.21678_all.ipk
+Size: 1195
+SHA256sum: 637952089bd46dc2c2ae6d627ecb8036bfbf7f0fff28c6db4208ee7c661b70c1
+Description:  Translation for luci-app-sqm - 한국어 (Korean)
+
+Package: luci-i18n-sqm-lt
+Version: 0.261219.21678
+Depends: libc, luci-app-sqm
+Source: /feed/luci-app-sqm
+SourceName: luci-app-sqm
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: Toke Høiland-Jørgensen <toke@toke.dk>
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-sqm-lt_0.261219.21678_all.ipk
+Size: 3675
+SHA256sum: 8b8bcafc5da3ee94eb0f4ddba25f2163905fb4422555a430a8fba8724a14dac8
+Description:  Translation for luci-app-sqm - Lietuvių (Lithuanian)
+
+Package: luci-i18n-sqm-mr
+Version: 0.261219.21678
+Depends: libc, luci-app-sqm
+Source: /feed/luci-app-sqm
+SourceName: luci-app-sqm
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: Toke Høiland-Jørgensen <toke@toke.dk>
+Architecture: all
+Installed-Size: 10240
+Filename: luci-i18n-sqm-mr_0.261219.21678_all.ipk
+Size: 1085
+SHA256sum: b19933e700b842c6eea054d59d3232e7fedd411688d983bc1a1a0863e123ad47
+Description:  Translation for luci-app-sqm - Marāṭhī (Marathi)
+
+Package: luci-i18n-sqm-ms
+Version: 0.261219.21678
+Depends: libc, luci-app-sqm
+Source: /feed/luci-app-sqm
+SourceName: luci-app-sqm
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: Toke Høiland-Jørgensen <toke@toke.dk>
+Architecture: all
+Installed-Size: 10240
+Filename: luci-i18n-sqm-ms_0.261219.21678_all.ipk
+Size: 1147
+SHA256sum: 1358d421d2de9543a6fb51a8d6e1654ded8a0a67a60b66a41c9d872a29307d3e
+Description:  Translation for luci-app-sqm - Bahasa Melayu (Malay)
+
+Package: luci-i18n-sqm-nl
+Version: 0.261219.21678
+Depends: libc, luci-app-sqm
+Source: /feed/luci-app-sqm
+SourceName: luci-app-sqm
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: Toke Høiland-Jørgensen <toke@toke.dk>
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-sqm-nl_0.261219.21678_all.ipk
+Size: 3256
+SHA256sum: b833a9ee5c966815939c0a8c272f557055bc86e15f9467879b6361ae9074ab9c
+Description:  Translation for luci-app-sqm - Nederlands (Dutch)
+
+Package: luci-i18n-sqm-no
+Version: 0.261219.21678
+Depends: libc, luci-app-sqm
+Source: /feed/luci-app-sqm
+SourceName: luci-app-sqm
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: Toke Høiland-Jørgensen <toke@toke.dk>
+Architecture: all
+Installed-Size: 10240
+Filename: luci-i18n-sqm-no_0.261219.21678_all.ipk
+Size: 1159
+SHA256sum: 44f9ba0991a0076bb6e6342432ace76c2f745681e6426ddb43fb9818d5201b24
+Description:  Translation for luci-app-sqm - Norsk (Norwegian)
+
+Package: luci-i18n-sqm-pl
+Version: 0.261219.21678
+Depends: libc, luci-app-sqm
+Source: /feed/luci-app-sqm
+SourceName: luci-app-sqm
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: Toke Høiland-Jørgensen <toke@toke.dk>
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-sqm-pl_0.261219.21678_all.ipk
+Size: 3374
+SHA256sum: 009b8c19bc8e36c3ccbb74dd4c97c4933c23facc7cb41d6449a8050f0f23b9db
+Description:  Translation for luci-app-sqm - Polski (Polish)
+
+Package: luci-i18n-sqm-pt-br
+Version: 0.261219.21678
+Depends: libc, luci-app-sqm
+Source: /feed/luci-app-sqm
+SourceName: luci-app-sqm
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: Toke Høiland-Jørgensen <toke@toke.dk>
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-sqm-pt-br_0.261219.21678_all.ipk
+Size: 3327
+SHA256sum: 86f6b7f931c4c311b17d1fa2675cc2893b2dcddcc4b7cf07af0cbadef818a9d6
+Description:  Translation for luci-app-sqm - Português do Brasil (Brazilian Portuguese)
+
+Package: luci-i18n-sqm-pt
+Version: 0.261219.21678
+Depends: libc, luci-app-sqm
+Source: /feed/luci-app-sqm
+SourceName: luci-app-sqm
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: Toke Høiland-Jørgensen <toke@toke.dk>
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-sqm-pt_0.261219.21678_all.ipk
+Size: 3276
+SHA256sum: b057e2b7183344c2a6d27c5b5617a3b02944a26f1995c55e584a925bfef86bdb
+Description:  Translation for luci-app-sqm - Português (Portuguese)
+
+Package: luci-i18n-sqm-ro
+Version: 0.261219.21678
+Depends: libc, luci-app-sqm
+Source: /feed/luci-app-sqm
+SourceName: luci-app-sqm
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: Toke Høiland-Jørgensen <toke@toke.dk>
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-sqm-ro_0.261219.21678_all.ipk
+Size: 3401
+SHA256sum: 6f48557eb30061a2e3006b44b0824b4f5985f047bb3d21c743f629e1223bb465
+Description:  Translation for luci-app-sqm - Română (Romanian)
+
+Package: luci-i18n-sqm-ru
+Version: 0.261219.21678
+Depends: libc, luci-app-sqm
+Source: /feed/luci-app-sqm
+SourceName: luci-app-sqm
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: Toke Høiland-Jørgensen <toke@toke.dk>
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-sqm-ru_0.261219.21678_all.ipk
+Size: 3750
+SHA256sum: c6195fbb903bedc30a4dedd909bb9c762cb76733dc2325b3090d6ac6da414fec
+Description:  Translation for luci-app-sqm - Русский (Russian)
+
+Package: luci-i18n-sqm-sk
+Version: 0.261219.21678
+Depends: libc, luci-app-sqm
+Source: /feed/luci-app-sqm
+SourceName: luci-app-sqm
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: Toke Høiland-Jørgensen <toke@toke.dk>
+Architecture: all
+Installed-Size: 10240
+Filename: luci-i18n-sqm-sk_0.261219.21678_all.ipk
+Size: 1224
+SHA256sum: ba1cd6b1ea1043ca9b8dea96884d5852500fa9b3e812b9a8cdd24a8df983d556
+Description:  Translation for luci-app-sqm - Slovenčina (Slovak)
+
+Package: luci-i18n-sqm-sv
+Version: 0.261219.21678
+Depends: libc, luci-app-sqm
+Source: /feed/luci-app-sqm
+SourceName: luci-app-sqm
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: Toke Høiland-Jørgensen <toke@toke.dk>
+Architecture: all
+Installed-Size: 10240
+Filename: luci-i18n-sqm-sv_0.261219.21678_all.ipk
+Size: 1801
+SHA256sum: 740a82129e9595dc4f997375ab0db311b2d462d3622ccca1488e298a22a3e93b
+Description:  Translation for luci-app-sqm - Svenska (Swedish)
+
+Package: luci-i18n-sqm-ta
+Version: 0.261219.21678
+Depends: libc, luci-app-sqm
+Source: /feed/luci-app-sqm
+SourceName: luci-app-sqm
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: Toke Høiland-Jørgensen <toke@toke.dk>
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-sqm-ta_0.261219.21678_all.ipk
+Size: 3645
+SHA256sum: aa363f17a88d9e5ccd13989813344f63eb08dde7306f67ee70991ee8b03bde66
+Description:  Translation for luci-app-sqm - Tamil (Tamil)
+
+Package: luci-i18n-sqm-tr
+Version: 0.261219.21678
+Depends: libc, luci-app-sqm
+Source: /feed/luci-app-sqm
+SourceName: luci-app-sqm
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: Toke Høiland-Jørgensen <toke@toke.dk>
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-sqm-tr_0.261219.21678_all.ipk
+Size: 3274
+SHA256sum: 8e6c72d708a1a2dbf75ba4c4f4a010f58e10d4ed2e4f8f323884242fbf1ef810
+Description:  Translation for luci-app-sqm - Türkçe (Turkish)
+
+Package: luci-i18n-sqm-uk
+Version: 0.261219.21678
+Depends: libc, luci-app-sqm
+Source: /feed/luci-app-sqm
+SourceName: luci-app-sqm
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: Toke Høiland-Jørgensen <toke@toke.dk>
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-sqm-uk_0.261219.21678_all.ipk
+Size: 3927
+SHA256sum: 0cd068697646967cfd111f7a05228f2b55c86c8929e7dcef7aed5d7d8aed760b
+Description:  Translation for luci-app-sqm - Українська (Ukrainian)
+
+Package: luci-i18n-sqm-vi
+Version: 0.261219.21678
+Depends: libc, luci-app-sqm
+Source: /feed/luci-app-sqm
+SourceName: luci-app-sqm
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: Toke Høiland-Jørgensen <toke@toke.dk>
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-sqm-vi_0.261219.21678_all.ipk
+Size: 3045
+SHA256sum: 99de27a73dadbb367a3880db947f84c9ffa37671ccfe6fe29b043afc0bf60e6c
+Description:  Translation for luci-app-sqm - Tiếng Việt (Vietnamese)
+
+Package: luci-i18n-sqm-zh-cn
+Version: 0.261219.21678
+Depends: libc, luci-app-sqm
+Source: /feed/luci-app-sqm
+SourceName: luci-app-sqm
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: Toke Høiland-Jørgensen <toke@toke.dk>
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-sqm-zh-cn_0.261219.21678_all.ipk
+Size: 3725
+SHA256sum: 2c4480fbb11d43d39f757f11bbabbebd846e3d4377812b3138098d65dff83177
+Description:  Translation for luci-app-sqm - 简体中文 (Simplified Chinese)
+
+Package: luci-i18n-sqm-zh-tw
+Version: 0.261219.21678
+Depends: libc, luci-app-sqm
+Source: /feed/luci-app-sqm
+SourceName: luci-app-sqm
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: Toke Høiland-Jørgensen <toke@toke.dk>
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-sqm-zh-tw_0.261219.21678_all.ipk
+Size: 3277
+SHA256sum: cb4711f21bcde8bb6e7208ffdbaaa2a60715e594a18543163d1eff8da6425d6f
+Description:  Translation for luci-app-sqm - 正體中文 (Traditional Chinese)
+
+Package: luci-i18n-vantage-aps-de
+Version: 1.4.0-r1
+Depends: libc, luci-app-vantage-aps
+Source: /feed/luci-app-vantage-aps
+SourceName: luci-app-vantage-aps
+License: GPL-3.0-or-later
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-vantage-aps-de_1.4.0-r1_all.ipk
+Size: 5090
+SHA256sum: 51c422fa2cf5d591ab6c6c7467af9009566fe7cb8042c66ee6847da36de5ffd1
+Description:  Translation for luci-app-vantage-aps - Deutsch (German)
+
+Package: luci-i18n-vantage-aps-fa
+Version: 1.4.0-r1
+Depends: libc, luci-app-vantage-aps
+Source: /feed/luci-app-vantage-aps
+SourceName: luci-app-vantage-aps
+License: GPL-3.0-or-later
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-vantage-aps-fa_1.4.0-r1_all.ipk
+Size: 5160
+SHA256sum: 797b10ecef55338a4dd2743a714772ea9525ca25a6e4ce54301180ef0a916c5b
+Description:  Translation for luci-app-vantage-aps - Farsi (Persian)
+
+Package: luci-i18n-vantage-aps-ru
+Version: 1.4.0-r1
+Depends: libc, luci-app-vantage-aps
+Source: /feed/luci-app-vantage-aps
+SourceName: luci-app-vantage-aps
+License: GPL-3.0-or-later
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 30720
+Filename: luci-i18n-vantage-aps-ru_1.4.0-r1_all.ipk
+Size: 5596
+SHA256sum: 50c2a4255f3d31ee332d56d9a76a3675e115e6e0c6f16d9f03aeebc1a7d6ff67
+Description:  Translation for luci-app-vantage-aps - Русский (Russian)
+
+Package: luci-i18n-vantage-aps-zh-cn
+Version: 1.4.0-r1
+Depends: libc, luci-app-vantage-aps
+Source: /feed/luci-app-vantage-aps
+SourceName: luci-app-vantage-aps
+License: GPL-3.0-or-later
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-vantage-aps-zh-cn_1.4.0-r1_all.ipk
+Size: 4852
+SHA256sum: 51e71269f8440f755a9a2419bdb413f2d04e04b54bde136912590795fc4a1c02
+Description:  Translation for luci-app-vantage-aps - 简体中文 (Simplified Chinese)
+
+Package: luci-i18n-vantage-de
+Version: 1.4.0-r1
+Depends: libc, luci-app-vantage
+Source: /feed/luci-app-vantage
+SourceName: luci-app-vantage
+License: GPL-3.0-or-later
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 40960
+Filename: luci-i18n-vantage-de_1.4.0-r1_all.ipk
+Size: 15789
+SHA256sum: ef24aa438e18ac69bc911367f3676c927c148f5576027159e5f881c6046935ea
+Description:  Translation for luci-app-vantage - Deutsch (German)
+
+Package: luci-i18n-vantage-fa
+Version: 1.4.0-r1
+Depends: libc, luci-app-vantage
+Source: /feed/luci-app-vantage
+SourceName: luci-app-vantage
+License: GPL-3.0-or-later
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 51200
+Filename: luci-i18n-vantage-fa_1.4.0-r1_all.ipk
+Size: 16299
+SHA256sum: 874f394c4e67bb44ca62de5079224dfa5c14140504e45c56dbb8192e5fad78b1
+Description:  Translation for luci-app-vantage - Farsi (Persian)
+
+Package: luci-i18n-vantage-ru
+Version: 1.4.0-r1
+Depends: libc, luci-app-vantage
+Source: /feed/luci-app-vantage
+SourceName: luci-app-vantage
+License: GPL-3.0-or-later
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 61440
+Filename: luci-i18n-vantage-ru_1.4.0-r1_all.ipk
+Size: 18037
+SHA256sum: 3a9e896f33f7c6a50656500631795eaffd762837dc39fff9fd3eea7aaf3a6547
+Description:  Translation for luci-app-vantage - Русский (Russian)
+
+Package: luci-i18n-vantage-tailscale-de
+Version: 1.4.0-r1
+Depends: libc, luci-app-vantage-tailscale
+Source: /feed/luci-app-vantage-tailscale
+SourceName: luci-app-vantage-tailscale
+License: GPL-3.0-or-later
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 10240
+Filename: luci-i18n-vantage-tailscale-de_1.4.0-r1_all.ipk
+Size: 1799
+SHA256sum: fe1e7dd8ed33e70d92130c6f1be4fa66e7cbea4598087171482cce9a04eaf6d8
+Description:  Translation for luci-app-vantage-tailscale - Deutsch (German)
+
+Package: luci-i18n-vantage-tailscale-fa
+Version: 1.4.0-r1
+Depends: libc, luci-app-vantage-tailscale
+Source: /feed/luci-app-vantage-tailscale
+SourceName: luci-app-vantage-tailscale
+License: GPL-3.0-or-later
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 10240
+Filename: luci-i18n-vantage-tailscale-fa_1.4.0-r1_all.ipk
+Size: 1928
+SHA256sum: 2fa46e1771bfe4ff1be64d6a25529a5e9cc6b47abea289d4f3c4d14d4a64bb53
+Description:  Translation for luci-app-vantage-tailscale - Farsi (Persian)
+
+Package: luci-i18n-vantage-tailscale-ru
+Version: 1.4.0-r1
+Depends: libc, luci-app-vantage-tailscale
+Source: /feed/luci-app-vantage-tailscale
+SourceName: luci-app-vantage-tailscale
+License: GPL-3.0-or-later
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 10240
+Filename: luci-i18n-vantage-tailscale-ru_1.4.0-r1_all.ipk
+Size: 2077
+SHA256sum: 7f56721141103a90c70d092325d8680c44115b4e10bf1342a6783e9054e25edc
+Description:  Translation for luci-app-vantage-tailscale - Русский (Russian)
+
+Package: luci-i18n-vantage-tailscale-zh-cn
+Version: 1.4.0-r1
+Depends: libc, luci-app-vantage-tailscale
+Source: /feed/luci-app-vantage-tailscale
+SourceName: luci-app-vantage-tailscale
+License: GPL-3.0-or-later
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 10240
+Filename: luci-i18n-vantage-tailscale-zh-cn_1.4.0-r1_all.ipk
+Size: 1914
+SHA256sum: 21e0a7f614c6b3773e3af04fe0bc6eb63796c4521dd08dcecf730de0b7611ac7
+Description:  Translation for luci-app-vantage-tailscale - 简体中文 (Simplified Chinese)
+
+Package: luci-i18n-vantage-theme-de
+Version: 1.4.0-r1
+Depends: libc, luci-theme-vantage
+Source: /feed/luci-theme-vantage
+SourceName: luci-theme-vantage
+License: GPL-3.0-or-later OFL-1.1
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-vantage-theme-de_1.4.0-r1_all.ipk
+Size: 5948
+SHA256sum: 4aa69d46aa3d4a0a37b3a997b60dbcb1da04c04836b2a9809f84e18d6bb07db8
+Description:  Translation for luci-theme-vantage - Deutsch (German)
+
+Package: luci-i18n-vantage-theme-fa
+Version: 1.4.0-r1
+Depends: libc, luci-theme-vantage
+Source: /feed/luci-theme-vantage
+SourceName: luci-theme-vantage
+License: GPL-3.0-or-later OFL-1.1
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-vantage-theme-fa_1.4.0-r1_all.ipk
+Size: 6276
+SHA256sum: 7c61c76a7ee874cf7241dc76d34c5e8dccffac03f57cbbf15e4c1b0c5c204c4d
+Description:  Translation for luci-theme-vantage - Farsi (Persian)
+
+Package: luci-i18n-vantage-theme-ru
+Version: 1.4.0-r1
+Depends: libc, luci-theme-vantage
+Source: /feed/luci-theme-vantage
+SourceName: luci-theme-vantage
+License: GPL-3.0-or-later OFL-1.1
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-vantage-theme-ru_1.4.0-r1_all.ipk
+Size: 6750
+SHA256sum: b14c9a7bcfb9e8b3256d524689a1a5e020b681d2cd13279477aad6a2d7966613
+Description:  Translation for luci-theme-vantage - Русский (Russian)
+
+Package: luci-i18n-vantage-theme-zh-cn
+Version: 1.4.0-r1
+Depends: libc, luci-theme-vantage
+Source: /feed/luci-theme-vantage
+SourceName: luci-theme-vantage
+License: GPL-3.0-or-later OFL-1.1
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 20480
+Filename: luci-i18n-vantage-theme-zh-cn_1.4.0-r1_all.ipk
+Size: 5816
+SHA256sum: 5777b50e4d46e08a37f04e94f909ad881e2c5b659f9d3b84492485fc6f024a40
+Description:  Translation for luci-theme-vantage - 简体中文 (Simplified Chinese)
+
+Package: luci-i18n-vantage-traffic-de
+Version: 1.4.0-r1
+Depends: libc, luci-app-vantage-traffic
+Source: /feed/luci-app-vantage-traffic
+SourceName: luci-app-vantage-traffic
+License: GPL-3.0-or-later
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 10240
+Filename: luci-i18n-vantage-traffic-de_1.4.0-r1_all.ipk
+Size: 1348
+SHA256sum: 1c3c748507999350e26bbab8d92abe2ecd1a54250d79cf7e489262d7c1f18cd8
+Description:  Translation for luci-app-vantage-traffic - Deutsch (German)
+
+Package: luci-i18n-vantage-traffic-fa
+Version: 1.4.0-r1
+Depends: libc, luci-app-vantage-traffic
+Source: /feed/luci-app-vantage-traffic
+SourceName: luci-app-vantage-traffic
+License: GPL-3.0-or-later
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 10240
+Filename: luci-i18n-vantage-traffic-fa_1.4.0-r1_all.ipk
+Size: 1391
+SHA256sum: 83e8d6be1071b0d81f346ca1bbeb05a0d172f6d0b56d151f60ec2c0ed593c68d
+Description:  Translation for luci-app-vantage-traffic - Farsi (Persian)
+
+Package: luci-i18n-vantage-traffic-ru
+Version: 1.4.0-r1
+Depends: libc, luci-app-vantage-traffic
+Source: /feed/luci-app-vantage-traffic
+SourceName: luci-app-vantage-traffic
+License: GPL-3.0-or-later
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 10240
+Filename: luci-i18n-vantage-traffic-ru_1.4.0-r1_all.ipk
+Size: 1535
+SHA256sum: ba3260b5f9b5a51cc8dce4a545fa9a268cc39ebbfe915be7ef8bbc7186e7f4d7
+Description:  Translation for luci-app-vantage-traffic - Русский (Russian)
+
+Package: luci-i18n-vantage-traffic-zh-cn
+Version: 1.4.0-r1
+Depends: libc, luci-app-vantage-traffic
+Source: /feed/luci-app-vantage-traffic
+SourceName: luci-app-vantage-traffic
+License: GPL-3.0-or-later
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 10240
+Filename: luci-i18n-vantage-traffic-zh-cn_1.4.0-r1_all.ipk
+Size: 1472
+SHA256sum: be65c51898300de19dfaa46e8c08e99b2ff3abeecf8d6b0372554f3854c0dd9e
+Description:  Translation for luci-app-vantage-traffic - 简体中文 (Simplified Chinese)
+
+Package: luci-i18n-vantage-updater-de
+Version: 1.4.0-r1
+Depends: libc, luci-app-vantage-updater
+Source: /feed/luci-app-vantage-updater
+SourceName: luci-app-vantage-updater
+License: GPL-3.0-or-later
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 10240
+Filename: luci-i18n-vantage-updater-de_1.4.0-r1_all.ipk
+Size: 1096
+SHA256sum: 80f3f0ca9b04b61fefe42485e7fb58cef5c2b10cc00e4ce6d6cc4d472c10da9d
+Description:  Translation for luci-app-vantage-updater - Deutsch (German)
+
+Package: luci-i18n-vantage-updater-fa
+Version: 1.4.0-r1
+Depends: libc, luci-app-vantage-updater
+Source: /feed/luci-app-vantage-updater
+SourceName: luci-app-vantage-updater
+License: GPL-3.0-or-later
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 10240
+Filename: luci-i18n-vantage-updater-fa_1.4.0-r1_all.ipk
+Size: 1087
+SHA256sum: 9614a3593dca930577393d8b569dda7448fd0aad3f4199b9b4db2d4f3a709b4b
+Description:  Translation for luci-app-vantage-updater - Farsi (Persian)
+
+Package: luci-i18n-vantage-updater-ru
+Version: 1.4.0-r1
+Depends: libc, luci-app-vantage-updater
+Source: /feed/luci-app-vantage-updater
+SourceName: luci-app-vantage-updater
+License: GPL-3.0-or-later
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 10240
+Filename: luci-i18n-vantage-updater-ru_1.4.0-r1_all.ipk
+Size: 1172
+SHA256sum: b213264da414478f171cccf81c0358f5f0024316d5fef8531f54acc39948eecc
+Description:  Translation for luci-app-vantage-updater - Русский (Russian)
+
+Package: luci-i18n-vantage-updater-zh-cn
+Version: 1.4.0-r1
+Depends: libc, luci-app-vantage-updater
+Source: /feed/luci-app-vantage-updater
+SourceName: luci-app-vantage-updater
+License: GPL-3.0-or-later
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 10240
+Filename: luci-i18n-vantage-updater-zh-cn_1.4.0-r1_all.ipk
+Size: 1161
+SHA256sum: 1d576b39a31158348990e13697db95afa8b7ee1c06b4c35302f00e65e60da807
+Description:  Translation for luci-app-vantage-updater - 简体中文 (Simplified Chinese)
+
+Package: luci-i18n-vantage-zh-cn
+Version: 1.4.0-r1
+Depends: libc, luci-app-vantage
+Source: /feed/luci-app-vantage
+SourceName: luci-app-vantage
+License: GPL-3.0-or-later
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 40960
+Filename: luci-i18n-vantage-zh-cn_1.4.0-r1_all.ipk
+Size: 14943
+SHA256sum: deaf922d94ec58dac9def043a1319229007e98731857e6f78d220325c6cb53c5
+Description:  Translation for luci-app-vantage - 简体中文 (Simplified Chinese)
+
+Package: luci-i18n-vlmcsd-zh-cn
+Version: 0.261219.21678
+Depends: libc, luci-app-vlmcsd
+Source: /feed/luci-app-vlmcsd
+SourceName: luci-app-vlmcsd
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: sbwml <admin@cooluc.com>
+Architecture: all
+Installed-Size: 10240
+Filename: luci-i18n-vlmcsd-zh-cn_0.261219.21678_all.ipk
+Size: 1520
+SHA256sum: d768c87685e09231c385cdea53c023bcadb7d168534a8414103eba52282dcc73
+Description:  Translation for luci-app-vlmcsd - 简体中文 (Simplified Chinese)
+
+Package: luci-i18n-webdav-zh-cn
+Version: 0.261219.21678
+Depends: libc, luci-app-webdav
+Source: /feed/luci-app-webdav
+SourceName: luci-app-webdav
+Section: luci
+SourceDateEpoch: 1784877710
+Maintainer: sbwml <admin@cooluc.com>
+Architecture: all
+Installed-Size: 10240
+Filename: luci-i18n-webdav-zh-cn_0.261219.21678_all.ipk
+Size: 1687
+SHA256sum: 3a28250757ab7efd2bb5085af2f68148d031c6d52789587646c4a1ff633c9426
+Description:  Translation for luci-app-webdav - 简体中文 (Simplified Chinese)
+
+Package: luci-i18n-zerotier-zh-cn
+Version: 0.261219.21678
+Depends: libc, luci-app-zerotier
+Source: /feed/luci-app-zerotier
+SourceName: luci-app-zerotier
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 10240
+Filename: luci-i18n-zerotier-zh-cn_0.261219.21678_all.ipk
+Size: 2512
+SHA256sum: da03704a4cf1e716f560e25279cb62e0d720d42c928dbc71ccf08e0c9baaf850
+Description:  Translation for luci-app-zerotier - 简体中文 (Simplified Chinese)
+
+Package: luci-i18n-zerotier-zh-tw
+Version: 0.261219.21678
+Depends: libc, luci-app-zerotier
+Source: /feed/luci-app-zerotier
+SourceName: luci-app-zerotier
+Section: luci
+SourceDateEpoch: 1784877710
+Architecture: all
+Installed-Size: 10240
+Filename: luci-i18n-zerotier-zh-tw_0.261219.21678_all.ipk
+Size: 2527
+SHA256sum: 33c6398f866d54ca8d9cb4e48e04ce65deb72030b7c2c62f55a451993c19d34a
+Description:  Translation for luci-app-zerotier - 正體中文 (Traditional Chinese)
+
+Package: luci-mod-fluentdashboard
+Version: 1.0.9-r5
+Depends: libc, luci-base, libiwinfo20230701, rpcd-mod-ucode, ucode-mod-fs, ucode-mod-uci
+Source: /feed/luci-mod-fluentdashboard
+SourceName: luci-mod-fluentdashboard
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+URL: https://github.com/openwrt/luci
+Maintainer: LazuliKao
+Architecture: all
+Installed-Size: 471040
+Filename: luci-mod-fluentdashboard_1.0.9-r5_all.ipk
+Size: 107326
+SHA256sum: 01f9761883307e3d731fa6c884d0d9ed0fc3170295d8246ba95e3d49033d9441
+Description:  A theme-independent configurable dashboard workbench with shared layouts and live system, network, wireless and client widgets.
+
+Package: luci-theme-argon
+Version: 3.2.2-r20261214
+Depends: libc, luci-base, wget-ssl, ca-bundle, jsonfilter, ucode-mod-math, flock, coreutils, coreutils-timeout
+Source: /feed/luci-theme-argon
+SourceName: luci-theme-argon
+License: Apache-2.0 MIT
+Section: luci
+SourceDateEpoch: 1784877710
+URL: https://github.com/openwrt/luci
+Maintainer: OpenWrt LuCI community
+Architecture: all
+Installed-Size: 4597760
+Filename: luci-theme-argon_3.2.2-r20261214_all.ipk
+Size: 4104212
+SHA256sum: 21f994dbdf60a973f77ad29b8c47d2fa3bc2f417bd1ebf9dfe3545d1633eeb38
+Description:  Argon Theme
+
+Package: luci-theme-aurora
+Version: 1.4.4-r20261209
+Depends: libc, luci-base
+Source: /feed/luci-theme-aurora
+SourceName: luci-theme-aurora
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+URL: https://github.com/openwrt/luci
+Maintainer: OpenWrt LuCI community
+Architecture: all
+Installed-Size: 471040
+Filename: luci-theme-aurora_1.4.4-r20261209_all.ipk
+Size: 185388
+SHA256sum: 1dcac501a620e9cc5a362168f55225dc519c2d9b37484a6ebfe0d387f5535b9f
+Description:  Aurora Theme (A modern browser theme built with Vite and Tailwind CSS)
+
+Package: luci-theme-carbon
+Version: 1.2.4-r1
+Depends: libc, luci-base, curl, ca-bundle, flock
+Source: /feed/luci-theme-carbon
+SourceName: luci-theme-carbon
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+URL: https://github.com/openwrt/luci
+Maintainer: OpenWrt LuCI community
+Architecture: all
+Installed-Size: 921600
+Filename: luci-theme-carbon_1.2.4-r1_all.ipk
+Size: 252087
+SHA256sum: da881f586a89a44727813f06ecde8b4d96b9366867d3534685a759160f96fe35
+Description:  Carbon Theme (Apple-style, beginner friendly)
+
+Package: luci-theme-design
+Version: 7.1-r20261216
+Depends: libc
+Source: /feed/luci-theme-design
+SourceName: luci-theme-design
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+URL: https://github.com/openwrt/luci
+Maintainer: OpenWrt LuCI community
+Architecture: all
+Installed-Size: 655360
+Filename: luci-theme-design_7.1-r20261216_all.ipk
+Size: 317481
+SHA256sum: 07a9900916f32df2b60a6ea8c11fd1a58678ded8542052a32266963ec99a71ae
+Description:  Design Theme
+
+Package: luci-theme-fluent-lite
+Version: 1.0.9-r1
+Depends: libc, luci-base
+Source: /feed/luci-theme-fluent-lite
+SourceName: luci-theme-fluent-lite
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+URL: https://github.com/openwrt/luci
+Maintainer: OpenWrt LuCI community
+Architecture: all
+Installed-Size: 880640
+Filename: luci-theme-fluent-lite_1.0.9-r1_all.ipk
+Size: 136828
+SHA256sum: 30cb60443ecbfc17912357be1312b5fd00a23488510245e7a78d7d501c3358eb
+Description:  Core FluentUI theme styling for LuCI without optional menu, updater, log, and application enhancements.
+
+Package: luci-theme-fluent
+Version: 1.0.9-r1
+Depends: libc, luci-base, flock
+Source: /feed/luci-theme-fluent
+SourceName: luci-theme-fluent
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+URL: https://github.com/openwrt/luci
+Maintainer: OpenWrt LuCI community
+Architecture: all
+Installed-Size: 972800
+Filename: luci-theme-fluent_1.0.9-r1_all.ipk
+Size: 161954
+SHA256sum: 02a7a73a262b9740b04b5a5801d6238d99c67bcc885e8a8930e02039ec1f326c
+Description:  Fluent Theme for LuCI
+
+Package: luci-theme-shadcn
+Version: 0.6.4-r20261209
+Depends: libc, luci-base
+Source: /feed/luci-theme-shadcn
+SourceName: luci-theme-shadcn
+License: Apache-2.0
+Section: luci
+SourceDateEpoch: 1784877710
+URL: https://github.com/openwrt/luci
+Maintainer: OpenWrt LuCI community
+Architecture: all
+Installed-Size: 768000
+Filename: luci-theme-shadcn_0.6.4-r20261209_all.ipk
+Size: 523127
+SHA256sum: 7ce06eadce65060d2ce75ced15b8fca1f88976f44d26c5c418a06c5d7683a324
+Description:  A modern sidebar LuCI theme for OpenWrt, built with shadcn/ui design language.
+
+Package: luci-theme-vantage
+Version: 1.4.0-r1
+Depends: libc, luci-base
+Source: /feed/luci-theme-vantage
+SourceName: luci-theme-vantage
+License: GPL-3.0-or-later OFL-1.1
+Section: luci
+SourceDateEpoch: 1784877710
+URL: https://github.com/anothaDev/luci-theme-vantage
+Maintainer: anothaDev <10740588+anothaDev@users.noreply.github.com>
+Architecture: all
+Installed-Size: 604160
+Filename: luci-theme-vantage_1.4.0-r1_all.ipk
+Size: 172550
+SHA256sum: 00db358dd90f1597122c462f14201c5c6156043e07614a70fba9efbfca6a2140
+Description:  A console-style LuCI theme: icon rail with flyouts, breadcrumb, page tabs, Ctrl+K command palette, light and dark modes.
+
+Package: mentohust
+Version: 0.3.1-r2
+Depends: libc, libpcap1
+Source: /feed/mentohust
+SourceName: mentohust
+Section: net
+SourceDateEpoch: 1784877710
+URL: https://github.com/KyleRicardo/MentoHUST-OpenWrt-ipk.git
+Architecture: aarch64_cortex-a53
+Installed-Size: 143360
+Filename: mentohust_0.3.1-r2_aarch64_cortex-a53.ipk
+Size: 82052
+SHA256sum: 592f22f0b2cb013fd798cb1e2f84094aea3b5bcc565ce07610bac6da2b456ad0
+Description:  A Ruijie Client Daemon,
+ Most usually used in Chinese universities.
+
+Package: mosdns
+Version: 5.3.4-r15
+Depends: libc, ca-bundle
+Source: /feed/mosdns
+SourceName: mosdns
+License: GPL-3.0
+Section: net
+SourceDateEpoch: 1784877710
+URL: https://github.com/IrineSistiana/mosdns
+Maintainer: Tianling Shen <cnsztl@immortalwrt.org>
+Architecture: aarch64_cortex-a53
+Installed-Size: 15800320
+Filename: mosdns_5.3.4-r15_aarch64_cortex-a53.ipk
+Size: 5952168
+SHA256sum: d82201ba7040d64c04f253ff38ec6ec857704174b37994872d6e4ee5067139ad
+Description:  A plug-in DNS forwarder/splitter
+
+Package: openlist2
+Version: 4.2.10-r2
+Depends: libc, ca-bundle
+Source: /feed/openlist2
+SourceName: openlist2
+License: GPL-3.0
+Section: net
+SourceDateEpoch: 1784877710
+URL: https://openlist.team/
+Maintainer: sbwml <admin@cooluc.com>
+Architecture: aarch64_cortex-a53
+Installed-Size: 163737600
+Filename: openlist2_4.2.10-r2_aarch64_cortex-a53.ipk
+Size: 56348135
+SHA256sum: a3928c00a1d09f12070d6d56fefa69d54d0947142bae989b78771aabe7f0fef4
+Description:  A file list program that supports multiple storage, powered by Gin and Solidjs.
+
+Package: quickfile
+Version: 2.0.9-r1
+Depends: libc, liblzma
+Source: /feed/quickfile
+SourceName: quickfile
+License: Apache-2.0
+LicenseFiles: LICENSE
+Section: net
+SourceDateEpoch: 1784877710
+URL: https://git.cooluc.com/sbwml/quickfile
+Maintainer: sbwml <admin@cooluc.com>
+Architecture: aarch64_cortex-a53
+Installed-Size: 13127680
+Filename: quickfile_2.0.9-r1_aarch64_cortex-a53.ipk
+Size: 5717395
+SHA256sum: 8140397058717abaa6f2764bc5307f32dab9071bf013c972ecfcd6dae8162876
+Description:  A high-performance, lightweight web file manager built with Rust (Axum) and Vue 3,
+ featuring an integrated terminal and multimedia preview, tailored for embeddedsystems
+ and the OpenWrt ecosystem.
+
+Package: rtp2httpd
+Version: 3.14.2-r1
+Depends: libc
+Source: /feed/rtp2httpd
+SourceName: rtp2httpd
+License: GPL-2.0-or-later
+LicenseFiles: LICENSE
+Section: net
+SourceDateEpoch: 1784877710
+URL: https://github.com/stackia/rtp2httpd
+Maintainer: Stackie Jia <jsq2627@gmail.com>
+Architecture: aarch64_cortex-a53
+Installed-Size: 419840
+Filename: rtp2httpd_3.14.2-r1_aarch64_cortex-a53.ipk
+Size: 293069
+SHA256sum: e1a51d7a449dd89199a184af572d0dd9f87c41fc382297b04203eddafbc4aa07
+Description:  rtp2httpd converts RTP/UDP/RTSP media into http stream.
+ It acts as a tiny HTTP server. When client connect,
+ pre-configured multicast RTP service is choosen by URL.
+ Program then join pre-configured multicast address and translate
+ incoming RTP data to HTTP stream.
+
+Package: speedtest-cli
+Version: 1.2.0-r1
+Depends: libc, ca-certificates
+Source: /feed/speedtest-cli
+SourceName: speedtest-cli
+Section: net
+SourceDateEpoch: 1784877710
+URL: https://www.speedtest.net/
+Maintainer: sbwml <admin@cooluc.com>
+Architecture: aarch64_cortex-a53
+Installed-Size: 2549760
+Filename: speedtest-cli_1.2.0-r1_aarch64_cortex-a53.ipk
+Size: 1075665
+SHA256sum: fb990b3efd6885199082d15000ab63c984c574b0ea885ad7567c1425ca68a97e
+Description:  The Global Broadband Speed Test
+
+Package: sqm-scripts
+Version: 1.6.0-r1
+Depends: libc, tc, kmod-sched-cake, kmod-ifb
+Source: /feed/sqm-scripts
+SourceName: sqm-scripts
+License: GPL-2.0-only
+Section: net
+SourceDateEpoch: 1784877710
+Maintainer: Toke Høiland-Jørgensen <toke@toke.dk>
+Architecture: all
+Installed-Size: 92160
+Filename: sqm-scripts_1.6.0-r1_all.ipk
+Size: 19369
+SHA256sum: 2c76345a7d39b837d339df99c485b504a39e85a52b77659872fcfbb04cd666b9
+Description:  A set of scripts that does simple SQM configuration.
+
+Package: vlmcsd
+Version: 2023.7.28-r1
+Depends: libc, libpthread
+Source: /feed/vlmcsd
+SourceName: vlmcsd
+Section: net
+SourceDateEpoch: 1784877710
+URL: https://github.com/Wind4/vlmcsd
+Maintainer: sbwml <admin@cooluc.com>
+Architecture: aarch64_cortex-a53
+Installed-Size: 92160
+Filename: vlmcsd_2023.7.28-r1_aarch64_cortex-a53.ipk
+Size: 35185
+SHA256sum: 94f22b5977a86bcc7d244fcec8df35c28891573315a61d293575cf02c303cc08
+Description:  vlmcsd is an open-source KMS (Key Management Service) server emulator that allows
+ for the activation of Microsoft products such as Windows and Office within a local network,
+ without needing to connect to Microsoft's official KMS servers.
+
+Package: zerotier
+Version: 1.16.2-r1
+Depends: libc, libpthread, libstdcpp6, kmod-tun, ip, libminiupnpc, libnatpmp1, libatomic1
+Source: /feed/zerotier
+SourceName: zerotier
+License: MPL-2.0
+LicenseFiles: LICENSE.txt
+Section: net
+SourceDateEpoch: 1784877710
+URL: https://www.zerotier.com
+Maintainer: Moritz Warning <moritzwarning@web.de>
+Architecture: aarch64_cortex-a53
+Installed-Size: 1075200
+Filename: zerotier_1.16.2-r1_aarch64_cortex-a53.ipk
+Size: 473558
+SHA256sum: b320c6a7cbaab9fa59681b46458fafd39ed019ca3b334394a7113c45c79619e4
+Description:  ZeroTier creates a global provider-independent virtual private cloud network.
+
