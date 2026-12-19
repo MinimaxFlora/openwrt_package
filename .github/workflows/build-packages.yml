@@ -147,7 +147,7 @@ jobs:
             *) autocore_pkg=autocore-arm ;;
           esac
           missing=0
-          for pkg in mosdns mentohust openlist2 quickfile luci-app-mosdns luci-app-openlist2 luci-theme-argon luci-theme-fluent luci-theme-fluent-lite luci-theme-vantage luci-app-vantage luci-app-eqos luci-app-netspeedtest luci-app-ota luci-app-ap-modem luci-app-rtp2httpd luci-app-webdav luci-app-vlmcsd rtp2httpd vlmcsd speedtest-cli "$autocore_pkg"; do
+          for pkg in mosdns mentohust openlist2 quickfile luci-app-mosdns luci-app-openlist2 luci-theme-argon luci-theme-fluent luci-theme-fluent-lite luci-theme-vantage luci-app-vantage luci-app-eqos luci-app-netspeedtest luci-app-ota luci-app-ap-modem luci-app-rtp2httpd luci-app-webdav luci-app-vlmcsd rtp2httpd vlmcsd speedtest-cli bash-completion luci-app-sqm luci-app-zerotier sqm-scripts zerotier "$autocore_pkg"; do
             # Version separator required: fluent-lite must not satisfy fluent.
             if ! ls -1 "$src" | grep -qE "^${pkg}[_-][0-9]"; then
               echo "::error::$pkg was not built"
