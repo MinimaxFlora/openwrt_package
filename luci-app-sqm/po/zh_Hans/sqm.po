@@ -309,7 +309,7 @@ msgid "This uses the cake qdisc as a replacement for both htb as shaper and fq_c
 msgstr "该脚本使用 cake 队列规则（qdisc）来替代 htb（分层令牌桶）作为流量整形器，同时取代 fq_codel 作为叶节点队列规则。"
 
 msgid "This exercises cake's diffserv profile(s) as different \"layers\" of priority."
-msgstr "它通过 cake 的差异化服务（diffserv）策略来模拟不同"层级"的流量优先级。"
+msgstr "它通过 cake 的差异化服务（diffserv）策略来模拟不同“层级”的流量优先级。"
 
 msgid "This script requires that cake is selected as qdisc, and forces its usage."
 msgstr "该脚本要求并强制使用 cake 作为队列规则（qdisc）。"
