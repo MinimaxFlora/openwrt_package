@@ -58,6 +58,19 @@ var SWITCH_STATES = [ 'ok', 'none', 'no-ethtool' ];
 /* WireGuard (luci.wireguard getWgInstances, LuCI's own), cut to what a
    tile can hold: the page never trusts a reply to be smaller */
 var MAX_WG_IFACES = 8, MAX_WG_PEERS = 128, MAX_WG_ALLOWED = 8;
+
+/* known proxy suites reported by luci.vantage proxies (#7): canonical
+   labels and optional LuCI pages (linked only when the login's menu has them) */
+var PROXY_SUITES = {
+	openclash: { name: 'OpenClash', page: [ 'admin', 'services', 'openclash' ] },
+	passwall: { name: 'PassWall', page: [ 'admin', 'services', 'passwall' ] },
+	passwall2: { name: 'PassWall 2', page: [ 'admin', 'services', 'passwall2' ] },
+	mihomo: { name: 'Mihomo', page: [ 'admin', 'services', 'mihomo' ] },
+	nikki: { name: 'Nikki', page: [ 'admin', 'services', 'nikki' ] },
+	homeproxy: { name: 'HomeProxy', page: [ 'admin', 'services', 'homeproxy' ] },
+	'sing-box': { name: 'sing-box', page: null }
+};
+var PROXY_ORDER = [ 'openclash', 'passwall', 'passwall2', 'mihomo', 'nikki', 'homeproxy', 'sing-box' ];
 /* a public key: 32 bytes in base64 */
 var WG_KEY = /^[A-Za-z0-9+/]{43}=$/;
 /* a peer's endpoint as wg prints it, 192.0.2.1:51820 or [2001:db8::1]:51820 */
@@ -131,9 +144,10 @@ function mainTable(i, r) {
 	return t == null || t === '' || t === 'main' || +t === 254;
 }
 /* the interface's best default route in the main table, IPv4 first */
-function defRoute(i) {
+function defRoute(i, family) {
 	return arr(i.route).filter(function(r) {
-		return r && +r.mask === 0 && (r.target === '0.0.0.0' || r.target === '::') && mainTable(i, r);
+		return r && +r.mask === 0 && ((r.target === '0.0.0.0' && family !== 6) ||
+			(r.target === '::' && family !== 4)) && mainTable(i, r);
 	}).sort(function(a, b) {
 		return (a.target === '::') - (b.target === '::') || metric(i, a) - metric(i, b);
 	})[0] || null;
@@ -262,6 +276,30 @@ function bestLink(d) {
 	var both = ours.filter(function(s) { return theirs.indexOf(s) >= 0; });
 	return both.length ? Math.max.apply(null, both) : null;
 }
+/* A WAN and its IPv6 companion may share the same device but have
+   different gateways, protocols and start times. Keep the owner of
+   each default route before combining the line for the drawer. */
+function upstreams(members) {
+	return [ 4, 6 ].map(function(family) {
+		var pick = null, best = null, v6 = family === 6;
+		members.forEach(function(i) {
+			var r = defRoute(i, family);
+			if (r && (!best || metric(i, r) < metric(pick, best))) { pick = i; best = r; }
+		});
+		if (!pick) return null;
+		var gw = best.nexthop;
+		return {
+			family: family, iface: pick.interface, proto: typeof pick.proto === 'string' ? pick.proto : null,
+			metric: metric(pick, best),
+			uptime: finite(pick.uptime) && pick.uptime >= 0 ? pick.uptime : null,
+			addresses: cidrs(pick[v6 ? 'ipv6-address' : 'ipv4-address']),
+			prefixes: v6 ? prefixes(pick['ipv6-prefix']) : [],
+			gateway: typeof gw === 'string' && gw && gw !== '0.0.0.0' && gw !== '::' ? gw : null,
+			dns: arr(pick['dns-server']).filter(function(s) { return typeof s === 'string' && s && (s.indexOf(':') >= 0) === v6; })
+		};
+	}).filter(Boolean);
+}
+
 /* a line's other interfaces add their addresses and DNS to it (wan6's
    IPv6 on wan's line) */
 function absorb(x, g) {
@@ -274,6 +312,7 @@ function absorb(x, g) {
 	});
 	x.metric = g.metric;
 	x.ifaces = g.members.map(function(i) { return i.interface; });
+	x.families = upstreams(g.members);
 	return x;
 }
 /* Weights belong to the L3 devices in one IPv4 default, never to the
@@ -311,6 +350,15 @@ function prefixes(list) {
 	});
 	return out;
 }
+function bytePair(s) {
+	return !!s && finite(s.rx_bytes) && finite(s.tx_bytes) && s.rx_bytes >= 0 && s.tx_bytes >= 0;
+}
+
+function blindCounter(parent, port) {
+	return parent && port && ((num(parent.rx_bytes) === 0 && num(port.rx_bytes) > 0) ||
+		(num(parent.tx_bytes) === 0 && num(port.tx_bytes) > 0));
+}
+
 /* Two lines on DSA ports of one switch: the conduit carries both (and
    the other ports), so each keeps its own port's counters. */
 function ownConduits(lines) {
@@ -322,6 +370,8 @@ function ownConduits(lines) {
 }
 
 return baseclass.extend({
+	bytePair: bytePair,
+
 	/* the highest rate a sample may carry; above it a counter was reset */
 	MAX_BPS: MAX_BPS,
 
@@ -740,8 +790,7 @@ return baseclass.extend({
 		var phys = (vlanParent && devs[vlanParent]) || counted || d;
 		if (vlanParent && devs[vlanParent] && devs[vlanParent]['hw-tc-offload']) {
 			var ps = devs[vlanParent].statistics, vs = counted && counted.statistics;
-			if (ps && finite(ps.rx_bytes) && finite(ps.tx_bytes) && ps.rx_bytes >= 0 && ps.tx_bytes >= 0 &&
-				!(vs && ((!ps.rx_bytes && num(vs.rx_bytes) > 0) || (!ps.tx_bytes && num(vs.tx_bytes) > 0)))) {
+			if (bytePair(ps) && !blindCounter(ps, vs)) {
 				statsDev = vlanParent;
 				counted = devs[vlanParent];
 			}
@@ -751,8 +800,8 @@ return baseclass.extend({
 		   blind in a direction the port is actively counting (e.g. IPQ60xx, #266). */
 		if (!under && d && d.devtype === 'dsa' && d['hw-tc-offload'] && d.conduit && devs[d.conduit]) {
 			var cs = devs[d.conduit].statistics, ws = d.statistics;
-			var blind = !!(cs && ws && ((num(cs.rx_bytes) === 0 && num(ws.rx_bytes) > 0) || (num(cs.tx_bytes) === 0 && num(ws.tx_bytes) > 0)));
-			if (!blind) statsDev = d.conduit;
+			/* With neither baseline yet, still probe the expected conduit. */
+			if ((bytePair(cs) || !bytePair(ws)) && !blindCounter(cs, ws)) statsDev = d.conduit;
 		}
 
 		var route = defRoute(pick), hop = route && route.nexthop;
@@ -769,7 +818,8 @@ return baseclass.extend({
 			uptime: finite(pick.uptime) ? pick.uptime : null,
 			up: !!pick.up,
 			carrier: (d && d.carrier === false) || (phys && phys.carrier === false) ? false : (d || phys) ? true : null,
-			speed: (d && this.parseSpeed(d.speed)) || (phys ? this.parseSpeed(phys.speed) : null),
+			/* cellular modems report the USB bus speed (e.g. 480H), not the radio link */
+			speed: (d && d.devtype === 'wwan') || (phys && phys.devtype === 'wwan') ? null : ((d && this.parseSpeed(d.speed)) || (phys ? this.parseSpeed(phys.speed) : null)),
 			/* what the link could be at best (bestLink), or null */
 			linkMax: bestLink(d) || bestLink(phys),
 			ipv4: cidrs(pick['ipv4-address']),
@@ -782,6 +832,7 @@ return baseclass.extend({
 			dns: arr(pick['dns-server']).filter(function(s) { return typeof s === 'string'; }),
 			/* the interfaces the line is made of (wan, wan6) */
 			ifaces: [ pick.interface ],
+			families: [],
 			stats: counted && counted.statistics ? counted.statistics : null,
 			ownStats: d && d.statistics ? d.statistics : null
 		};
@@ -1037,6 +1088,16 @@ return baseclass.extend({
 
 	/* --------------------------------------------- paired access points */
 
+	/* Only a later, complete list from the AP that last saw this
+	   device can establish that it is no longer there. */
+	apObservedAfter: function(aps, samples, last) {
+		var sample = samples && samples[last.ap];
+		if (!sample || (last.at != null && sample.time <= last.at)) return false;
+		return arr(aps).some(function(a) {
+			return a.id === last.ap && a.state === 'ok' && !(last.wired ? a.wiredIncomplete : a.incomplete);
+		});
+	},
+
 	/* vantage.collector report -> the paired access points, checked again
 	   here (types, ranges, MACs, caps), whatever the collector did:
 	   [ { id, name, addr, state, error, age, info: { name, model, uptime }
@@ -1102,6 +1163,14 @@ return baseclass.extend({
 			};
 			if (state === 'ok') {
 				var nodeOf = Object.create(null), seen = Object.create(null);
+				/* Older APs did not flag capped reports. The collector can
+				   hold its last answer past a fetch interval + timeout (10 + 15 s). */
+				var stale = !!x.error || a.age == null || a.age > 25;
+				if (rep.wiredIncomplete === true || stale || arr(rep.wired).length >= MAX_AP_WIRED)
+					a.wiredIncomplete = true;
+				if (rep.incomplete === true || stale ||
+				    arr(rep.stations).length >= MAX_AP_STATIONS || total + arr(rep.stations).length > MAX_REMOTE_STATIONS)
+					a.incomplete = true;
 				arr(rep.macs).slice(0, MAX_AP_OWN).forEach(function(v) { var o = unicast(v); if (o && a.macs.indexOf(o) < 0) a.macs.push(o); });
 				arr(rep.ssids).slice(0, MAX_AP_SSIDS).forEach(function(s) {
 					s = obj(s);
@@ -2558,8 +2627,23 @@ return baseclass.extend({
 			ports: this.ports(devs, raw.switches, raw.switchState, wlNames, wired, uplinks),
 			/* the paired access points (collectorAps), [] without any */
 			accessPoints: aps,
-			apHosts: apHosts
+			apHosts: apHosts,
+			/* known proxy suites from luci.vantage proxies (#7) */
+			proxies: this.proxies(raw.proxies)
 		};
+	},
+
+	/* known proxy suites from luci.vantage proxies (#7) */
+	proxies: function(reply) {
+		var list = reply && Array.isArray(reply.suites) ? reply.suites : [];
+		var byId = Object.create(null);
+		list.forEach(function(s) {
+			if (!s || typeof s !== 'object' || typeof s.id !== 'string') return;
+			if (!own(PROXY_SUITES, s.id) || byId[s.id]) return;
+			var meta = PROXY_SUITES[s.id];
+			byId[s.id] = { id: s.id, name: meta.name, running: s.running === true, page: meta.page };
+		});
+		return PROXY_ORDER.filter(function(id) { return !!byId[id]; }).map(function(id) { return byId[id]; });
 	},
 
 	/* SSIDs with the same name and security across radios -> one entry
