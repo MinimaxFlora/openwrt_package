@@ -34,6 +34,10 @@ var rateCeil = kit.rateCeil;
 var reducedMotion = kit.reducedMotion;
 var sens = kit.sens;
 var sensFmt = kit.sensFmt;
+var rateFinite = kit.rateFinite;
+var lineBad = kit.lineBad;
+var explainUnreliable = kit.explainUnreliable;
+var shortUnreliable = kit.shortUnreliable;
 
 var METHODS = {
 	/* ----------------------------------------------------------- drawer */
@@ -779,8 +783,10 @@ var METHODS = {
 	drawerUplink: function(id) {
 		var self = this, m = this.m, st = this.st, lines = m.uplinks || [];
 		var up = id ? lines.filter(function(x) { return x.iface === id; })[0] : m.uplink;
-		var r = up && up === m.uplink ? st.uplinkRate : model.lineRate(up, st.devRates);
-		var hist = up ? st.hist.net[lineKey(up)] : null, several = lines.length > 1;
+		var main = !!(up && up === m.uplink), key = up ? lineKey(up) : null;
+		var r = main ? st.uplinkRate : (up && st.extraChips && st.extraChips[key] ? st.extraChips[key].rate : model.lineRate(up, st.devRates));
+		var hist = key ? st.hist.net[key] : null, several = lines.length > 1;
+		var bad = lineBad(up, st, main), badRx = bad && bad.rx, badTx = bad && bad.tx;
 		var families = up && up.families || [];
 		var gates = families.length > 1 ? families.map(function(f) { return f.gateway; }).filter(Boolean) : up && up.gateway ? [ up.gateway ] : [];
 		var metrics = families.length > 1 ? families.map(function(f) {
@@ -806,6 +812,9 @@ var METHODS = {
 			: nat === 'shared' ? sensFmt(_('This line has a shared address (%s): the provider translates addresses for many customers (carrier-grade NAT). Port forwards cannot be reached from the internet over IPv4.'), [ sens(lineAddr(up)) ]) : null;
 		var viaParent = !!(up.vlanParent && up.statsDev === up.vlanParent);
 		var countDev = viaParent ? up.statsDev : up.dev;
+		var notes = [];
+		if (badRx || badTx) notes.push([ explainUnreliable(badRx || badTx) ]);
+		if (natText) notes.push([].concat(natText));
 		return {
 			title: [ E('span', { 'class': 'vt-drawer-ico' }, [ icon('globe') ]), E('div', { 'class': 'vt-drawer-titles' }, [
 				E('div', { 'class': 'vt-drawer-name' }, [ _('Uplink · %s').format(up.iface) ]),
@@ -814,11 +823,13 @@ var METHODS = {
 			body: [
 				E('div', { 'class': 'vt-dactions' }, [ this.pageLink(insight.PAGES.network, _('Interfaces')), this.pageLink(insight.PAGES.realtime, _('Realtime graphs')) ]),
 				E('div', { 'class': 'vt-dgrid' }, [
-					E('div', { 'class': 'vt-dcard' }, [ E('div', { 'class': 'vt-dcard-label' }, [ _('From network') ]), E('div', { 'class': 'vt-dcard-value' }, [ r ? fmt.bits(r.rx) : fmt.DASH ]), E('div', { 'class': 'vt-dcard-sub' }, [ _('received on %s').format(countDev) ]) ]),
-					E('div', { 'class': 'vt-dcard' }, [ E('div', { 'class': 'vt-dcard-label' }, [ _('To network') ]), E('div', { 'class': 'vt-dcard-value' }, [ r ? fmt.bits(r.tx) : fmt.DASH ]), E('div', { 'class': 'vt-dcard-sub' }, [ _('sent on %s').format(countDev) ]) ])
+					E('div', { 'class': 'vt-dcard' }, [ E('div', { 'class': 'vt-dcard-label' }, [ _('From network') ]), E('div', { 'class': 'vt-dcard-value' }, [ badRx ? _('Unavailable') : (r && rateFinite(r.rx) ? fmt.bits(r.rx) : fmt.DASH) ]), E('div', { 'class': 'vt-dcard-sub' }, [ badRx ? shortUnreliable(badRx) : _('received on %s').format(countDev) ]) ]),
+					E('div', { 'class': 'vt-dcard' }, [ E('div', { 'class': 'vt-dcard-label' }, [ _('To network') ]), E('div', { 'class': 'vt-dcard-value' }, [ badTx ? _('Unavailable') : (r && rateFinite(r.tx) ? fmt.bits(r.tx) : fmt.DASH) ]), E('div', { 'class': 'vt-dcard-sub' }, [ badTx ? shortUnreliable(badTx) : _('sent on %s').format(countDev) ]) ])
 				]),
 				E('div', { 'class': 'vt-dspark' }, [ sparkline(hist || [], [ 1, 2 ], 0, 'vt-spark-up', { min: 1000, scale: bitsLabel, ceil: rateCeil }) ]),
-				natText ? E('ul', { 'class': 'vt-notes' }, [ E('li', { 'class': 'vt-note vt-note-info' }, [ icon('info', 'vt-ico-sm'), E('span', {}, [].concat(natText)) ]) ]) : '',
+				notes.length ? E('ul', { 'class': 'vt-notes' }, notes.map(function(n) {
+					return E('li', { 'class': 'vt-note vt-note-info' }, [ icon('info', 'vt-ico-sm'), E('span', {}, n) ]);
+				})) : '',
 				this.section(_('Link', 'vantage'), [ E('dl', { 'class': 'vt-kvs' }, [
 					kv(_('Carrier'), up.carrier === false ? _('No link') : _('Up', 'vantage')),
 					kv(_('Speed', 'vantage'), model.speedLabel(up.portLink ? up.portLink.speed : up.speed)),
