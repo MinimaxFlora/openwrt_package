@@ -413,6 +413,7 @@ var METHODS = {
 				kv(_('Last activity', 'vantage'), c.inactive == null || c.gone ? fmt.DASH : fmt.ago(c.inactive)),
 				kv(_('Seen since'), c.firstSeen ? (c.isNew ? _('%s (new this session)').format(new Date(c.firstSeen).toLocaleTimeString()) : _('before this page opened')) : fmt.DASH)
 			])) ]),
+			this.recentMovesSection(c, false),
 			c.ap ? '' : this.section(_('Traffic'), [ E('dl', { 'class': 'vt-kvs' }, [
 				kv(_('Downloaded', 'vantage'), fmt.bytes(c.txBytes)),
 				kv(_('Uploaded', 'vantage'), fmt.bytes(c.rxBytes)),
@@ -471,6 +472,7 @@ var METHODS = {
 				kv(_('Network'), [ c.network || c.bridge || fmt.DASH, c.vlan != null ? E('small', {}, [ _('VLAN %d').format(c.vlan) ]) : '' ]),
 				kv(_('Last heard'), c.seen == null ? _('static entry') : fmt.ago(c.seen * 1000))
 			].concat(c.behind ? [ kv(_('Access point'), [ sens(c.behind.name), E('small', {}, [ _('its port %s').format(c.behind.port) ]), alsoLine(c.behind) ]) ] : [])) ]),
+			this.recentMovesSection(c, true),
 			this.section(_('Identity', 'vantage'), [ E('dl', { 'class': 'vt-kvs' }, [
 				kv(_('MAC address'), this.copyLine(c.macLabel), true),
 				c.own ? kv(_('Access point'), [ sens(c.own.name), E('small', {}, [].concat(this.ownText(c.own, true))) ]) : '',
@@ -493,6 +495,7 @@ var METHODS = {
 			E('div', { 'class': 'vt-banner vt-banner-muted' }, [ icon('info'), E('span', {}, [ _('Not connected right now. A wired device that stays quiet is forgotten after about five minutes.') ]) ]),
 			E('div', { 'class': 'vt-dactions' }, [ rename ]),
 			this.el.renameSlot = E('div', { 'class': 'vt-rename-slot' }),
+			this.recentMovesSection(c, true),
 			this.section(_('Identity', 'vantage'), [ E('dl', { 'class': 'vt-kvs' }, [
 				kv(_('MAC address'), sens(c.macLabel), true),
 				kv(_('Address type'), c.isPrivate ? _('Private address (randomised by the device)') : (c.vendor ? _('Globally unique · %s').format(c.vendor) : _('Globally unique'))),
@@ -501,6 +504,47 @@ var METHODS = {
 				kv(_('Name from'), this.sourceText(c))
 			]) ])
 		] };
+	},
+
+	recentMovesSection: function(c, onlyWithMoves) {
+		var info = this.m && this.m.apMoves;
+		if (!info || !c || !c.mac) return '';
+		var list = info.byMac[c.mac] || [], count5m = info.recent5m[c.mac] || 0, gaps = info.gaps || [];
+		if (onlyWithMoves ? !list.length : ((this.m.accessPoints || []).length < 2 && !list.length)) return '';
+		var entries = list.map(function(m) { return { kind: 'move', age: m.age, item: m }; });
+		if (list.length || gaps.length) {
+			gaps.forEach(function(g) { entries.push({ kind: 'gap', age: g.age, item: g }); });
+		}
+		entries.sort(function(a, b) { return a.age - b.age; });
+		return this.section(_('Recent moves'), [
+			E('p', { 'class': 'vt-dmove-note' }, [
+				_('Inferred between paired access points over the last 30 minutes; this router’s own Wi-Fi is not included.')
+			]),
+			count5m >= model.AP_BOUNCE_MIN ? E('div', { 'class': 'vt-banner vt-banner-warn' }, [
+				icon('warn'),
+				E('span', {}, [ _('At least %d moves between paired access points in the last 5 minutes.').format(count5m) ])
+			]) : '',
+			entries.length ? E('ul', { 'class': 'vt-dmove-list' }, entries.map(function(e) {
+				if (e.kind === 'gap') {
+					return E('li', { 'class': 'vt-dmove-row vt-dmove-gap' }, [
+						E('span', { 'class': 'vt-dmove-path vt-muted' }, [
+							_('Paused for %s while no dashboard was open').format(fmt.duration(e.item.duration))
+						]),
+						E('span', { 'class': 'vt-dmove-age vt-tn' }, [ fmt.ago(e.item.age * 1000) ])
+					]);
+				}
+				var m = e.item;
+				return E('li', { 'class': 'vt-dmove-row' }, [
+					E('span', { 'class': 'vt-dmove-path' }, [
+						sens(m.fromName),
+						E('span', { 'class': 'vt-muted', 'aria-hidden': 'true' }, [ ' → ' ]),
+						sens(m.toName)
+					]),
+					m.band ? bandBadge(m.band) : '',
+					E('span', { 'class': 'vt-dmove-age vt-tn' }, [ fmt.ago(m.age * 1000) ])
+				]);
+			})) : E('p', { 'class': 'vt-dmove-empty vt-muted' }, [ _('No moves recorded in the last 30 minutes.') ])
+		], 'vt-dmoves');
 	},
 
 	sourceText: function(c) {
@@ -844,6 +888,7 @@ var METHODS = {
 						return E('div', { 'class': 'vt-dproxy' }, [ link || E('span', {}, [ p.name ]), ' ', E('small', {}, [ state ]) ]);
 					})) : ''
 				]) ]),
+				this.uplinkProviderSection(up, m.uplinkProvider),
 				this.section(_('Addresses'), [ E('dl', { 'class': 'vt-kvs' }, [
 					kv(_('IPv4'), up.ipv4.length ? up.ipv4.map(this.addrLine, this) : fmt.DASH, true),
 					kv(_('IPv6'), up.ipv6.length ? up.ipv6.map(this.addrLine, this) : fmt.DASH, true),
@@ -862,6 +907,34 @@ var METHODS = {
 				]) ])
 			]
 		};
+	},
+
+	uplinkProviderSection: function(up, prov) {
+		var ann = prov && up && prov.byIface ? prov.byIface[up.iface] : null;
+		if (!ann || (!ann.role && ann.share4 == null && ann.share6 == null && !ann.health && !ann.note)) return '';
+		function pct(v) { return fmt.pct(v, v % 1 ? 1 : 0); }
+		var role = ann.role === 'primary' ? _('Primary', 'vantage')
+			: ann.role === 'overflow' ? _('Overflow', 'vantage')
+			: ann.role === 'standby' ? _('Standby', 'vantage') : null;
+		var healthWord = ann.health === 'ok' ? _('Healthy', 'vantage')
+			: ann.health === 'warn' ? _('Degraded', 'vantage')
+			: ann.health === 'err' ? _('Failed', 'vantage') : null;
+		var shareVal = ann.share4 != null && ann.share6 != null
+			? (ann.share4 === ann.share6 ? _('%s of new connections').format(pct(ann.share4))
+				: [ _('%s of new IPv4 connections').format(pct(ann.share4)), E('small', {}, [ _('%s of new IPv6 connections').format(pct(ann.share6)) ]) ])
+			: ann.share4 != null ? _('%s of new connections').format(pct(ann.share4))
+			: ann.share6 != null ? _('%s of new IPv6 connections').format(pct(ann.share6)) : null;
+		var source = _('%s (%s)').format(_(prov.title), prov.id);
+		return this.section(_('Load balancing'), [ E('dl', { 'class': 'vt-kvs' }, [
+			role || healthWord ? kv(_('Role'), ann.health
+				? E('span', { 'class': 'vt-up-prov-line' }, [
+					E('span', { 'class': 'vt-up-prov-dot vt-up-prov-' + ann.health }),
+					E('span', {}, [ role || healthWord ])
+				]) : role) : '',
+			shareVal ? kv(_('Connection share'), shareVal) : '',
+			ann.note ? kv(_('Status'), _(ann.note)) : '',
+			kv(_('Source'), _('Reported by %s').format(source))
+		]) ]);
 	},
 
 	drawerDevice: function() {
